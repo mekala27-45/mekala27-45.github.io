@@ -7,7 +7,7 @@ import {
   resumeProjects,
   resumeSkills,
   resumeSummary,
-  roles,
+  employerLine,
 } from '@/content'
 import { buttonClasses } from '@/components/primitives/Button'
 
@@ -47,9 +47,7 @@ export default function ResumePage() {
           <h1 className="font-display text-[clamp(2rem,5vw,2.75rem)] leading-none font-semibold tracking-[-0.03em]">
             {identity.name}
           </h1>
-          <p className="text-ink-2 mt-3 text-[1.0625rem]">
-            Software Engineer · Data, Analytics and Machine Learning
-          </p>
+          <p className="text-ink-2 mt-3 text-[1.0625rem]">Software, Data &amp; AI</p>
           <p className="text-ink-2 mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             <span>{identity.location}</span>
             <a href={`mailto:${identity.email}`} className={linkStyle}>
@@ -66,32 +64,7 @@ export default function ResumePage() {
 
         <p className={`mt-5 ${textStyle}`}>{resumeSummary}</p>
 
-        <section aria-labelledby="resume-experience" className={sectionStyle}>
-          <h2 id="resume-experience" className="label mb-4">
-            Professional experience
-          </h2>
-          <div className="flex flex-col gap-8">
-            {roles.map((role) => (
-              <article key={role.id} className="resume-role">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="text-ink text-[1.0625rem] font-semibold">
-                    {role.company} · {role.title}
-                  </h3>
-                  <p className="text-ink-2 text-sm">
-                    {role.location} · {role.dates}
-                  </p>
-                </div>
-                <ul className="mt-3 flex list-disc flex-col gap-2 pl-5">
-                  {role.bullets.map((bullet) => (
-                    <li key={bullet} className={textStyle}>
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
+        <p className="text-ink mt-3 font-medium">{employerLine}</p>
 
         <section aria-labelledby="resume-skills" className={sectionStyle}>
           <h2 id="resume-skills" className="label mb-4">

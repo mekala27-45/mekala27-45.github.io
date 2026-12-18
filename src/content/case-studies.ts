@@ -19,7 +19,7 @@ export const caseStudies: CaseStudy[] = [
     tech: ['Python', 'PostgreSQL', 'SciPy', 'A/B testing'],
     narrative: {
       context: [
-        'I worked on promotion recommendations at Walmart. One question that stayed with me was when a team has enough evidence to act. I used simulated data in Readout so I could know the true effect in advance.',
+        'Imagine a team deciding whether to extend a discount to more stores. It can wait for the full experiment or act on an early signal. I used simulated data with no treatment effect, so every apparent win would be a false alarm.',
       ],
       constraints: [
         'A team can check a dashboard every morning. If it stops as soon as an ordinary significance test flags a difference, each new day gives random noise another chance to trigger a decision.',
@@ -54,7 +54,7 @@ export const caseStudies: CaseStudy[] = [
     tech: ['Python', 'Polars', 'LightGBM', 'MLflow', 'FastAPI'],
     narrative: {
       context: [
-        'At Walmart I worked on clearance pricing. A deep discount can give away margin on items that would have sold anyway. A small one can leave stock on the shelf. I built Pricepoint as a separate project to explore that tradeoff with public retail data.',
+        'A deep discount can give away margin on items that would have sold anyway. A small one can leave stock on the shelf. I built Pricepoint to explore that tradeoff with public retail data.',
       ],
       constraints: [
         'Historical sales show what happened at the prices a retailer chose. They cannot tell me exactly how many units would have sold at a different price. I kept forecast accuracy separate from the question of whether a discount caused extra sales.',

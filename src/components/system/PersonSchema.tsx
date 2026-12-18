@@ -5,7 +5,6 @@ const person = {
   '@type': 'Person',
   name: identity.name,
   url: SITE_URL,
-  jobTitle: identity.title,
   description: seo.description,
   email: `mailto:${identity.email}`,
   alumniOf: [

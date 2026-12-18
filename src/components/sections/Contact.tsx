@@ -87,8 +87,7 @@ export function Contact() {
           <p className="text-ink text-[1.0625rem] leading-snug font-semibold">{identity.name}</p>
           <p className="text-ink-2 mt-1 text-[0.9375rem]">{identity.subtitle}</p>
           <p className="text-ink-2 mt-4 text-[0.9375rem] leading-relaxed">
-            Experience at Walmart and Tech Mahindra, selected open source contributions and public
-            projects with links to the results.
+            Selected projects, open source contributions, technical skills and education.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="/resume" className={buttonClasses('ghost', 'md')}>

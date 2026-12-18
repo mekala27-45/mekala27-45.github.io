@@ -12,7 +12,6 @@ import {
   platformEdgeSchema,
   platformNodeSchema,
   platformStageSchema,
-  roleSchema,
   specRowSchema,
 } from './schema'
 import { identity, navItems } from './site'
@@ -21,7 +20,7 @@ import { evaluationMetrics, heroMetrics } from './metrics'
 import { caseStudies } from './case-studies'
 import { platformEdges, platformNodes, platformStages } from './platform'
 import { evaluationClients, evaluationExamples } from './evaluation'
-import { education, roles } from './experience'
+import { education, employerLine } from './experience'
 import { capabilities } from './capabilities'
 import { plannedPosts } from './writing'
 
@@ -41,7 +40,7 @@ export function validateContent(): void {
   for (const edge of platformEdges) platformEdgeSchema.parse(edge)
   for (const example of evaluationExamples) evaluationExampleSchema.parse(example)
   for (const client of evaluationClients) clientSchema.parse(client)
-  for (const role of roles) roleSchema.parse(role)
+  if (!employerLine.trim()) throw new Error('Missing background summary')
   for (const entry of education) educationSchema.parse(entry)
   for (const capability of capabilities) capabilitySchema.parse(capability)
   for (const post of plannedPosts) plannedPostSchema.parse(post)

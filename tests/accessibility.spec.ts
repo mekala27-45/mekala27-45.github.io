@@ -65,7 +65,7 @@ test.describe('accessibility', () => {
     const page = await context.newPage()
     await page.goto('/', { waitUntil: 'load' })
     for (const phrase of [
-      'I build backend services',
+      'I build software',
       'Open source contributions',
       'Testing promotion lift',
       'Get in touch',

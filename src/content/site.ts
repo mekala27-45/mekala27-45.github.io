@@ -10,7 +10,7 @@ export const SITE_URL = (
 export const identity: Identity = {
   name: 'Ajay Mekala',
   monogram: 'AM',
-  title: 'Software Engineer',
+  title: 'Software, Data & AI',
   subtitle: 'Backend systems, data analytics and machine learning',
   location: 'Teaneck, New Jersey',
   email: 'mekalaajayk@gmail.com',
@@ -39,7 +39,7 @@ export const hero = {
   roleLine: 'Software Engineering',
   roleDetail: 'Data & Analytics · Machine Learning',
   paragraph:
-    'I build backend services, data pipelines and machine learning tools. At Walmart and Tech Mahindra, I worked on pricing and document search. Here you can try my projects and inspect the tests behind them.',
+    'I build software that helps people book appointments, understand sales and search technical documents. I publish the code and tests so you can see how each system works.',
   primaryCta: { label: 'Explore projects', href: '#systems' },
   secondaryCta: { label: 'Download resume' },
 } as const
@@ -48,7 +48,7 @@ export const navItems: NavItem[] = [
   { id: 'profile', label: 'Profile', href: '#profile' },
   { id: 'systems', label: 'Projects', href: '#systems' },
   { id: 'evaluation', label: 'Lab', href: '#evaluation' },
-  { id: 'experience', label: 'Experience', href: '#experience' },
+  { id: 'experience', label: 'Background', href: '#experience' },
   { id: 'capabilities', label: 'Skills', href: '#capabilities' },
   { id: 'writing', label: 'Writing', href: '#writing' },
   { id: 'contact', label: 'Contact', href: '#contact' },

@@ -1,35 +1,6 @@
-import type { Education, Role } from './schema'
+import type { Education } from './schema'
 
-export const roles: Role[] = [
-  {
-    id: 'walmart',
-    title: 'AI/ML Engineer',
-    company: 'Walmart',
-    location: 'Remote',
-    dates: 'November 2024 to November 2026',
-    bullets: [
-      'Built data pipelines in PySpark and Delta Lake to validate pricing inputs before they reached promotion and clearance models.',
-      'Delivered promotion recommendations through the API merchandising teams already used.',
-      'Tracked model versions with MLflow and automated deployment and rollback for pricing services.',
-      'Standardized SQL queries and Tableau reports so analysts could reuse the same calculations when comparing pricing results across periods.',
-    ],
-    tech: ['Python', 'PySpark', 'Azure Databricks', 'Delta Lake', 'MLflow', 'Docker'],
-  },
-  {
-    id: 'tech-mahindra',
-    title: 'AI Engineer',
-    company: 'Tech Mahindra',
-    location: 'Hyderabad, India',
-    dates: '2022 to 2024',
-    bullets: [
-      'Built a search service that helped technicians find troubleshooting instructions in wind turbine manuals.',
-      'Combined keyword and vector search to rank passages from financial reporting standards for review.',
-      'Developed Python APIs with FastAPI and deployed containerized services on Azure Kubernetes clusters.',
-      'Worked with reporting teams to trace discrepancies back to different definitions of the same metric and agree on a common calculation.',
-    ],
-    tech: ['Python', 'FastAPI', 'Azure AI Search', 'FAISS', 'Docker', 'Kubernetes'],
-  },
-]
+export const employerLine = 'Previously worked at Walmart and Tech Mahindra.'
 
 export const education: Education[] = [
   {
@@ -45,7 +16,7 @@ export const education: Education[] = [
 ]
 
 export const resumeSummary =
-  'Software engineer with four years of experience building APIs, data pipelines and machine learning systems for retail pricing and document search. My open source work includes fixes to XGBoost, Feast and the Google MCP Toolbox Python SDK.'
+  'I build software that handles concurrent requests, data pipelines that catch missing records and tools that test how AI models behave. My projects include the code, tests and results behind each finding.'
 
 export const resumeSkills = [
   {
@@ -81,6 +52,24 @@ export const resumeProjects = [
     description:
       'Evaluated five coding models across 120 runs. Step-by-step traces revealed that 29 of 70 successful runs included at least one invalid tool call.',
   },
+  {
+    name: 'Friction',
+    url: 'https://github.com/mekala27-45/friction/blob/main/RESULTS.md',
+    description:
+      'Built a risk data pipeline with synthetic card and login records. Verified that Spark and Databricks produced matching tables, even after replaying events out of order.',
+  },
+  {
+    name: 'Hardcase',
+    url: 'https://github.com/mekala27-45/hardcase',
+    description:
+      'Fine-tuned a model to rank scientific papers. On 300 held-out queries, ranking quality improved from 0.6451 to 0.6602 on the nDCG@10 metric.',
+  },
+  {
+    name: 'Readout',
+    url: 'https://github.com/mekala27-45/readout/blob/main/RESULTS.md',
+    description:
+      'Simulated 1,000 A/B tests with no real effect. After 14 daily checks, 20.2% of unadjusted tests had flagged a false positive, compared with 0.4% using sequential testing.',
+  },
 ]
 
 export const resumeContributions = [
@@ -99,5 +88,10 @@ export const resumeContributions = [
     name: 'Google MCP Toolbox #847',
     url: 'https://github.com/googleapis/mcp-toolbox-sdk-python/pull/847',
     description: 'Enabled the Python client to retry a failed connection handshake.',
+  },
+  {
+    name: 'Uber CausalML #1104',
+    url: 'https://github.com/uber/causalml/pull/1104',
+    description: 'Corrected overly narrow confidence intervals for two uplift metrics.',
   },
 ]

@@ -132,17 +132,6 @@ export const clientSchema = z.object({
   contribution: nonEmpty,
 })
 
-export const roleSchema = z.object({
-  id: nonEmpty,
-  title: nonEmpty,
-  company: nonEmpty,
-  location: nonEmpty,
-  dates: nonEmpty,
-  clients: z.array(nonEmpty).optional(),
-  bullets: z.array(nonEmpty).min(3).max(5),
-  tech: z.array(nonEmpty).min(3),
-})
-
 export const educationSchema = z.object({
   degree: nonEmpty,
   school: nonEmpty,
@@ -181,7 +170,6 @@ export type PlatformNode = z.infer<typeof platformNodeSchema>
 export type PlatformEdge = z.infer<typeof platformEdgeSchema>
 export type EvaluationExample = z.infer<typeof evaluationExampleSchema>
 export type Client = z.infer<typeof clientSchema>
-export type Role = z.infer<typeof roleSchema>
 export type Education = z.infer<typeof educationSchema>
 export type Capability = z.infer<typeof capabilitySchema>
 export type CapabilityGroup = Capability['group']
