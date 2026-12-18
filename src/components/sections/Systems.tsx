@@ -66,6 +66,11 @@ export function Systems() {
                 href: 'https://mekala27-45.github.io/mcp-retry-lab/',
               },
               {
+                name: 'Hopmark',
+                task: 'Find the network delay that a fixed alert rule missed.',
+                href: 'https://mekala27-45.github.io/hopmark/',
+              },
+              {
                 name: 'Northstar SQL checks',
                 task: 'Find the join that counts a payment twice.',
                 href: 'https://mekala27-45.github.io/northstar/sql-check/',
@@ -74,6 +79,11 @@ export function Systems() {
                 name: 'DataTrust SQL',
                 task: 'Trace a $100 overstatement back to two refunds.',
                 href: 'https://mekala27-45.github.io/datatrust-sql/',
+              },
+              {
+                name: 'StreamRecovery',
+                task: 'Crash a payment consumer and see which balance survives.',
+                href: 'https://mekala27-45.github.io/stream-recovery/',
               },
               {
                 name: 'Pagebound',
