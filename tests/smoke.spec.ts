@@ -260,13 +260,14 @@ test.describe('smoke', () => {
     await expect(status).toContainText('Pick a candidate')
   })
 
-  test('the experiments lead directly to three live demos', async ({ page }) => {
+  test('the experiments lead directly to four live demos', async ({ page }) => {
     await page.goto('/')
     const experiments = page.locator('#systems')
     for (const href of [
       'https://mekala27-45.github.io/mcp-retry-lab/',
       'https://mekala27-45.github.io/northstar/sql-check/',
       '/writing/pagebound-receipt-totals#receipt-review',
+      'https://mekala27-45.github.io/datatrust-sql/',
     ]) {
       await expect(experiments.locator('a[href="' + href + '"]')).toHaveCount(1)
     }

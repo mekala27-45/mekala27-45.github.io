@@ -58,7 +58,7 @@ export function Systems() {
 
         <div className="border-edge mt-10 border-y py-6">
           <h3 className="text-ink font-display mb-4 text-2xl font-semibold">Try an experiment</h3>
-          <div className="grid gap-3 md:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             {[
               {
                 name: 'MCP Retry Lab',
@@ -69,6 +69,11 @@ export function Systems() {
                 name: 'Northstar SQL checks',
                 task: 'Find the join that counts a payment twice.',
                 href: 'https://mekala27-45.github.io/northstar/sql-check/',
+              },
+              {
+                name: 'DataTrust SQL',
+                task: 'Trace a $100 overstatement back to two refunds.',
+                href: 'https://mekala27-45.github.io/datatrust-sql/',
               },
               {
                 name: 'Pagebound',
