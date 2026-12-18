@@ -10,7 +10,6 @@ import { useScrollProgress } from '@/hooks/useScrollProgress'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { scrollToTarget } from '@/lib/scroll'
 import { track } from '@/lib/analytics'
-import { buttonClasses } from '@/components/primitives/Button'
 import { ThemeToggle } from '@/components/system/ThemeToggle'
 
 /** Neither overlay is part of the first load. They arrive when first opened. */
@@ -128,15 +127,6 @@ export function Nav() {
               <span aria-hidden>{shortcutLabel}</span>
               <span className="sr-only">Open the command palette</span>
             </button>
-
-            <a
-              href={identity.resumePath}
-              download={identity.resumeFileName}
-              onClick={() => track('resume_download', { source: 'nav' })}
-              className={buttonClasses('primary', 'md', 'h-11 px-4 text-[0.6875rem]')}
-            >
-              Resume
-            </a>
 
             <button
               type="button"

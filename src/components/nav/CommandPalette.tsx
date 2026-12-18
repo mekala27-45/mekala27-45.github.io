@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Command } from 'cmdk'
-import { ArrowUpRight, AtSign, ExternalLink, FileDown, SquareArrowOutUpRight } from 'lucide-react'
+import { ArrowUpRight, AtSign, ExternalLink, SquareArrowOutUpRight } from 'lucide-react'
 import { caseStudies, identity, navItems } from '@/content'
 import { scrollToTarget } from '@/lib/scroll'
 import { track } from '@/lib/analytics'
@@ -114,14 +114,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                   </Command.Item>
                 ))}
                 <Command.Item
-                  value="resume page"
-                  onSelect={() => goToRoute('/resume')}
-                  className={itemClass}
-                >
-                  <SquareArrowOutUpRight aria-hidden size={15} />
-                  Resume, plain HTML
-                </Command.Item>
-                <Command.Item
                   value="writing index"
                   onSelect={() => goToRoute('/writing')}
                   className={itemClass}
@@ -135,18 +127,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                 heading="Actions"
                 className="[&_[cmdk-group-heading]]:label [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2"
               >
-                <Command.Item
-                  value="download resume pdf"
-                  onSelect={() => {
-                    close()
-                    track('resume_download', { source: 'palette' })
-                    window.location.href = identity.resumePath
-                  }}
-                  className={itemClass}
-                >
-                  <FileDown aria-hidden size={15} />
-                  Download resume, PDF
-                </Command.Item>
                 <Command.Item
                   value={`copy email ${identity.email}`}
                   onSelect={() => void copy(identity.email, 'Email copied', 'email_copy')}

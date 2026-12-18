@@ -21,8 +21,6 @@ export const identitySchema = z.object({
   githubUrl: z.string().url(),
   repoUrl: z.string().url(),
   status: nonEmpty,
-  resumePath: nonEmpty,
-  resumeFileName: nonEmpty,
 })
 
 export const metricSchema = z.object({

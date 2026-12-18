@@ -891,19 +891,6 @@ html.js .line-mask > span {
     padding: 0 !important;
   }
 
-  .resume-doc {
-    padding: 0 !important;
-  }
-
-  .resume-doc .shell {
-    max-width: none;
-    padding-inline: 0;
-  }
-
-  .resume-role {
-    break-inside: avoid;
-  }
-
   a {
     text-decoration: none;
     color: #000000 !important;
@@ -1003,76 +990,6 @@ html.js .line-mask > span {
 
 :root[data-theme='light'] .post-body pre code span {
   color: var(--shiki-light);
-}
-
-/* Resume print density. Tuned so the printed file matches the two page
-   document that goes out with applications. */
-@media print {
-  .resume-doc {
-    font-size: 9.5pt;
-    line-height: 1.42;
-  }
-
-  .resume-doc h1 {
-    font-size: 21pt;
-  }
-
-  .resume-doc h2 {
-    font-size: 8pt;
-    letter-spacing: 0.16em;
-    margin-bottom: 0.35rem;
-  }
-
-  .resume-doc h3 {
-    font-size: 10.5pt;
-  }
-
-  .resume-doc p,
-  .resume-doc li,
-  .resume-doc dd {
-    font-size: 9.5pt !important;
-    line-height: 1.42 !important;
-  }
-
-  .resume-doc dt {
-    font-size: 9.5pt !important;
-  }
-
-  .resume-doc section {
-    margin-top: 14pt !important;
-  }
-
-  .resume-doc h2 {
-    break-after: avoid;
-  }
-
-  .resume-doc h3 {
-    break-after: avoid;
-  }
-
-  .resume-doc header {
-    padding-bottom: 0.5rem;
-  }
-
-  .resume-doc .flex.flex-col.gap-8 {
-    gap: 0.7rem;
-  }
-
-  .resume-doc .flex.flex-col.gap-3 {
-    gap: 0.35rem;
-  }
-
-  .resume-doc ul {
-    margin-top: 0.35rem !important;
-    gap: 0.2rem !important;
-  }
-
-  .resume-doc .mt-10,
-  .resume-doc .mt-3,
-  .resume-doc .mt-4,
-  .resume-doc .mt-5 {
-    margin-top: 0.35rem !important;
-  }
 }
 
 /* Timeline node. Lit by a scoped view timeline, so no component hydrates for
