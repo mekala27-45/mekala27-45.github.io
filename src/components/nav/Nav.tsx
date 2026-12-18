@@ -92,7 +92,7 @@ export function Nav() {
                 return (
                   <li key={item.id} className="relative">
                     <a
-                      href={item.href}
+                      href={`/${item.href}`}
                       aria-current={isActive ? 'true' : undefined}
                       className="mono text-ink-3 hover:text-ink relative z-10 flex h-11 items-center rounded-full px-3 text-[0.75rem] tracking-[0.1em] uppercase transition-colors data-[active=true]:text-ink"
                       data-active={isActive ? 'true' : 'false'}

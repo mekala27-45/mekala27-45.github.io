@@ -39,7 +39,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         <p className="text-ink-2 text-[0.9375rem] leading-relaxed">{study.summary}</p>
       </div>
 
-      <ul className="grid grid-cols-3 gap-x-4 gap-y-3">
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-3 @[21rem]:grid-cols-3">
         {study.metrics.map((metric) => (
           <li key={metric.label} className="flex flex-col gap-1">
             <span
@@ -51,7 +51,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
             >
               {metric.value}
             </span>
-            <span className="label leading-[1.35]">{metric.label}</span>
+            <span className="label leading-[1.35] [overflow-wrap:anywhere]">{metric.label}</span>
           </li>
         ))}
       </ul>

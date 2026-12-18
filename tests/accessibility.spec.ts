@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const ROUTES = ['/', '/resume', '/writing', '/work/ml-platform']
+const ROUTES = ['/', '/resume', '/writing', '/work/ml-platform', '/writing/when-coding-agents-pass']
 
 test.describe('accessibility', () => {
   for (const route of ROUTES) {
@@ -65,11 +65,11 @@ test.describe('accessibility', () => {
     const page = await context.newPage()
     await page.goto('/', { waitUntil: 'load' })
     for (const phrase of [
-      'I am an AI/ML Engineer with four years',
-      'PromotionsAI',
-      'Distributed training on Spark clusters',
-      'Currently open to AI/ML Engineer roles.',
-      'Inter-annotator agreement',
+      'I build software',
+      'Open source contributions',
+      'Testing promotion lift',
+      'Get in touch',
+      'Benchmark design',
     ]) {
       await expect(page.getByText(phrase, { exact: false }).first()).toBeVisible()
     }
@@ -88,7 +88,7 @@ test.describe('accessibility', () => {
         .filter((duration) => duration > 200),
     )
     expect(animating).toEqual([])
-    await expect(page.getByText('$7.8M')).toBeVisible()
+    await expect(page.getByText('Merged open source PRs')).toBeVisible()
     await context.close()
   })
 

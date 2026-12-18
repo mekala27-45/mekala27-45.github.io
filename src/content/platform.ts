@@ -2,53 +2,48 @@ import type { PlatformEdge, PlatformNode, PlatformStage } from './schema'
 
 export const PLATFORM_VIEWBOX = { width: 1200, height: 520 } as const
 
-/**
- * Seven stages, in order. Each caption names the decision behind the stage
- * rather than restating what the stage does, because the decisions are what a
- * hiring manager is reading the diagram for. Every figure is from the resume.
- */
 export const platformStages: PlatformStage[] = [
   {
     index: 1,
-    title: 'SOURCE SYSTEMS',
+    title: 'SOURCE DATA',
     caption:
-      'Merchandising, inventory and transaction feeds arrive from several upstream systems. The call was to treat this boundary as the place bad data stops rather than as glue between systems, so validation lives here and not three layers down.',
+      'Start with sales, inventory and promotions. Record when each feed arrived so a late update is distinguishable from a day with no sales.',
   },
   {
     index: 2,
-    title: 'PYSPARK INGEST AND VALIDATION',
+    title: 'INPUT CHECKS',
     caption:
-      'I built reusable connector and transformation libraries instead of a script per feed, which turned a new source into configuration and cut onboarding one by 70 percent.',
+      'Check product IDs, quantities and duplicate records in PySpark. Keep rejected rows with the reason they failed.',
   },
   {
     index: 3,
-    title: 'DELTA LAKE',
+    title: 'VERSIONED TABLES',
     caption:
-      'Training data and serving features read the same versioned tables. Choosing ACID storage over a file drop is what makes a model reproducible months later, when someone asks what it actually saw.',
+      'Save a Delta Lake snapshot for each run. It gives an analyst a way to reproduce a recommendation after the source data changes.',
   },
   {
     index: 4,
-    title: 'FEATURE PIPELINES',
+    title: 'FEATURES',
     caption:
-      'Feature computation and registration are automated rather than hand run, so a feature has one implementation instead of one for training and another for serving. That decision is where 40 percent of the research-to-production lead time went.',
+      'Compute recent demand and inventory using only information available at the time of the decision. Future sales must stay out of the inputs.',
   },
   {
     index: 5,
-    title: 'MODEL TRAINING',
+    title: 'TRAINING AND TESTING',
     caption:
-      'Distributed training on Spark clusters, templated. I chose job scaffolds over documentation, which took standing up a new experiment from days to under an hour.',
+      'Compare the candidate with a simple forecast on later weeks. Break errors down by product group to see who gains and who loses.',
   },
   {
     index: 6,
-    title: 'MLFLOW REGISTRY',
+    title: 'RELEASE DECISION',
     caption:
-      'Promotion is gated rather than conventional. Nothing serves traffic without a registry version carrying its parameters, metrics and lineage, which is what makes "which model priced this SKU" a lookup instead of an investigation.',
+      'Record the model, data version and test results together in MLflow. Keep the previous version available for rollback.',
   },
   {
     index: 7,
-    title: 'DOCKERIZED INFERENCE AND MONITORING',
+    title: 'SERVING AND MONITORING',
     caption:
-      'Blue-green releases through Azure Pipelines, built before anyone asked for them, so a bad model is a rollback and not an incident. 200,000+ predictions per month at a 99.9 percent SLA, with drift detection wired back into retraining rather than into a dashboard.',
+      'Return the recommendation with its model version. Check latency and missing inputs immediately, then compare predictions with actual sales as they arrive.',
   },
 ]
 
@@ -142,4 +137,4 @@ export const platformEdges: PlatformEdge[] = [
 export const feedbackLabel = ['MONITORING AND', 'DRIFT DETECTION'] as const
 
 export const platformTitle =
-  'Walmart pricing ML platform, from source systems to the merchandising API'
+  'Illustrative pricing workflow from sales data through validation, training and release to a merchandising API'

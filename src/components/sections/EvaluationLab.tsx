@@ -1,11 +1,9 @@
-import { evaluationClients, evaluationMetrics } from '@/content'
+import { evaluationMetrics } from '@/content'
 import { SectionHeader } from '@/components/primitives/SectionHeader'
 import { Reveal } from '@/components/primitives/Reveal'
 import { MetricStrip } from '@/components/primitives/MetricStrip'
 import dynamic from 'next/dynamic'
 
-/** Server rendered for crawlers and for a page without JavaScript, with its
- *  client bundle split out of the entry chunk. */
 const RatingWidget = dynamic(() =>
   import('@/components/evaluation/RatingWidget').then((mod) => mod.RatingWidget),
 )
@@ -20,10 +18,10 @@ export function EvaluationLab() {
       <div className="shell">
         <SectionHeader
           index="03"
-          label="FRONTIER MODEL EVALUATION"
-          heading="Where the newest models still break"
+          label="INTERACTIVE REVIEW"
+          heading="Which approach would you trust?"
           headingId="evaluation-heading"
-          lede="Three comparisons from the contract work, in the shape the work actually takes. Pick the stronger response and the annotation opens."
+          lede="I wrote three short examples about booking conflicts, sales reports and search quality. Pick a response to see how I would test it and what could go wrong."
         />
 
         <Reveal>
@@ -31,22 +29,28 @@ export function EvaluationLab() {
         </Reveal>
 
         <Reveal className="mt-16">
+          <h3 className="label mb-4">SEPARATE STUDY / TRAJECTORY</h3>
+          <p className="text-ink-2 mb-6 max-w-[65ch] leading-relaxed">
+            I tested five coding models on twelve tasks. In 29 of the 70 runs that passed, the agent
+            still made at least one invalid tool call. I found those errors by checking the steps
+            each agent took along the way.
+          </p>
           <MetricStrip metrics={evaluationMetrics} />
+          <div className="text-accent mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            <a
+              href="https://github.com/mekala27-45/trajectory/blob/main/MODEL-RESULTS.md"
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              Read the study and its limitations
+            </a>
+            <a
+              href="https://mekala27-45.github.io/trajectory/"
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              Explore the run history
+            </a>
+          </div>
         </Reveal>
-
-        <div className="mt-16">
-          <h3 className="label mb-6">CLIENTS</h3>
-          <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-            {evaluationClients.map((client, index) => (
-              <Reveal as="li" key={client.name} delay={(index % 3) * 60}>
-                <p className="mono text-ink text-[0.875rem] tracking-[0.06em]">{client.name}</p>
-                <p className="text-ink-3 mt-1 text-[0.8125rem] leading-relaxed">
-                  {client.contribution}
-                </p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   )

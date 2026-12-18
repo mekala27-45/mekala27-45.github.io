@@ -1,241 +1,148 @@
 import type { CaseStudy, CaseStudySlug } from './schema'
 
-/**
- * Every figure here is taken from the resume payload. The Context, What I
- * built and What I would do differently sections are the written source text.
- * Constraints, Architecture and Results are assembled from the same facts so
- * each case study reads as one narrative rather than a bullet dump.
- */
+// Keep the original routes so shared case study links continue to work.
+// Figures describe the linked public projects, separate from employer work.
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'promotions-ai',
-    eyebrow: 'PRICING ML',
-    name: 'PromotionsAI',
+    eyebrow: 'ANALYTICS',
+    name: 'Testing promotion lift',
     thesis:
-      'Automated SKU selection for promotions across every customer touchpoint, pushing recommendations straight into the merchandising API.',
+      'A promotion looks promising on day three. Should the team expand it? I built Readout to test how often a daily check can turn random variation into an apparent win.',
     summary:
-      'Scores promotion candidates, selects the SKUs and writes the recommendations into the system merchandising already runs on.',
+      'I simulated 1,000 A/B tests with no real effect to see how often daily checks would flag a difference.',
     metrics: [
-      { value: '$5.5M', label: 'FIRST FULL FISCAL YEAR', tone: 'warm' },
-      { value: '$2.3M', label: 'FOLLOWING QUARTER', tone: 'warm' },
-      { value: 'Extended', label: 'TO FURTHER MERCHANDISING USE CASES', tone: 'accent' },
+      { value: '1,000', label: 'SIMULATIONS', tone: 'accent' },
+      { value: '30', label: 'DAILY CHECKS', tone: 'accent' },
+      { value: '26.3%', label: 'FALSE ALARMS WITH REPEATED TESTS', tone: 'warm' },
     ],
-    tech: [
-      'Python',
-      'PySpark',
-      'Azure Databricks',
-      'Delta Lake',
-      'MLflow',
-      'XGBoost',
-      'Docker',
-      'Azure Pipelines',
-    ],
+    tech: ['Python', 'PostgreSQL', 'SciPy', 'A/B testing'],
     narrative: {
       context: [
-        'Promotional SKU selection was manual and slow, and the merchandising teams could not evaluate candidate promotions across all touchpoints at once.',
-        'That is a throughput problem before it is a modelling problem. The people making the calls were choosing from the slice of the catalogue they had time to look at, not from the whole of it.',
+        'Imagine a team deciding whether to extend a discount to more stores. It can wait for the full experiment or act on an early signal. I used simulated data with no treatment effect, so every apparent win would be a false alarm.',
       ],
       constraints: [
-        'The serving contract was fixed before the model was. Recommendations had to arrive in the merchandising API the teams already worked in, because an output that lands anywhere else does not get used.',
-        'Nothing reaches production without passing through the MLflow registry, so the whole path had to be versioned and promotable rather than a notebook that happened to run.',
-        'Revenue is the acceptance metric. An offline lift estimate is an argument, not evidence, which is the constraint that shaped the first two experiment cycles.',
+        'A team can check a dashboard every morning. If it stops as soon as an ordinary significance test flags a difference, each new day gives random noise another chance to trigger a decision.',
       ],
       built: [
-        'A model and serving path that scores promotion candidates, selects SKUs and writes recommendations directly into the merchandising API, with the whole path versioned through the MLflow registry.',
-        'Candidate generation and scoring run as PySpark jobs on Azure Databricks over Delta Lake tables, so the training data and the serving features come out of the same versioned source.',
+        'I built a tool that records the metric, assignment rules and analysis plan before the first observation arrives. It checks the data before calculating results and explains why an experiment fails a check.',
       ],
       architecture: [
-        'Feature computation and candidate scoring run on the shared platform: PySpark on Azure Databricks reading Delta Lake, with feature registration automated rather than hand-run.',
-        'The gradient boosted scorer is tracked in MLflow through training, so every promoted version carries its parameters, metrics and data lineage with it.',
-        'Inference is Dockerized and released through Azure Pipelines on the same blue-green path as the rest of the platform, which is what makes a bad release a rollback instead of an incident.',
-        'The output is a write into the merchandising API, not a dashboard. The recommendation shows up where the decision is already being made.',
+        'The assignment service keeps each participant in the same group. A separate simulation compares two ways to read the same data, one repeating a fixed-sample test each day and one designed for repeated checks.',
       ],
       results: [
-        '5.5 million dollars in incremental revenue in its first full fiscal year.',
-        '2.3 million dollars in the following quarter.',
-        'The approach has since been extended to additional merchandising use cases.',
+        'Across 1,000 simulated experiments with no effect, the ordinary test flagged a difference at least once in 26.3% of experiments by day 30. The sequential method did so in 0.8%. These rates describe this simulation.',
       ],
       differently: [
-        'Invest earlier in the offline-to-online metric correlation, because the first two experiment cycles were spent establishing that the offline lift estimate tracked the realized revenue lift.',
-        'That work had to happen either way. Doing it first would have bought back two cycles of calendar time and made the first result easier to defend.',
+        'I would also measure how long each method takes to detect a small, real improvement. A team running a short promotion needs to know whether it can act before the offer expires.',
       ],
     },
   },
   {
     slug: 'clearance-ai',
     eyebrow: 'PRICING ML',
-    name: 'ClearanceAI',
+    name: 'Clearance pricing',
     thesis:
-      'A markdown price optimizer that sets regional markdowns twice a month by combining demand elasticity models with stock age heuristics.',
+      'I tested whether a more complex demand forecast earned a place in a markdown tool. A simple average made smaller errors, so I kept it in the service.',
     summary:
-      'Elasticity per product family, combined with how long stock has been sitting, streamed out as dynamic price feeds.',
+      'In Pricepoint, I compared demand forecasts on public retail data and kept the simpler model after eight weekly tests.',
     metrics: [
-      { value: '4.6%', label: 'LIFT IN SELL-THROUGH', tone: 'accent' },
-      { value: 'Bi-monthly', label: 'REGIONAL MARKDOWN CADENCE', tone: 'accent' },
-      { value: 'Streamed', label: 'DYNAMIC PRICE FEEDS TO MERCHANDISING APIS', tone: 'accent' },
+      { value: '8', label: 'TEST WEEKS', tone: 'accent' },
+      { value: '0.7043', label: 'BASELINE WAPE', tone: 'accent' },
+      { value: '0.7150', label: 'CANDIDATE WAPE', tone: 'warm' },
     ],
-    tech: [
-      'Python',
-      'PySpark',
-      'Delta Lake',
-      'MLflow',
-      'demand elasticity modeling',
-      'FastAPI',
-      'Kubernetes',
-    ],
+    tech: ['Python', 'Polars', 'LightGBM', 'MLflow', 'FastAPI'],
     narrative: {
       context: [
-        'Markdown timing and depth were set by heuristics that did not account for regional demand differences or how long stock had been sitting.',
-        'A markdown that is too shallow leaves inventory in the building, and one that is too deep gives away margin on units that would have sold anyway. Both failures are invisible unless the regions are compared against each other.',
+        'A deep discount can give away margin on items that would have sold anyway. A small one can leave stock on the shelf. I built Pricepoint to explore that tradeoff with public retail data.',
       ],
       constraints: [
-        'Markdowns are a scheduled business process, not a live auction. The model had to produce a defensible recommendation on a bi-monthly cadence rather than react continuously.',
-        'Regional demand differences are the whole point, so a single national elasticity curve would have reproduced the problem the system was built to fix.',
-        'Downstream systems consume price feeds, so the output had to be a stream the merchandising APIs could take, not a report someone re-keys.',
+        'Historical sales show what happened at the prices a retailer chose. They cannot tell me exactly how many units would have sold at a different price. I kept forecast accuracy separate from the question of whether a discount caused extra sales.',
       ],
       built: [
-        'Elasticity models per product family combined with stock age heuristics, producing regional markdown recommendations on a bi-monthly cadence, streamed as dynamic price feeds.',
-        'The MLOps stack underneath it: training, registry promotion, serving and monitoring, on the same standard as the rest of the pricing platform.',
+        'I built a tool that checks price options against inventory, cost and discount limits. It also rules out prices too far from those in the data.',
       ],
       architecture: [
-        'Demand elasticity is estimated per product family from Delta Lake history with PySpark, so the unit of the model matches the unit merchandising actually reasons about.',
-        'Stock age enters as a heuristic layer over the elasticity estimate rather than as another feature, which keeps the markdown recommendation explainable to the people signing off on it.',
-        'Models are versioned in MLflow and served behind FastAPI on Kubernetes, and the recommendations leave as dynamic price feeds to the merchandising APIs.',
+        'For each of eight test weeks, I limited the model to information available before the forecast. I also removed future records in 200 checks to confirm that earlier inputs stayed the same.',
       ],
       results: [
-        'Sell-through lifted 4.6 percent.',
-        'Regional markdowns now set twice a month from the model rather than from a flat heuristic.',
-        'Dynamic price feeds stream to the merchandising APIs on the same cadence.',
+        'The trailing average scored 0.7043 on weighted absolute percentage error (WAPE), compared with 0.7150 for the strongest candidate. Lower is better. The service returns the baseline forecast and records the candidate alongside it for comparison.',
+        'That choice has a visible consequence. Moving the price slider changes projected revenue, but the baseline predicts the same number of units at each price.',
       ],
       differently: [
-        'Build the regional holdout structure into the first release rather than retrofitting it, since clean regional controls are what made the sell-through number defensible.',
-        'The measurement design is part of the product. Retrofitting it cost a cycle and made the early results harder to argue for than they needed to be.',
+        'I would add stock availability before trying another model. An empty shelf and a product nobody wants can both produce a day with zero sales.',
       ],
     },
   },
   {
     slug: 'ml-platform',
     eyebrow: 'PLATFORM',
-    name: 'ML Platform and MLOps',
+    name: 'Risk data platform',
     thesis:
-      "The Azure Databricks platform, ingestion layer and MLOps standard that PromotionsAI, ClearanceAI and the rest of the team's models run on.",
+      'Could I reproduce a payment decision after a late report changed the data? I built Friction to check what the service knew at the moment it answered.',
     summary:
-      'The ingestion, feature, registry and release path underneath both pricing systems, plus the standard everyone else builds against.',
+      'I replayed synthetic payments and sign-ins through a data pipeline and a scoring API, then checked that both made the same decisions.',
     metrics: [
-      { value: '200K+', label: 'PREDICTIONS PER MONTH', tone: 'accent' },
-      { value: '40%', label: 'CUT IN RESEARCH TO PRODUCTION LEAD TIME', tone: 'accent' },
-      { value: '60%', label: 'FASTER EXPERIMENT TURNAROUND', tone: 'accent' },
-      { value: '99.9%', label: 'SERVICE SLA', tone: 'accent' },
-      { value: '70%', label: 'FASTER NEW SOURCE ONBOARDING', tone: 'accent' },
+      { value: '24.4M', label: 'SYNTHETIC PAYMENTS', tone: 'accent' },
+      { value: '31.3M', label: 'SYNTHETIC LOGINS', tone: 'accent' },
+      { value: '2', label: 'PROCESSING ENGINES', tone: 'accent' },
     ],
-    tech: [
-      'Azure Databricks',
-      'Delta Lake',
-      'MLflow',
-      'Terraform',
-      'PySpark',
-      'Docker',
-      'Kubernetes',
-      'Kafka',
-      'Azure Event Hubs',
-      'Azure Pipelines',
-      'Power BI',
-    ],
+    tech: ['PySpark', 'Databricks', 'Delta Lake', 'FastAPI', 'PostgreSQL', 'Terraform'],
     narrative: {
       context: [
-        'Two pricing systems and the rest of the team needed the same things: clean ingested data, features that are computed the same way in training and serving, a registry that gates promotion, and a release path that can be rolled back.',
-        'Built once as a platform, those are leverage. Built per project, they are four different ways to break production.',
+        'A payment service needs to respond immediately. A chargeback may arrive weeks later. If a training pipeline silently includes that later information, a model can look unusually good in testing and fail when it matters.',
       ],
       constraints: [
-        'Infrastructure is provisioned in Terraform, so environments have to be reproducible rather than clicked together.',
-        'The platform carries live pricing traffic, which puts a 99.9 percent service SLA on every change to it.',
-        'Merchandising, finance and engineering all need to see the same numbers, so KPI impact, data lineage and model health had to be surfaced rather than explained on request.',
+        'I used synthetic payment and login records. The pipeline had to handle repeated files, changes in delivery order and late reports without counting an event twice or letting future information influence an earlier decision.',
       ],
       built: [
-        'Automated feature pipelines and model registry promotion, Dockerized inference, unified MLflow lineage, blue-green releases through Azure Pipelines, and an automated A/B testing harness.',
-        'PySpark and Delta Lake ingestion with validation and enrichment, plus reusable connector and transformation libraries.',
-        'Cookiecutter project templates, Databricks job scaffolds and distributed training playbooks for Spark clusters.',
-        'Power BI and Azure-native dashboards surfacing KPI impact, data lineage and model health to merchandising, finance and engineering.',
-        'The runbooks and reproducible notebooks that carry new engineers through onboarding and hold up under audit review.',
+        'I wrote shared code for the batch pipeline and the API to calculate each input from earlier events. I also recorded the decision and the change to account state in one database transaction so a reviewer could trace the result.',
       ],
       architecture: [
-        'Source systems land through PySpark ingestion with validation and enrichment, against reusable connector libraries rather than a new script per feed.',
-        'Delta Lake is the versioned single source of truth, so training data and serving features are drawn from the same tables.',
-        'Feature pipelines compute and register automatically, distributed training runs on Spark clusters from templated jobs, and MLflow holds lineage and gates promotion.',
-        'Inference ships as Docker images through blue-green releases on Azure Pipelines, with monitoring and drift detection feeding back into retraining.',
+        'I ran the same transformations in open-source Spark and Databricks, compared the exported tables by checksum, then replayed recorded cases through the API. That final check tested whether the service and the offline pipeline agreed.',
       ],
       results: [
-        'Over 200,000 predictions served per month.',
-        'Research-to-production lead time cut 40 percent, experiment turnaround cut 60 percent.',
-        'A 99.9 percent service SLA held, with incident MTTR halved.',
-        'New source onboarding 70 percent faster on the reusable connector libraries.',
+        'The two engines produced matching tables after processing about 24.4 million synthetic payments and 31.3 million synthetic logins. The API matched the offline decisions in the replay.',
+        'The payment model passed the release checks. The login models missed at least one requirement each, so I kept the existing sign-in rules.',
       ],
       differently: [
-        'Ship the dashboards that show model health and data lineage at the same time as the first pipeline, not after it. The platform work is easier to fund and easier to defend once the people outside the team can see the same numbers you can.',
+        'I would interrupt the service just after the database commits but before the caller gets a response. Then I could check whether a retry returns the original decision without recording the payment twice.',
       ],
     },
   },
   {
     slug: 'evaluation',
     eyebrow: 'EVALUATION',
-    name: 'Frontier Model Evaluation',
+    name: 'Coding agent evaluation',
     thesis:
-      'Four years authoring benchmarks, grading agent trajectories and producing alignment training data for the labs building frontier models.',
+      'A coding agent can pass every test after calling a tool incorrectly. I built Trajectory to make those mistakes and recoveries visible.',
     summary:
-      'Benchmark authoring, agent trajectory grading and preference data for Handshake AI, Snorkel AI, Mercor and Outlier.',
+      'I tested five language models on twelve coding tasks and replayed their steps to see what a passing score missed.',
     metrics: [
-      { value: '200+', label: 'GOLDEN SOLUTION ENGINEERING TASKS', tone: 'accent' },
-      { value: '50+', label: 'ACCEPTED TERMINAL-BENCH ENVIRONMENTS', tone: 'accent' },
-      { value: '3,000+', label: 'PREFERENCE COMPARISONS', tone: 'accent' },
-      { value: '98%+', label: 'AGREEMENT WITH SENIOR REVIEWERS', tone: 'accent' },
-      { value: '500+', label: 'AI-GENERATED PULL REQUESTS ADJUDICATED', tone: 'accent' },
-      { value: '150+', label: 'VALIDATED MODEL-STUMPING PROMPTS', tone: 'accent' },
-      { value: '800+', label: 'EXPERT CODING PROMPTS', tone: 'accent' },
+      { value: '120', label: 'BENCHMARK RUNS', tone: 'accent' },
+      { value: '70', label: 'SOLVED RUNS', tone: 'accent' },
+      { value: '29', label: 'SOLVED WITH TOOL ERRORS', tone: 'warm' },
     ],
-    tech: [
-      'RLHF',
-      'DPO',
-      'SFT',
-      'Agentic Evaluation',
-      'Terminal-Bench',
-      'Rubric Design',
-      'Red-Teaming',
-      'Python',
-      'TypeScript',
-      'Go',
-    ],
+    tech: ['Python', 'Docker', 'FastAPI', 'LiteLLM'],
     narrative: {
       context: [
-        'The labs training frontier models need problems the models cannot already solve, graded by someone who can tell a correct trajectory from a lucky one.',
-        'It is close to code review, with one difference that changes the job: a failing agent does not throw. It produces a plausible run that quietly assumed shell state survived a runner boundary, and the grade has to say which of the two it was.',
+        'When I review an automated code change, I want to see what the agent tried, what it learned from the tests and whether it knew when to stop. A final patch leaves much of that history out.',
       ],
       constraints: [
-        'A benchmark task has to be hard for a frontier agent and still unambiguous and solvable, or it measures the prompt rather than the model.',
-        'Preference data is only worth what its consistency is worth, which is why blind audit rounds against senior reviewers are the real acceptance test.',
-        'Agent trajectories are long. Grading them means holding the whole run in view, not scoring the final answer.',
+        'The agent needed a working copy of the code but could not see the tests used to grade it. I also needed to distinguish a model mistake from an interrupted request.',
       ],
       built: [
-        "Authored 200+ golden-solution software engineering tasks for Handshake AI's Project Helix, building multi-file repository problems with hidden test suites and graded difficulty tiers across Python, TypeScript and Go, and passed Helix Screening with a top-decile reviewer rating.",
-        'Evaluated long-horizon coding-agent trajectories on real software workflows, scoring tool-use correctness, sub-goal decomposition, state tracking and recovery from failure, and surfaced systematic failures in tool-call sequencing and shell command grounding that fed directly into agent fine-tuning.',
-        'Authored 50+ accepted Terminal-Bench tasks for Snorkel AI under the Terminus 2 agent scaffold: containerized environments with reference solutions and automated verification tests, calibrated to challenge frontier agents while staying unambiguous and solvable.',
-        'Designed 150+ model-stumping prompts validated against GPT, Claude and Gemini-class baselines, plus graduate-level STEM question-answer pairs for Humanity’s Last Exam-class reasoning benchmarks that passed multi-layer expert review.',
-        'Ran 3,000+ side-by-side preference comparisons producing RLHF and DPO training data across helpfulness, harmlessness, honesty and completeness.',
+        'I built a replay viewer that pairs each tool call with its result. I ran five models on twelve tasks with two random seeds per task, giving me 120 runs to compare.',
       ],
       architecture: [
-        'A Terminal-Bench task is a container, a reference solution and an automated verification test. The verification test is the specification, so it is written before the task is called finished.',
-        'Trajectory grading runs against a rubric with separate scores for tool-use correctness, sub-goal decomposition, state tracking and recovery from failure, which is what turns a failed run into a labelled failure mode.',
-        'Preference comparisons are scored on helpfulness, harmlessness, honesty and completeness as separate axes, then reconciled against senior reviewers in blind audit rounds.',
-        'Safety-tier review sits on top, flagging policy violations, jailbreak attempts and unsafe completions and recommending rewrites that hold policy without dropping helpfulness.',
+        'Each agent worked in a Docker container. A second container received the final files and ran hidden tests. I included a test that should always fail to catch a broken test runner that reported success for everything.',
       ],
       results: [
-        '200+ golden-solution engineering tasks accepted, with a top-decile reviewer rating at Helix Screening.',
-        '50+ Terminal-Bench environments accepted under the Terminus 2 scaffold.',
-        '3,000+ preference comparisons at 98 percent or better agreement with senior reviewers.',
-        '500+ AI-generated pull requests adjudicated, 150+ validated model-stumping prompts, 800+ expert coding prompts.',
-        '20+ enterprise workflow environments simulating accounting, procurement and sales operations, with submissions accepted at scoring tiers up to 40 percent above baseline.',
+        'Of the 70 runs that passed, 29 included a tool call with invalid inputs. Those runs recovered well enough to finish. A pass rate alone would have hidden the issue.',
+        'The provider interrupted 48 initial runs. I retried each once under the same rule and kept all 23 interrupted retries in the results. That limits what I can conclude about relative model performance.',
       ],
       differently: [
-        'Write the verification test before the task prose, every time. The tasks that came back for revision were almost always the ones where the test was written last and quietly allowed two readings of the problem.',
+        'I would compare two versions of the same tool instructions on the same tasks. That would help me separate a confusing interface from a model that struggles to follow a clear one.',
       ],
     },
   },

@@ -1,33 +1,51 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { plannedPosts, writingEmptyState } from '@/content'
+import { formatPostDate, writingSummary, writingTitle } from '@/content'
+import { getPublishedPosts } from '@/lib/posts'
 import { SectionHeader } from '@/components/primitives/SectionHeader'
 import { Reveal } from '@/components/primitives/Reveal'
 
 export function WritingTeaser() {
+  const posts = getPublishedPosts().slice(0, 2)
+
   return (
     <section id="writing" aria-labelledby="writing-heading" className="section-pad below-fold">
       <div className="shell">
         <SectionHeader
           index="06"
           label="WRITING"
-          heading={writingEmptyState}
+          heading={writingTitle}
           headingId="writing-heading"
-          lede="Two posts are drafted. Both come out of work described above rather than from a reading list."
+          lede={writingSummary}
         />
 
         <ul className="grid gap-4 md:grid-cols-2">
-          {plannedPosts.map((post, index) => (
+          {posts.map((post, index) => (
             <Reveal as="li" key={post.slug} delay={index * 80}>
-              <article className="border-edge text-ink-3 flex h-full flex-col gap-4 rounded-[var(--radius-card)] border border-dashed p-6">
-                <p className="label">DRAFT</p>
-                <h3 className="font-display text-ink-2 text-[1.125rem] leading-snug font-semibold">
+              <Link
+                href={`/writing/${post.slug}`}
+                className="lit group/post flex h-full flex-col gap-4 rounded-[var(--radius-card)] p-6 sm:p-8"
+              >
+                <p className="mono text-ink-3 flex flex-wrap gap-3 text-xs tracking-[0.06em]">
+                  <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+                  <span aria-hidden>·</span>
+                  <span>{post.readingMinutes} min read</span>
+                </p>
+                <h3 className="font-display text-ink text-2xl leading-tight font-semibold tracking-tight">
                   {post.title}
                 </h3>
-                <p className="mono mt-auto text-[0.6875rem] tracking-[0.08em] uppercase">
-                  Not published yet
+                <p className="text-ink-2 max-w-[52ch] text-[0.9375rem] leading-relaxed">
+                  {post.description}
                 </p>
-              </article>
+                <span className="mono text-accent mt-auto inline-flex items-center gap-2 pt-3 text-xs tracking-[0.08em] uppercase">
+                  Read the note
+                  <ArrowRight
+                    aria-hidden
+                    size={14}
+                    className="transition-transform group-hover/post:translate-x-1"
+                  />
+                </span>
+              </Link>
             </Reveal>
           ))}
         </ul>
@@ -36,7 +54,7 @@ export function WritingTeaser() {
           href="/writing"
           className="mono text-accent mt-8 inline-flex h-11 items-center gap-2 text-[0.75rem] tracking-[0.08em] uppercase"
         >
-          Go to the writing index
+          All notes
           <ArrowRight aria-hidden size={14} />
         </Link>
       </div>

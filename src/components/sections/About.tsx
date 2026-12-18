@@ -25,7 +25,7 @@ export function About() {
             <div className="lg:sticky lg:top-24">
               <Reveal>
                 <div className="lit rounded-[var(--radius-card)] p-6">
-                  <p className="label mb-5">SPECIFICATION</p>
+                  <p className="label mb-5">AT A GLANCE</p>
                   <DefinitionList rows={specRows} />
                   <div className="border-edge mt-5 border-t pt-2">
                     <CopyRow
@@ -33,12 +33,6 @@ export function About() {
                       value={identity.email}
                       href={`mailto:${identity.email}`}
                       event="email_copy"
-                    />
-                    <CopyRow
-                      label="PHONE"
-                      value={identity.phone}
-                      href={identity.phoneHref}
-                      event="phone_copy"
                     />
                   </div>
                 </div>

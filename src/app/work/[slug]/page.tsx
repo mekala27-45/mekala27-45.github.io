@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { caseStudies, caseStudyBySlug, identity, seo } from '@/content'
+import { caseSources } from '@/content/projects'
 import type { CaseStudy } from '@/content/schema'
 import { MorphTitle } from '@/components/system/MorphTitle'
 import { Reveal } from '@/components/primitives/Reveal'
@@ -42,6 +43,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params
   const study = caseStudyBySlug(slug)
   if (!study) notFound()
+  const [repo, report] = caseSources[study.slug]
+  const source = `https://github.com/mekala27-45/${repo}`
 
   return (
     <article className="pb-24">
@@ -52,7 +55,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             className="mono text-ink-3 hover:text-accent mb-8 inline-flex h-11 items-center gap-2 text-[0.75rem] tracking-[0.08em] uppercase transition-colors"
           >
             <ArrowLeft aria-hidden size={14} />
-            All systems
+            All projects
           </Link>
           <p className="label mb-4">{study.eyebrow}</p>
           <MorphTitle
@@ -63,6 +66,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
             {study.name}
           </MorphTitle>
           <p className="text-lede text-ink-2 mt-5 max-w-[62ch]">{study.thesis}</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a className={buttonClasses('primary', 'md')} href={`${source}/blob/main/${report}`}>
+              View test results ↗
+            </a>
+            <a className={buttonClasses('ghost', 'md')} href={source}>
+              Source code ↗
+            </a>
+          </div>
           <ul className="mt-8 flex flex-wrap gap-1.5">
             {study.tech.map((item) => (
               <li
@@ -91,7 +102,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
           <div className="border-edge flex flex-wrap gap-3 border-t pt-10">
             <Link href="/#systems" className={buttonClasses('ghost', 'md')}>
-              Back to the systems
+              Back to projects
             </Link>
             <a
               href={identity.resumePath}
@@ -106,7 +117,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <aside className="lg:col-span-4" aria-labelledby="impact-heading">
           <div className="lg:sticky lg:top-24">
             <h2 id="impact-heading" className="label mb-6">
-              IMPACT
+              PROJECT RESULTS
             </h2>
             <ul className="divide-edge flex flex-col divide-y">
               {study.metrics.map((metric) => (

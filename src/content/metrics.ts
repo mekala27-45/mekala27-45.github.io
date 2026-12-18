@@ -1,81 +1,20 @@
 import type { Metric } from './schema'
 
-/** The four cells under the hero. Numbers come from the resume, unrounded. */
+function metric(value: string, label: string, tone: Metric['tone'] = 'accent'): Metric {
+  return { value, label, countTo: null, prefix: '', suffix: '', decimals: 0, tone }
+}
+
+// Public portfolio results. Each figure has a link to its source on the home page.
 export const heroMetrics: Metric[] = [
-  {
-    value: '$7.8M',
-    label: 'INCREMENTAL REVENUE FROM ML',
-    countTo: 7.8,
-    prefix: '$',
-    suffix: 'M',
-    decimals: 1,
-    tone: 'warm',
-  },
-  {
-    value: '200K+',
-    label: 'PREDICTIONS SERVED MONTHLY',
-    countTo: 200,
-    prefix: '',
-    suffix: 'K+',
-    decimals: 0,
-    tone: 'accent',
-  },
-  {
-    value: '99.9%',
-    label: 'PLATFORM SERVICE SLA',
-    countTo: 99.9,
-    prefix: '',
-    suffix: '%',
-    decimals: 1,
-    tone: 'accent',
-  },
-  {
-    value: '4 YRS',
-    label: 'PRODUCTION ML AND EVALUATION',
-    countTo: 4,
-    prefix: '',
-    suffix: ' YRS',
-    decimals: 0,
-    tone: 'accent',
-  },
+  metric('20', 'Merged open source PRs', 'warm'),
+  metric('15', 'External repositories'),
+  metric('99,433', 'Orders in Northstar'),
+  metric('120', 'Coding agent runs'),
 ]
 
-/** The four cells inside the evaluation section. */
 export const evaluationMetrics: Metric[] = [
-  {
-    value: '200+',
-    label: 'GOLDEN SOLUTION TASKS',
-    countTo: 200,
-    prefix: '',
-    suffix: '+',
-    decimals: 0,
-    tone: 'accent',
-  },
-  {
-    value: '50+',
-    label: 'TERMINAL-BENCH ENVIRONMENTS ACCEPTED',
-    countTo: 50,
-    prefix: '',
-    suffix: '+',
-    decimals: 0,
-    tone: 'accent',
-  },
-  {
-    value: '3,000+',
-    label: 'PREFERENCE COMPARISONS',
-    countTo: 3000,
-    prefix: '',
-    suffix: '+',
-    decimals: 0,
-    tone: 'accent',
-  },
-  {
-    value: '98%+',
-    label: 'SENIOR REVIEWER AGREEMENT',
-    countTo: 98,
-    prefix: '',
-    suffix: '%+',
-    decimals: 0,
-    tone: 'accent',
-  },
+  metric('5', 'Language models'),
+  metric('12', 'Coding tasks'),
+  metric('70 / 120', 'Runs that passed'),
+  metric('29 / 70', 'Passing runs with invalid tool calls', 'warm'),
 ]
