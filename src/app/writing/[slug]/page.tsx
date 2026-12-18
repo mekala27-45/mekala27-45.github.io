@@ -10,6 +10,7 @@ import { formatPostDate, identity } from '@/content'
 import { getPublishedPosts, getPost } from '@/lib/posts'
 import { ReadingProgress } from '@/components/writing/ReadingProgress'
 import { TableOfContents } from '@/components/writing/TableOfContents'
+import { ReceiptReview } from '@/components/writing/ReceiptReview'
 import { MissingTips, Handshake, ReceiptPilot } from '@/components/writing/CaseExamples'
 import { CodeBlock } from '@/components/writing/CodeBlock'
 
@@ -48,7 +49,7 @@ export default async function PostPage({ params }: PageProps) {
 
   const { content } = await compileMDX({
     source: post.body,
-    components: { pre: CodeBlock, MissingTips, Handshake, ReceiptPilot },
+    components: { pre: CodeBlock, MissingTips, Handshake, ReceiptPilot, ReceiptReview },
     options: {
       mdxOptions: {
         remarkPlugins: [remarkGfm],

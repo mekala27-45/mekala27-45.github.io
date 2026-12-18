@@ -38,3 +38,5 @@ python -m pytest tests/mcp_transport/test_base.py -k concurrent_callers_share_on
 ```
 
 The default protocol at the time skipped this handshake unless it fell back to an older version. Even then, the fix only retries initialization on a later call. Repeating a tool action, such as creating a booking after losing its confirmation, requires a separate check for duplicate writes.
+
+[Replay that booking in MCP Retry Lab](https://mekala27-45.github.io/mcp-retry-lab/). The first attempt commits a row. On the second attempt, the two versions of the tool leave different evidence in the database. The [Python package](https://github.com/mekala27-45/mcp-retry-lab) runs the experiment locally.

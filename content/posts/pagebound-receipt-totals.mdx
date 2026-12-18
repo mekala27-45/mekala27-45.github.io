@@ -9,6 +9,12 @@ On receipt `validation_097`, the number after TOTAL in the extracted text is **3
 
 A text reader can be confident about the digits in both boxes. The bookkeeper needs to know which box belongs to TOTAL.
 
+## Try the receipt review
+
+These three examples use synthetic boxes from the regression tests. Switch between the receipt layout and the order in which the text reader returned the boxes. The scores in these examples belong to the test fixtures.
+
+<ReceiptReview />
+
 ## Put the two readings side by side
 
 In [Pagebound](https://github.com/mekala27-45/pagebound/pull/1), the review screen shows both candidates, their positions and the reason the receipt needs attention. The [regression test](https://github.com/mekala27-45/pagebound/blob/a7ae733968e985a290bea25cfe8316941d1ebd05/tests/unit/test_receipt_queue.py#L16-L28) recreates the disagreement with three boxes. The reviewer sees both amounts and neither becomes an approved total.
@@ -26,7 +32,7 @@ A [separate pilot](https://github.com/mekala27-45/pagebound/blob/a7ae733968e985a
 
 That’s **five extra reviews for one fewer observed error**. Low confidence caught that particular error. On [another 68 receipts](https://github.com/mekala27-45/pagebound/blob/a7ae733968e985a290bea25cfe8316941d1ebd05/docs/RECEIPT-ABLATION-2026-12-15.md), a wrong amount scored 0.999. Cash minus change exposed the discrepancy.
 
-## Try the review screen
+## Run the full queue locally
 
 From the [draft revision](https://github.com/mekala27-45/pagebound/tree/a7ae733968e985a290bea25cfe8316941d1ebd05), use Python 3.12 and a fresh output directory.
 

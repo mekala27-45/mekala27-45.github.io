@@ -56,6 +56,40 @@ export function Systems() {
           ))}
         </div>
 
+        <div className="border-edge mt-10 border-y py-6">
+          <h3 className="text-ink font-display mb-4 text-2xl font-semibold">Try an experiment</h3>
+          <div className="grid gap-3 md:grid-cols-3">
+            {[
+              {
+                name: 'MCP Retry Lab',
+                task: 'Replay a booking after the confirmation disappears.',
+                href: 'https://mekala27-45.github.io/mcp-retry-lab/',
+              },
+              {
+                name: 'Northstar SQL checks',
+                task: 'Find the join that counts a payment twice.',
+                href: 'https://mekala27-45.github.io/northstar/sql-check/',
+              },
+              {
+                name: 'Pagebound',
+                task: 'Choose the right total from two readings of a receipt.',
+                href: '/writing/pagebound-receipt-totals#receipt-review',
+              },
+            ].map(({ name, task, href }) => (
+              <a
+                key={name}
+                href={href}
+                className="bg-sunken border-edge hover:border-accent rounded-xl border p-5"
+              >
+                <span className="text-accent font-semibold">
+                  {name} <span aria-hidden>↗</span>
+                </span>
+                <span className="text-ink-2 mt-2 block text-sm leading-relaxed">{task}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
         <h3 className="text-headline font-display mt-16 mb-7 font-semibold">Case studies</h3>
         <div className="grid gap-5 md:grid-cols-2">
           {caseStudies.map((study, index) => (

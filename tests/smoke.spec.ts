@@ -235,6 +235,43 @@ test.describe('smoke', () => {
     await expect(example.getByText('? 17 for review')).toBeVisible()
   })
 
+  test('a reader can inspect and reset the Pagebound fixtures', async ({ page }) => {
+    await page.goto('/writing/pagebound-receipt-totals#receipt-review', {
+      waitUntil: 'networkidle',
+    })
+    const demo = page.getByRole('region', { name: 'Synthetic receipt review' })
+    const button = (name: string) => demo.getByRole('button', { name, exact: true })
+    const status = demo.getByRole('status')
+    await button('OCR order').click()
+    await expect(button('OCR order')).toHaveAttribute('aria-pressed', 'true')
+    await button('30,000 IDR').click()
+    await expect(status).toContainText('belongs to another row')
+    await button('Receipt layout').click()
+    await button('25,000 IDR').click()
+    await expect(status).toContainText('25,000 IDR matches the reference.')
+    await button('Repeated amount').click()
+    await button('Flag for review').click()
+    await expect(status).toContainText('Two boxes share the row.')
+    await button('Low confidence').click()
+    await button('300 IDR').click()
+    await expect(status).toContainText('0.89 falls below the 0.90 threshold.')
+    await button('Reset demo').click()
+    await expect(button('Reading order')).toHaveAttribute('aria-pressed', 'true')
+    await expect(status).toContainText('Pick a candidate')
+  })
+
+  test('the experiments lead directly to three live demos', async ({ page }) => {
+    await page.goto('/')
+    const experiments = page.locator('#systems')
+    for (const href of [
+      'https://mekala27-45.github.io/mcp-retry-lab/',
+      'https://mekala27-45.github.io/northstar/sql-check/',
+      '/writing/pagebound-receipt-totals#receipt-review',
+    ]) {
+      await expect(experiments.locator('a[href="' + href + '"]')).toHaveCount(1)
+    }
+  })
+
   test('sitemap and robots are served', async ({ page }) => {
     const sitemap = await page.request.get('/sitemap.xml')
     expect(sitemap.status()).toBe(200)
