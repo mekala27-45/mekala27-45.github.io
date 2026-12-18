@@ -16,7 +16,10 @@ export function scrollToTarget(target: string | 'top'): void {
 
   const id = target.replace(/^#/, '')
   const element = document.getElementById(id)
-  if (!element) return
+  if (!element) {
+    if (target.startsWith('#')) window.location.assign(`/${target}`)
+    return
+  }
 
   if (scroller) scroller.scrollTo(element, { offset: -72 })
   else element.scrollIntoView({ behavior: 'smooth', block: 'start' })

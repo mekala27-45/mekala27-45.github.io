@@ -53,7 +53,7 @@ export function MobileSheet({ open, onOpenChange }: MobileSheetProps) {
             {navItems.map((item, index) => (
               <li key={item.id} className="sheet-item" style={{ '--i': index } as CSSProperties}>
                 <a
-                  href={item.href}
+                  href={`/${item.href}`}
                   onClick={(event) => {
                     event.preventDefault()
                     close()
@@ -77,10 +77,10 @@ export function MobileSheet({ open, onOpenChange }: MobileSheetProps) {
             {identity.email}
           </a>
           <a
-            href={identity.phoneHref}
+            href={identity.linkedinUrl}
             className="mono text-ink-2 hover:text-accent inline-flex min-h-11 items-center text-[0.8125rem]"
           >
-            {identity.phone}
+            LinkedIn
           </a>
           <a
             href={identity.resumePath}

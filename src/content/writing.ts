@@ -1,15 +1,17 @@
 import type { PlannedPost } from './schema'
 
-export const writingEmptyState = 'First posts landing soon'
+export const writingTitle = 'Engineering notes'
+export const writingSummary =
+  'I write about the tests behind my projects, what they caught and what I would check next.'
 
-/** The two posts that exist as drafts in /content/posts. */
-export const plannedPosts: PlannedPost[] = [
-  {
-    title: 'What breaks when you put a pricing model in front of 200,000 predictions a month',
-    slug: 'what-breaks-at-200k-predictions',
-  },
-  {
-    title: 'Writing Terminal-Bench tasks that frontier agents actually fail',
-    slug: 'terminal-bench-tasks-that-fail-agents',
-  },
-]
+// Published titles and descriptions come from the MDX frontmatter.
+export const plannedPosts: PlannedPost[] = []
+
+export function formatPostDate(date: string) {
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(date))
+}

@@ -21,7 +21,7 @@ type CardProps = {
 }
 
 const CANVAS = '#07090e'
-const ACCENT = '#00d7d9'
+const ACCENT = '#ff8b84'
 const INK = '#f3f4f6'
 const INK_3 = '#8b929e'
 const WARM = '#f9ad26'

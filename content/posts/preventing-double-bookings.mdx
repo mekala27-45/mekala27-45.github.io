@@ -1,0 +1,30 @@
+---
+title: 'Fifty requests for one appointment'
+description: 'I tested a booking service by sending 50 requests for the same slot. The harder problem was spotting a conflict between two different slots.'
+date: '2026-12-17'
+draft: false
+---
+
+In a local test of [Frontdesk](https://github.com/mekala27-45/frontdesk), my scheduling project for a fictional clinic, I wanted 49 requests to fail. Fifty callers were trying to book the same appointment. If the service told two of them to show up, the test had failed.
+
+## Two slots can share one resource
+
+Imagine a clinic that offers a half-hour visit at 9 a.m. and a 15-minute follow-up at 9:15. They have different slot IDs. Both look available. If the same clinician handles both visits, accepting one rules out the other.
+
+A unique booking per slot still allows that conflict. The clinician’s time is the resource I need to protect.
+
+## The cost of a wider lock
+
+In [the booking transaction](https://github.com/mekala27-45/frontdesk/blob/main/packages/scheduling/src/frontdesk_scheduling/engine.py), I lock the clinician’s row in PostgreSQL first. Then I check that the requested slot is still open and look for overlapping bookings or blocked time. The transaction records the booking and queues the calendar update together.
+
+That choice has a cost. With `SKIP LOCKED`, a second request can get a conflict while the first is still in progress, even if the two visits are hours apart. For a busier clinic, I would measure how often those requests get turned away before deciding whether to narrow the lock.
+
+## Check the answer and the database
+
+The [concurrency test](https://github.com/mekala27-45/frontdesk/blob/main/tests/test_scheduling.py) sent 50 requests with different caller IDs to the same slot. I checked what each caller heard and what the database kept.
+
+- One request succeeded.
+- The other 49 returned an HTTP 409 conflict.
+- PostgreSQL held exactly one booking for that slot.
+
+Those [recorded results](https://github.com/mekala27-45/frontdesk/blob/main/RESULTS.md#concurrent-slot-claims) cover one slot, a local database and a warmed connection pool. A separate test books one service, then tries another with the same clinician and identical hours. The next test I would add combines both problems by racing two different services whose appointment times overlap by just a few minutes.

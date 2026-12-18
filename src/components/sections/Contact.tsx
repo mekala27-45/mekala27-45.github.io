@@ -85,14 +85,14 @@ export function Contact() {
         >
           <p className="label mb-4">RESUME, AT A GLANCE</p>
           <p className="text-ink text-[1.0625rem] leading-snug font-semibold">{identity.name}</p>
-          <p className="text-ink-2 mt-1 text-[0.9375rem]">{identity.title}, Walmart</p>
+          <p className="text-ink-2 mt-1 text-[0.9375rem]">{identity.subtitle}</p>
           <p className="text-ink-2 mt-4 text-[0.9375rem] leading-relaxed">
-            Production ML at Walmart, four years of frontier model evaluation on contract, ETL and
-            forecasting at Tech Mahindra, and an MS in Data Science finishing in May 2026.
+            Experience at Walmart and Tech Mahindra, selected open source contributions and public
+            projects with links to the results.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="/resume" className={buttonClasses('ghost', 'md')}>
-              Read it as a web page
+              View online
             </a>
             <a
               href={identity.resumePath}

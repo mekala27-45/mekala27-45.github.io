@@ -10,7 +10,7 @@ export function Experience() {
         <SectionHeader
           index="04"
           label="EXPERIENCE"
-          heading="Four years, newest first"
+          heading="Work and education"
           headingId="experience-heading"
         />
 
@@ -33,12 +33,6 @@ export function Experience() {
                       {role.dates}
                     </p>
                   </div>
-
-                  {role.clients ? (
-                    <p className="mono text-ink-3 mt-3 text-[0.75rem] leading-relaxed">
-                      Clients: {role.clients.join(', ')}
-                    </p>
-                  ) : null}
 
                   <ul className="mt-5 flex flex-col gap-3">
                     {role.bullets.map((bullet) => (
@@ -77,7 +71,6 @@ export function Experience() {
               <p className="text-ink-2 mt-1 text-[0.9375rem]">
                 {entry.school}, {entry.location}
               </p>
-              <p className="mono text-ink-3 mt-2 text-[0.75rem] tracking-[0.08em]">{entry.date}</p>
             </Reveal>
           ))}
         </div>

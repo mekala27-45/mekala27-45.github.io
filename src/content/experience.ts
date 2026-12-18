@@ -6,100 +6,98 @@ export const roles: Role[] = [
     title: 'AI/ML Engineer',
     company: 'Walmart',
     location: 'Remote',
-    dates: 'November 2024 to Present',
+    dates: 'November 2024 to November 2026',
     bullets: [
-      'Built and operate the ML platform behind promotion and clearance pricing on Azure Databricks, Delta Lake and MLflow with Terraform-provisioned infrastructure, cutting research-to-production lead time 40 percent and serving over 200,000 predictions per month.',
-      'Shipped PromotionsAI, driving 5.5 million dollars in incremental revenue in its first full fiscal year and 2.3 million the following quarter.',
-      'Built and own the MLOps stack for ClearanceAI, lifting sell-through 4.6 percent.',
-      'Standardized MLOps across both systems and the ingestion pipelines, cutting experiment turnaround 60 percent, holding a 99.9 percent SLA and halving incident MTTR.',
-      'Automated ingestion, validation and enrichment with PySpark and Delta Lake and co-authored the reusable connector libraries, cutting new source onboarding 70 percent.',
+      'Built data pipelines in PySpark and Delta Lake to validate pricing inputs before they reached promotion and clearance models.',
+      'Delivered promotion recommendations through the API merchandising teams already used.',
+      'Tracked model versions with MLflow and automated deployment and rollback for pricing services.',
+      'Standardized SQL queries and Tableau reports so analysts could reuse the same calculations when comparing pricing results across periods.',
     ],
-    tech: [
-      'Azure Databricks',
-      'MLflow',
-      'Delta Lake',
-      'PySpark',
-      'Terraform',
-      'Kubernetes',
-      'Docker',
-      'Kafka',
-      'XGBoost',
-      'Python',
-    ],
-  },
-  {
-    id: 'contract-evaluation',
-    title: 'AI Training and Evaluation Specialist',
-    company: 'Contract',
-    location: 'Remote',
-    dates: 'November 2022 to Present',
-    clients: [
-      'Handshake AI',
-      'Snorkel AI',
-      'Mercor',
-      'Outlier AI',
-      'Alignerr',
-      'Welocalize',
-      'AfterQuery',
-      'FleetAI',
-      'SME Careers',
-    ],
-    bullets: [
-      "Authored 200+ golden-solution software engineering tasks for Handshake AI's Project Helix, building multi-file repository problems with hidden test suites and graded difficulty tiers across Python, TypeScript and Go, and passed Helix Screening with a top-decile reviewer rating.",
-      'Evaluated long-horizon coding-agent trajectories on real software workflows, scoring tool-use correctness, sub-goal decomposition, state tracking and recovery from failure, and surfaced systematic failures in tool-call sequencing and shell command grounding that fed directly into agent fine-tuning.',
-      'Authored 50+ accepted Terminal-Bench tasks for Snorkel AI under the Terminus 2 agent scaffold: containerized environments with reference solutions and automated verification tests, calibrated to challenge frontier agents while staying unambiguous and solvable.',
-      'Designed 150+ model-stumping prompts validated against GPT, Claude and Gemini-class baselines, plus graduate-level STEM question-answer pairs for reasoning benchmarks that passed multi-layer expert review.',
-    ],
-    tech: [
-      'RLHF',
-      'DPO',
-      'SFT',
-      'Agentic Evaluation',
-      'Terminal-Bench',
-      'Rubric Design',
-      'Red-Teaming',
-      'Python',
-      'TypeScript',
-      'Go',
-    ],
+    tech: ['Python', 'PySpark', 'Azure Databricks', 'Delta Lake', 'MLflow', 'Docker'],
   },
   {
     id: 'tech-mahindra',
     title: 'AI Engineer',
     company: 'Tech Mahindra',
     location: 'Hyderabad, India',
-    dates: 'May 2023 to July 2024',
+    dates: '2022 to 2024',
     bullets: [
-      'Built enterprise RAG and agentic AI systems with Azure OpenAI, Azure AI Search, LangGraph, Azure Cosmos DB and FastAPI, and delivered 10+ generative AI, NLP and machine learning proofs of concept for the public sector, pharmaceuticals, audit and healthcare.',
-      'Built a RAG platform over 15,000+ wind turbine engineering manuals that cut troubleshooting time 60 to 70 percent, and SmartDoc AI, which extracts 50+ fields from unstructured PDFs at 98 percent accuracy.',
-      'Built a multi-agent RAG platform for IFRS 18 compliance in LangChain and LangGraph, with hybrid retrieval (FAISS, ChromaDB, Azure AI Search, BM25, Cohere reranking) above 95 percent precision.',
-      'Quantized Llama 3 and TinyLlama to 4-bit and 8-bit GGUF with llama.cpp, cutting inference latency 50 percent, and deployed FastAPI microservices in Docker on Kubernetes in Azure.',
+      'Built a search service that helped technicians find troubleshooting instructions in wind turbine manuals.',
+      'Combined keyword and vector search to rank passages from financial reporting standards for review.',
+      'Developed Python APIs with FastAPI and deployed containerized services on Azure Kubernetes clusters.',
+      'Worked with reporting teams to trace discrepancies back to different definitions of the same metric and agree on a common calculation.',
     ],
-    tech: [
-      'Python',
-      'Azure OpenAI',
-      'LangGraph',
-      'LangChain',
-      'RAG',
-      'FAISS',
-      'FastAPI',
-      'Kubernetes',
-      'llama.cpp',
-    ],
+    tech: ['Python', 'FastAPI', 'Azure AI Search', 'FAISS', 'Docker', 'Kubernetes'],
   },
 ]
 
 export const education: Education[] = [
   {
-    degree: 'Master of Science, Data Science',
+    degree: 'Master of Science in Data Science',
     school: 'Montclair State University',
     location: 'Montclair, NJ',
-    date: 'May 2026',
   },
   {
-    degree: 'Bachelor of Technology, Artificial Intelligence and Data Science',
+    degree: 'Bachelor of Technology in Artificial Intelligence and Data Science',
     school: 'KL University',
     location: 'Hyderabad, India',
-    date: 'April 2024',
+  },
+]
+
+export const resumeSummary =
+  'Software engineer with four years of experience building APIs, data pipelines and machine learning systems for retail pricing and document search. My open source work includes fixes to XGBoost, Feast and the Google MCP Toolbox Python SDK.'
+
+export const resumeSkills = [
+  {
+    area: 'Software',
+    tools: 'Python, TypeScript, Node.js, FastAPI, PostgreSQL, Docker, Kubernetes',
+  },
+  {
+    area: 'Data and analytics',
+    tools: 'SQL, PySpark, Databricks, Delta Lake, dbt, DuckDB, Tableau',
+  },
+  {
+    area: 'Machine learning',
+    tools: 'PyTorch, XGBoost, MLflow, Azure AI Search, model evaluation',
+  },
+]
+
+export const resumeProjects = [
+  {
+    name: 'Frontdesk',
+    url: 'https://github.com/mekala27-45/frontdesk/blob/main/RESULTS.md',
+    description:
+      'Used PostgreSQL transactions to prevent double bookings. In a local test, 50 simultaneous requests for the same slot produced one confirmation and 49 rejections.',
+  },
+  {
+    name: 'Northstar',
+    url: 'https://github.com/mekala27-45/northstar',
+    description:
+      'Built a dbt warehouse for 99,433 Olist orders. Weekly reports flag incomplete data so missing delivery records do not look like a drop in sales.',
+  },
+  {
+    name: 'Trajectory',
+    url: 'https://github.com/mekala27-45/trajectory/blob/main/MODEL-RESULTS.md',
+    description:
+      'Evaluated five coding models across 120 runs. Step-by-step traces revealed that 29 of 70 successful runs included at least one invalid tool call.',
+  },
+]
+
+export const resumeContributions = [
+  {
+    name: 'XGBoost #12952',
+    url: 'https://github.com/dmlc/xgboost/pull/12952',
+    description: 'Fixed a Dask bug that silently changed the training objective for classifiers.',
+  },
+  {
+    name: 'Feast #7288',
+    url: 'https://github.com/feast-dev/feast/pull/7288',
+    description:
+      'Fixed a monitoring error that hid high rates of missing data in individual features.',
+  },
+  {
+    name: 'Google MCP Toolbox #847',
+    url: 'https://github.com/googleapis/mcp-toolbox-sdk-python/pull/847',
+    description: 'Enabled the Python client to retry a failed connection handshake.',
   },
 ]

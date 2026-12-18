@@ -16,10 +16,9 @@ export function Capabilities() {
       <div className="shell">
         <SectionHeader
           index="05"
-          label="CAPABILITIES"
-          heading="Marked by daily use, not by years"
+          label="SKILLS"
+          heading="Tools and methods"
           headingId="capabilities-heading"
-          lede="Filter by group and the matching capabilities move to the front. Nothing is hidden, because the shape of the whole list is part of the answer."
         />
         <Reveal>
           <CapabilityMatrix />

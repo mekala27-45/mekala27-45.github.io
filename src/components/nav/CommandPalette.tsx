@@ -3,14 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Command } from 'cmdk'
-import {
-  ArrowUpRight,
-  AtSign,
-  ExternalLink,
-  FileDown,
-  Phone,
-  SquareArrowOutUpRight,
-} from 'lucide-react'
+import { ArrowUpRight, AtSign, ExternalLink, FileDown, SquareArrowOutUpRight } from 'lucide-react'
 import { caseStudies, identity, navItems } from '@/content'
 import { scrollToTarget } from '@/lib/scroll'
 import { track } from '@/lib/analytics'
@@ -48,7 +41,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
 
   const close = () => onOpenChange(false)
 
-  const copy = async (value: string, message: string, event: 'email_copy' | 'phone_copy') => {
+  const copy = async (value: string, message: string, event: 'email_copy') => {
     close()
     try {
       await navigator.clipboard.writeText(value)
@@ -162,15 +155,6 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                   <AtSign aria-hidden size={15} />
                   Copy email
                   <span className="text-ink-3 ml-auto">{identity.email}</span>
-                </Command.Item>
-                <Command.Item
-                  value={`copy phone ${identity.phone}`}
-                  onSelect={() => void copy(identity.phone, 'Phone number copied', 'phone_copy')}
-                  className={itemClass}
-                >
-                  <Phone aria-hidden size={15} />
-                  Copy phone number
-                  <span className="text-ink-3 ml-auto">{identity.phone}</span>
                 </Command.Item>
               </Command.Group>
 

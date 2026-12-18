@@ -8,8 +8,6 @@ const person = {
   jobTitle: identity.title,
   description: seo.description,
   email: `mailto:${identity.email}`,
-  telephone: '+1-862-440-8042',
-  worksFor: { '@type': 'Organization', name: 'Walmart' },
   alumniOf: [
     {
       '@type': 'CollegeOrUniversity',
@@ -23,17 +21,13 @@ const person = {
     },
   ],
   knowsAbout: [
-    'Machine learning engineering',
+    'Software engineering',
+    'Backend development',
+    'Data engineering',
+    'Data analytics',
+    'Machine learning',
+    'Model evaluation',
     'MLOps',
-    'Azure Databricks',
-    'Delta Lake',
-    'MLflow',
-    'PySpark',
-    'Demand elasticity modeling',
-    'Price optimization',
-    'Frontier model evaluation',
-    'RLHF',
-    'Agentic trajectory evaluation',
   ],
   sameAs: [identity.linkedinUrl, identity.githubUrl],
   address: {

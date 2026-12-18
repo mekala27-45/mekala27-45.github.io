@@ -1,0 +1,26 @@
+---
+title: 'What a passing score can hide'
+description: 'Across 120 coding runs, I tracked which tasks agents solved and where they stumbled. Some of the most useful errors came from successful runs.'
+date: '2026-12-17'
+draft: false
+---
+
+A coding agent tried to fix a race condition in a Go project, ran the available tests and reported success. The tests it could see had passed. When I checked the [run record](https://github.com/mekala27-45/trajectory/blob/main/fixtures/model-runs/01a170ee-43a0-7066-8650-0d5e1a9bce91.json), the independent grader gave it **4 out of 10**. Resetting the program’s counters caused a crash.
+
+That gap is why I built [Trajectory](https://github.com/mekala27-45/trajectory) to keep both the final result and the steps that led to it.
+
+## What happened on the way to a pass?
+
+I ran five language models on 12 coding tasks, twice each. After each attempt, a fresh container ran hidden tests against the files the agent left behind. I also recorded the tools it called and the responses it received.
+
+Of the 120 runs, 70 solved the task. In **29 of those 70**, the agent made at least one tool call that the tool rejected. A request can fail because an argument is missing or has the wrong type. The agent can fix the request and still finish the job.
+
+That 41.4% figure counts successful runs with at least one such error. It says nothing about the percentage of individual calls that failed. To estimate how much time those mistakes cost, I would measure the steps between each rejection and the next successful attempt.
+
+## When the service gets in the way
+
+The model provider cut short 48 initial attempts. I reran each of those once under a rule set in advance and kept the replacement result. The provider cut short 23 of the reruns too.
+
+I would be cautious about ranking models on this sample. A timeout gives me a reason to investigate the service. A crash on reset gives me a specific test to add. Keeping those cases separate tells me where to start.
+
+You can [replay the Go task](https://mekala27-45.github.io/trajectory/runs/01a170ee-43a0-7066-8650-0d5e1a9bce91/) or [inspect the study results](https://github.com/mekala27-45/trajectory/blob/main/MODEL-RESULTS.md#failure-modes-on-runs-that-passed).

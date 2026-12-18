@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Check } from 'lucide-react'
 import { evaluationExamples } from '@/content'
 import { track } from '@/lib/analytics'
@@ -32,12 +32,12 @@ function ScoreDots({ score, label }: { score: number; label: string }) {
 export function RatingWidget() {
   const [index, setIndex] = useState(0)
   const [choice, setChoice] = useState<Choice | null>(null)
+  const question = useRef<HTMLParagraphElement>(null)
   const example = evaluationExamples[index]
 
   if (!example) return null
 
   const answered = choice !== null
-  const correct = choice === example.winner
 
   const pick = (next: Choice) => {
     if (answered) return
@@ -50,6 +50,7 @@ export function RatingWidget() {
       ((next % evaluationExamples.length) + evaluationExamples.length) % evaluationExamples.length,
     )
     setChoice(null)
+    requestAnimationFrame(() => question.current?.focus())
   }
 
   return (
@@ -72,7 +73,7 @@ export function RatingWidget() {
             >
               <span aria-hidden>{String(itemIndex + 1).padStart(2, '0')}</span>
               <span className="sr-only">
-                Example {itemIndex + 1}: {item.brief}
+                Example {itemIndex + 1} of {evaluationExamples.length}. {item.brief}
               </span>
             </button>
           ))}
@@ -80,14 +81,15 @@ export function RatingWidget() {
       </div>
 
       <div className="px-5 py-6 sm:px-7">
-        <p className="label mb-3">PROMPT</p>
-        <p className="bg-sunken border-edge text-ink-2 mono rounded-lg border p-4 text-[0.8125rem] leading-relaxed">
+        <p
+          ref={question}
+          tabIndex={-1}
+          className="text-ink max-w-[65ch] scroll-mt-28 text-lg leading-relaxed font-medium"
+        >
           {renderInlineCode(example.prompt)}
         </p>
 
-        <p className="label mt-8 mb-3">
-          {answered ? 'THE ANNOTATED COMPARISON' : 'WHICH RESPONSE IS STRONGER'}
-        </p>
+        <p className="label mt-6 mb-3">{answered ? 'MY REVIEW' : 'WHICH RESPONSE IS STRONGER?'}</p>
 
         <div className="grid gap-4 @[46rem]:grid-cols-2">
           {example.responses.map((response) => {
@@ -99,15 +101,14 @@ export function RatingWidget() {
                 type="button"
                 onClick={() => pick(response.key)}
                 aria-pressed={isChosen}
-                disabled={answered}
+                aria-disabled={answered}
                 className={cn(
-                  'border-edge-control bg-canvas flex flex-col gap-3 rounded-xl border p-4 text-left transition-colors disabled:cursor-default',
+                  'border-edge-control bg-canvas flex flex-col gap-3 rounded-xl border p-4 text-left transition-colors aria-disabled:cursor-default',
                   !answered && 'hover:border-accent/60',
-                  answered && isWinner && 'border-accent',
-                  answered && !isWinner && 'opacity-70',
+                  answered && isWinner && 'border-accent bg-accent-soft',
                 )}
               >
-                <span className="flex items-center justify-between gap-3">
+                <span className="flex w-full flex-wrap items-center justify-between gap-3">
                   <span className="mono text-ink text-[0.75rem] tracking-[0.14em]">
                     {response.model}
                   </span>
@@ -136,36 +137,11 @@ export function RatingWidget() {
           })}
         </div>
 
-        <div className="border-edge mt-6 border-t pt-5">
-          <p className="label mb-4">RUBRIC</p>
-          <ul className="grid gap-3 @[36rem]:grid-cols-2">
-            {example.rubric.map((row) => (
-              <li key={row.dimension} className="flex items-center justify-between gap-4">
-                <span className="mono text-ink-2 text-[0.75rem]">{row.dimension}</span>
-                {answered ? (
-                  <span className="flex items-center gap-4">
-                    <span className="mono text-ink-3 flex items-center gap-2 text-[0.6875rem]">
-                      A <ScoreDots score={row.a} label={`Response A ${row.dimension}`} />
-                    </span>
-                    <span className="mono text-ink-3 flex items-center gap-2 text-[0.6875rem]">
-                      B <ScoreDots score={row.b} label={`Response B ${row.dimension}`} />
-                    </span>
-                  </span>
-                ) : (
-                  <span className="mono text-ink-3 text-[0.6875rem]">scored after you choose</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div role="status" aria-live="polite" className="mt-6">
+        <div role="status" aria-live="polite">
           {answered ? (
-            <div className="bg-sunken border-edge rounded-xl border p-5">
+            <div className="bg-sunken border-edge mt-6 rounded-xl border p-5">
               <p className="mono text-accent mb-3 text-[0.6875rem] tracking-[0.14em] uppercase">
-                {correct
-                  ? `You picked ${choice}. That matches the annotation.`
-                  : `You picked ${choice}. The annotation went the other way.`}
+                You chose {choice}. I would choose {example.winner}.
               </p>
               <p className="text-ink mb-3 text-[0.9375rem] font-medium">
                 {example.annotation.verdict}
@@ -182,6 +158,28 @@ export function RatingWidget() {
         </div>
 
         {answered ? (
+          <details className="border-edge mt-4 border-b pb-3">
+            <summary className="text-ink-2 cursor-pointer py-3 text-sm">
+              How I scored each response on a five-point scale
+            </summary>
+            <ul className="grid gap-3 py-3 @[40rem]:grid-cols-2">
+              {example.rubric.map((row) => (
+                <li
+                  key={row.dimension}
+                  className="flex flex-wrap items-center justify-between gap-3"
+                >
+                  <span className="mono text-ink-2 text-xs">{row.dimension}</span>
+                  <span className="mono text-ink-2 flex items-center gap-3 text-xs">
+                    A <ScoreDots score={row.a} label={`Response A ${row.dimension}`} />
+                    B <ScoreDots score={row.b} label={`Response B ${row.dimension}`} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
+
+        {answered ? (
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -192,10 +190,10 @@ export function RatingWidget() {
             </button>
             <button
               type="button"
-              onClick={() => setChoice(null)}
+              onClick={() => goTo(index)}
               className="mono text-ink-3 hover:text-ink inline-flex h-11 items-center px-2 text-[0.75rem] tracking-[0.08em] uppercase transition-colors"
             >
-              Reset this one
+              Try again
             </button>
           </div>
         ) : null}

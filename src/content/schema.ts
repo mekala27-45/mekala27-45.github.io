@@ -15,14 +15,11 @@ export const identitySchema = z.object({
   subtitle: nonEmpty,
   location: nonEmpty,
   email: z.string().email(),
-  phone: nonEmpty,
-  phoneHref: nonEmpty,
   linkedin: nonEmpty,
   linkedinUrl: z.string().url(),
   github: nonEmpty,
   githubUrl: z.string().url(),
   repoUrl: z.string().url(),
-  workAuth: nonEmpty,
   status: nonEmpty,
   resumePath: nonEmpty,
   resumeFileName: nonEmpty,
@@ -58,7 +55,7 @@ export const caseStudyMetricSchema = z.object({
 
 export const caseStudySchema = z.object({
   slug: z.enum(['promotions-ai', 'clearance-ai', 'ml-platform', 'evaluation']),
-  eyebrow: z.enum(['PRICING ML', 'PLATFORM', 'EVALUATION']),
+  eyebrow: z.enum(['ANALYTICS', 'PRICING ML', 'PLATFORM', 'EVALUATION']),
   name: nonEmpty,
   thesis: nonEmpty,
   summary: nonEmpty,
@@ -150,12 +147,13 @@ export const educationSchema = z.object({
   degree: nonEmpty,
   school: nonEmpty,
   location: nonEmpty,
-  date: nonEmpty,
+  date: nonEmpty.optional(),
 })
 
 export const capabilitySchema = z.object({
   name: nonEmpty,
   group: z.enum([
+    'Software Engineering',
     'Machine Learning',
     'MLOps and Infrastructure',
     'Data Engineering',
@@ -164,7 +162,6 @@ export const capabilitySchema = z.object({
     'Analytics',
     'Languages',
   ]),
-  depth: z.enum(['daily', 'working']),
 })
 
 export const plannedPostSchema = z.object({

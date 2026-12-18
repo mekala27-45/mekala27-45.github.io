@@ -4,6 +4,8 @@ const ROUTES = [
   '/',
   '/resume',
   '/writing',
+  '/writing/preventing-double-bookings',
+  '/writing/when-coding-agents-pass',
   '/work/promotions-ai',
   '/work/clearance-ai',
   '/work/ml-platform',
@@ -35,9 +37,24 @@ test.describe('smoke', () => {
 
   test('home states the name, the role and a headline number', async ({ page }) => {
     await page.goto('/')
-    await expect(page.locator('h1')).toHaveText('AjayMekala')
-    await expect(page.getByText('AI/ML ENGINEER').first()).toBeVisible()
-    await expect(page.getByText('$7.8M')).toBeVisible()
+    await expect(page.locator('h1')).toHaveText('Ajay Mekala')
+    await expect(page.getByText('Software Engineering').first()).toBeVisible()
+    await expect(page.getByText('Merged open source PRs')).toBeVisible()
+  })
+
+  test('featured projects pair demos with code and published results', async ({ page }) => {
+    await page.goto('/')
+    for (const name of ['frontdesk', 'northstar', 'hardcase', 'trajectory']) {
+      const links = page.locator(`#${name} a`)
+      await expect(links).toHaveCount(3)
+      await expect(links.first()).toHaveAttribute(
+        'href',
+        `https://mekala27-45.github.io/${name}/${name === 'frontdesk' ? 'evidence/' : ''}`,
+      )
+      await expect(links.nth(1)).toHaveAttribute('href', `https://github.com/mekala27-45/${name}`)
+      await expect(links.nth(2)).toHaveAttribute('href', /\/blob\/main\//)
+    }
+    await expect(page.locator('#open-source a[href*="/pull/"]')).toHaveCount(4)
   })
 
   test('the resume downloads as a PDF', async ({ page }) => {
@@ -56,10 +73,10 @@ test.describe('smoke', () => {
     const palette = page.getByRole('dialog', { name: 'Command palette' })
     await expect(palette).toBeVisible()
     await page.keyboard.type('clearance')
-    await expect(palette.getByText('ClearanceAI')).toBeVisible()
+    await expect(palette.getByText('Clearance pricing')).toBeVisible()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/work\/clearance-ai/)
-    await expect(page.locator('h1')).toHaveText('ClearanceAI')
+    await expect(page.locator('h1')).toHaveText('Clearance pricing')
   })
 
   test('the evaluation widget reveals the annotation after a choice', async ({ page }) => {
@@ -81,7 +98,7 @@ test.describe('smoke', () => {
     await expect(widget.getByText('Stronger').first()).toBeVisible()
   })
 
-  test('the capability filter reorders and announces a count', async ({ page }) => {
+  test('the capability filter narrows results and announces a count', async ({ page }) => {
     await page.goto('/')
     const section = page.locator('#capabilities')
     await section.scrollIntoViewIfNeeded()
@@ -90,7 +107,7 @@ test.describe('smoke', () => {
     // actually takes, rather than assuming the first click is heard.
     await expect(async () => {
       await section.getByRole('button', { name: 'Evaluation', exact: true }).click()
-      await expect(section.getByText(/10 capabilities in Evaluation/)).toBeVisible({
+      await expect(section.getByText(/5 skills in Evaluation/)).toBeVisible({
         timeout: 2000,
       })
     }).toPass({ timeout: 30_000 })
@@ -99,6 +116,7 @@ test.describe('smoke', () => {
   test('every section heading is reachable from the page', async ({ page }) => {
     await page.goto('/')
     for (const id of [
+      'open-source',
       'profile',
       'systems',
       'evaluation',
