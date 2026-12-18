@@ -9,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: 'monthly', priority: 1 },
-    { url: `${SITE_URL}/resume`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/writing`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     ...caseStudies.map((study) => ({
       url: `${SITE_URL}/work/${study.slug}`,

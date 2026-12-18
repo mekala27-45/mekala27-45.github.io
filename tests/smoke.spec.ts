@@ -2,7 +2,6 @@ import { expect, test, type Page } from '@playwright/test'
 
 const ROUTES = [
   '/',
-  '/resume',
   '/writing',
   '/writing/preventing-double-bookings',
   '/writing/when-coding-agents-pass',
@@ -57,14 +56,15 @@ test.describe('smoke', () => {
     await expect(page.locator('#open-source a[href*="/pull/"]')).toHaveCount(4)
   })
 
-  test('the resume downloads as a PDF', async ({ page }) => {
+  test('retired document URLs are unavailable and absent from navigation', async ({ page }) => {
+    for (const path of ['/resume', '/resume.html', '/Ajay-Mekala-AI-ML-Engineer-Resume.pdf']) {
+      expect((await page.request.get(path)).status(), path).toBe(404)
+    }
     await page.goto('/')
-    const link = page.locator('a[download]').first()
-    const href = await link.getAttribute('href')
-    expect(href).toBe('/Ajay-Mekala-AI-ML-Engineer-Resume.pdf')
-    const head = await page.request.get(href ?? '')
-    expect(head.status()).toBe(200)
-    expect(head.headers()['content-type']).toContain('pdf')
+    await expect(page.locator('a[href*="resume" i], a[download]')).toHaveCount(0)
+    await expect(page.getByText(/\br[eé]sum[eé]\b/i)).toHaveCount(0)
+    const sitemap = await page.request.get('/sitemap.xml')
+    expect(await sitemap.text()).not.toContain('/resume')
   })
 
   test('the command palette opens, filters and navigates', async ({ page }) => {
@@ -72,6 +72,7 @@ test.describe('smoke', () => {
     await page.keyboard.press('ControlOrMeta+k')
     const palette = page.getByRole('dialog', { name: 'Command palette' })
     await expect(palette).toBeVisible()
+    await expect(palette.getByText(/\br[eé]sum[eé]\b/i)).toHaveCount(0)
     await page.keyboard.type('clearance')
     await expect(palette.getByText('Clearance pricing')).toBeVisible()
     await page.keyboard.press('Enter')

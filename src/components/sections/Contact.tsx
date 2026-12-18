@@ -1,11 +1,9 @@
-import { ExternalLink, FileDown } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import { contact, identity } from '@/content'
-import { resumeFileSize } from '@/lib/resume-meta'
 import { SectionHeader } from '@/components/primitives/SectionHeader'
 import { Reveal } from '@/components/primitives/Reveal'
 import { FieldBackdrop } from '@/components/hero/FieldBackdrop'
 import { EmailTarget } from '@/components/contact/EmailTarget'
-import { buttonClasses } from '@/components/primitives/Button'
 
 const links = [
   { label: 'LINKEDIN', value: identity.linkedin, href: identity.linkedinUrl },
@@ -13,8 +11,6 @@ const links = [
 ]
 
 export function Contact() {
-  const size = resumeFileSize()
-
   return (
     <section
       id="contact"
@@ -54,53 +50,6 @@ export function Contact() {
               </a>
             </Reveal>
           ))}
-        </div>
-
-        <Reveal className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a
-            href={identity.resumePath}
-            download={identity.resumeFileName}
-            className={buttonClasses('primary', 'lg', 'w-full sm:flex-1')}
-          >
-            <FileDown aria-hidden size={16} />
-            Download resume, PDF
-          </a>
-          <div className="flex items-center gap-3">
-            {size ? <span className="mono text-ink-3 text-[0.75rem]">{size}</span> : null}
-            <button
-              type="button"
-              // Native popover: no focus trap of my own, no extra JavaScript.
-              popoverTarget="resume-preview"
-              className={buttonClasses('quiet', 'md')}
-            >
-              Preview
-            </button>
-          </div>
-        </Reveal>
-
-        <div
-          id="resume-preview"
-          popover="auto"
-          className="lit m-auto w-[min(92vw,30rem)] rounded-[var(--radius-card)] p-6"
-        >
-          <p className="label mb-4">RESUME, AT A GLANCE</p>
-          <p className="text-ink text-[1.0625rem] leading-snug font-semibold">{identity.name}</p>
-          <p className="text-ink-2 mt-1 text-[0.9375rem]">{identity.subtitle}</p>
-          <p className="text-ink-2 mt-4 text-[0.9375rem] leading-relaxed">
-            Selected projects, open source contributions, technical skills and education.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href="/resume" className={buttonClasses('ghost', 'md')}>
-              View online
-            </a>
-            <a
-              href={identity.resumePath}
-              download={identity.resumeFileName}
-              className={buttonClasses('primary', 'md')}
-            >
-              Download PDF
-            </a>
-          </div>
         </div>
       </div>
     </section>

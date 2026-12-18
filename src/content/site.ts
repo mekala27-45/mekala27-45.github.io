@@ -20,8 +20,6 @@ export const identity: Identity = {
   githubUrl: 'https://github.com/mekala27-45',
   repoUrl: 'https://github.com/mekala27-45/mekala27-45.github.io',
   status: 'Open to opportunities in software, data and AI',
-  resumePath: '/Ajay-Mekala-AI-ML-Engineer-Resume.pdf',
-  resumeFileName: 'Ajay-Mekala-Resume.pdf',
 }
 
 export const seo = {
@@ -41,7 +39,6 @@ export const hero = {
   paragraph:
     'I build software that helps people book appointments, understand sales and search technical documents. I publish the code and tests so you can see how each system works.',
   primaryCta: { label: 'Explore projects', href: '#systems' },
-  secondaryCta: { label: 'Download resume' },
 } as const
 
 export const navItems: NavItem[] = [

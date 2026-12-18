@@ -36,12 +36,6 @@ test('case study page', async ({ page }) => {
   await expect(page).toHaveScreenshot('case-study.png', { animations: 'disabled' })
 })
 
-test('resume page', async ({ page }) => {
-  await page.goto('/resume', { waitUntil: 'networkidle' })
-  await page.waitForTimeout(400)
-  await expect(page).toHaveScreenshot('resume.png', { animations: 'disabled', fullPage: true })
-})
-
 test('light theme hero', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/', { waitUntil: 'networkidle' })

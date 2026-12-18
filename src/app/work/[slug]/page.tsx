@@ -104,13 +104,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <Link href="/#systems" className={buttonClasses('ghost', 'md')}>
               Back to projects
             </Link>
-            <a
-              href={identity.resumePath}
-              download={identity.resumeFileName}
-              className={buttonClasses('primary', 'md')}
-            >
-              Download resume
-            </a>
           </div>
         </div>
 

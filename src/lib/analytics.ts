@@ -1,5 +1,4 @@
 export type AnalyticsEvent =
-  | 'resume_download'
   | 'email_copy'
   | 'phone_copy'
   | 'case_study_open'

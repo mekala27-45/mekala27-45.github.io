@@ -4,8 +4,6 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import { X } from 'lucide-react'
 import { identity, navItems } from '@/content'
 import { scrollToTarget } from '@/lib/scroll'
-import { track } from '@/lib/analytics'
-import { buttonClasses } from '@/components/primitives/Button'
 
 type MobileSheetProps = {
   open: boolean
@@ -81,14 +79,6 @@ export function MobileSheet({ open, onOpenChange }: MobileSheetProps) {
             className="mono text-ink-2 hover:text-accent inline-flex min-h-11 items-center text-[0.8125rem]"
           >
             LinkedIn
-          </a>
-          <a
-            href={identity.resumePath}
-            download={identity.resumeFileName}
-            onClick={() => track('resume_download', { source: 'mobile_sheet' })}
-            className={buttonClasses('primary', 'md', 'mt-2 w-full')}
-          >
-            Download resume
           </a>
         </div>
       </div>
