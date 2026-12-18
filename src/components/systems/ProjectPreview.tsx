@@ -44,14 +44,16 @@ export function ProjectPreview({ slug, name }: { slug: keyof typeof shots; name:
           dialog.current?.showModal()
         }}
       >
-        <Image
-          src={src}
-          alt=""
-          width={1440}
-          height={900}
-          unoptimized
-          className={`absolute top-0 left-0 h-auto origin-top-left motion-safe:transition-transform motion-safe:group-hover/preview:scale-[1.025] ${shot.crop}`}
-        />
+        <span className="absolute inset-0 overflow-clip">
+          <Image
+            src={src}
+            alt=""
+            width={1440}
+            height={900}
+            unoptimized
+            className={`absolute top-0 left-0 h-auto origin-top-left motion-safe:transition-transform motion-safe:group-hover/preview:scale-[1.025] ${shot.crop}`}
+          />
+        </span>
         <span className="bg-canvas text-ink border-edge absolute right-2 bottom-2 grid size-9 place-items-center rounded-full border shadow-md">
           <Expand size={16} aria-hidden />
         </span>

@@ -10,17 +10,20 @@ export function CodeBlock({ children }: { children?: ReactNode }) {
   const { copied, copy } = useCopyToClipboard()
 
   return (
-    <div className="group/code relative">
+    <div className="flex items-start gap-2">
       <pre
         ref={node}
-        className="border-edge overflow-x-auto rounded-xl border bg-[var(--code-bg)] p-4"
+        tabIndex={0}
+        role="region"
+        aria-label="Code example"
+        className="border-edge min-w-0 flex-1 overflow-x-auto rounded-xl border bg-[var(--code-bg)] p-4"
       >
         {children}
       </pre>
       <button
         type="button"
         onClick={() => void copy(node.current?.innerText ?? '')}
-        className="border-edge-control bg-canvas text-ink-3 hover:text-accent absolute top-2.5 right-2.5 grid size-9 place-items-center rounded-lg border opacity-0 transition-opacity group-hover/code:opacity-100 focus-visible:opacity-100"
+        className="border-edge-control bg-canvas text-ink-3 hover:text-accent grid size-11 shrink-0 place-items-center rounded-lg border"
         aria-label={copied ? 'Code copied' : 'Copy code'}
       >
         {copied ? <Check aria-hidden size={14} /> : <Copy aria-hidden size={14} />}

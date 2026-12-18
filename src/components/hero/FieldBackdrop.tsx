@@ -18,11 +18,19 @@ type FieldBackdropProps = {
 function isCapable(): boolean {
   if (typeof navigator !== 'undefined') {
     const cores = navigator.hardwareConcurrency
-    if (typeof cores === 'number' && cores > 0 && cores < 4) return false
+    if (typeof cores === 'number' && cores > 0 && cores <= 4) return false
   }
   try {
     const canvas = document.createElement('canvas')
-    return Boolean(canvas.getContext('webgl') ?? canvas.getContext('experimental-webgl'))
+    const gl = canvas.getContext('webgl', {
+      failIfMajorPerformanceCaveat: true,
+      powerPreference: 'low-power',
+    })
+    if (!gl) return false
+    const info = gl.getExtension('WEBGL_debug_renderer_info')
+    const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : ''
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return !/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(renderer)
   } catch {
     return false
   }

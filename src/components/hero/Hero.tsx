@@ -23,7 +23,12 @@ export function Hero() {
           </h1>
           <p className="mono text-accent flex flex-wrap items-center gap-x-2 gap-y-1 text-xs tracking-[0.06em] uppercase sm:text-sm">
             <span>{hero.roleLine}</span>
-            <span className="text-ink-2">{hero.roleDetail}</span>
+            <span className="text-ink-2 basis-full sm:basis-auto">
+              <span className="hidden sm:inline" aria-hidden>
+                ·{' '}
+              </span>
+              {hero.roleDetail}
+            </span>
           </p>
           <p className="text-ink-2 max-w-[52ch] text-[1.0625rem] leading-[1.58] sm:text-[1.125rem]">
             {hero.paragraph}
