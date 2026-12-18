@@ -22,6 +22,8 @@ The [service calculation](https://github.com/feast-dev/feast/blob/7bfe536f6c19f3
 
 The average falls to **18%** while the maximum rises to **90%**. Both are useful. The first describes the inputs as a group. The second tells the team to investigate the tip field.
 
+<MissingTips />
+
 ## A smaller regression test
 
 [During review](https://github.com/feast-dev/feast/pull/7288#discussion_r4797521752), a maintainer suggested testing the aggregation step directly. The [final test](https://github.com/feast-dev/feast/blob/7bfe536f6c19f3a3fb8562a4a83b8c9051b5c837/sdk/python/tests/unit/monitoring/test_feature_service_aggregates.py#L24) supplies just two view summaries and checks the row that Feast saves. In a Feast development checkout at the linked revision, run this from the repository root.

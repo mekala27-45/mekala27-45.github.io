@@ -27,6 +27,8 @@ A closed session is different. If the server lacks a required capability, trying
 
 The [concurrency test](https://github.com/googleapis/mcp-toolbox-sdk-python/blob/6cf801dc98c8f1e780a8fe2ca1472dae7e52e87a/packages/toolbox-core/tests/mcp_transport/test_base.py#L316-L347) holds the second handshake open while two callers try to initialize. Both finish, and the count is **two attempts in total**. One failed. Both callers shared the next one.
 
+<Handshake />
+
 Run the test from a checkout of [Toolbox PR #847](https://github.com/googleapis/mcp-toolbox-sdk-python/pull/847) in a fresh Python 3.12 environment.
 
 ```sh

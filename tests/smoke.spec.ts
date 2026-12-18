@@ -202,6 +202,39 @@ test.describe('smoke', () => {
     expect(small, small.join('\n')).toEqual([])
   })
 
+  test('the missing tips example shows the alert boundary', async ({ page }) => {
+    await page.goto('/writing/feast-missing-values', { waitUntil: 'networkidle' })
+    const example = page.getByRole('region', { name: 'Would the alert fire?' })
+    await expect(example.getByText('Max 45% · Mean 22.5% · Quiet')).toBeVisible()
+    await expect(example.getByText('Max 90% · Mean 18% · Alert')).toBeVisible()
+    const slider = example.getByRole('slider')
+    await slider.fill('50')
+    await expect(example.getByText('Max 50% · Mean 10% · Quiet')).toBeVisible()
+    await slider.press('ArrowRight')
+    await expect(example.getByText('Max 51% · Mean 10.2% · Alert')).toBeVisible()
+  })
+
+  test('the handshake replay explains the saved error', async ({ page }) => {
+    await page.goto('/writing/mcp-handshake-retry', { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: 'Keep the failure' }).click()
+    await expect(page.getByText('Reads the saved failure')).toHaveCount(2)
+    await expect(page.getByText('1 handshake in total.', { exact: false })).toBeVisible()
+    await page.getByRole('button', { name: 'Share one retry' }).click()
+    await expect(page.getByText('Waits for handshake 2')).toBeVisible()
+    await expect(page.getByText('2 handshakes in total.', { exact: false })).toBeVisible()
+  })
+
+  test('the receipt pilot compares both rules', async ({ page }) => {
+    await page.goto('/writing/pagebound-receipt-totals', { waitUntil: 'networkidle' })
+    const example = page.getByRole('region', { name: 'Compare the same 32 receipts' })
+    await example.getByRole('button', { name: 'Reading order only' }).click()
+    await expect(example.getByText('× 1 wrong')).toBeVisible()
+    await expect(example.getByText('? 12 for review')).toBeVisible()
+    await example.getByRole('button', { name: 'Add checks' }).click()
+    await expect(example.getByText('× 0 wrong')).toBeVisible()
+    await expect(example.getByText('? 17 for review')).toBeVisible()
+  })
+
   test('sitemap and robots are served', async ({ page }) => {
     const sitemap = await page.request.get('/sitemap.xml')
     expect(sitemap.status()).toBe(200)
