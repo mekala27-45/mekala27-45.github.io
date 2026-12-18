@@ -6,7 +6,7 @@ import { SectionHeader } from '@/components/primitives/SectionHeader'
 import { Reveal } from '@/components/primitives/Reveal'
 
 export function WritingTeaser() {
-  const posts = getPublishedPosts().slice(0, 2)
+  const posts = getPublishedPosts().slice(0, 3)
 
   return (
     <section id="writing" aria-labelledby="writing-heading" className="section-pad below-fold">
@@ -19,7 +19,7 @@ export function WritingTeaser() {
           lede={writingSummary}
         />
 
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid gap-4 lg:grid-cols-3">
           {posts.map((post, index) => (
             <Reveal as="li" key={post.slug} delay={index * 80}>
               <Link
@@ -38,7 +38,7 @@ export function WritingTeaser() {
                   {post.description}
                 </p>
                 <span className="mono text-accent mt-auto inline-flex items-center gap-2 pt-3 text-xs tracking-[0.08em] uppercase">
-                  Read the note
+                  Read case study
                   <ArrowRight
                     aria-hidden
                     size={14}
@@ -54,7 +54,7 @@ export function WritingTeaser() {
           href="/writing"
           className="mono text-accent mt-8 inline-flex h-11 items-center gap-2 text-[0.75rem] tracking-[0.08em] uppercase"
         >
-          All notes
+          All articles
           <ArrowRight aria-hidden size={14} />
         </Link>
       </div>

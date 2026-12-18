@@ -37,7 +37,7 @@ export const hero = {
   roleLine: 'Software Engineering',
   roleDetail: 'Data & Analytics · Machine Learning',
   paragraph:
-    'I build software that helps people book appointments, understand sales and search technical documents. I publish the code and tests so you can see how each system works.',
+    'I build backend services, analytics tools and tests for AI agents. I also contribute fixes to open source projects including XGBoost, Feast and Apache Iceberg.',
   primaryCta: { label: 'Explore projects', href: '#systems' },
 } as const
 

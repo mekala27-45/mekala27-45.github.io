@@ -1,4 +1,5 @@
-import { contributions, mergedSearch } from '@/content'
+import Link from 'next/link'
+import { contributions } from '@/content'
 import { ArrowUpRight } from 'lucide-react'
 
 export function TrustBar() {
@@ -13,12 +14,12 @@ export function TrustBar() {
           <h2 id="oss-title" className="text-headline font-display font-semibold">
             Open source contributions
           </h2>
-          <a
-            href={mergedSearch}
+          <Link
+            href="/contributions"
             className="mono text-accent inline-flex min-h-11 items-center gap-1 text-sm hover:underline"
           >
-            All merged pull requests <ArrowUpRight size={16} aria-hidden />
-          </a>
+            Explore all 20 merged pull requests <ArrowUpRight size={16} aria-hidden />
+          </Link>
         </div>
         <ul className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
           {contributions.map(({ project, pr, fix }) => (

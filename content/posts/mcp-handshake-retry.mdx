@@ -1,0 +1,38 @@
+---
+title: 'One retry for two callers'
+description: 'A Python client kept reporting an outage after the server recovered. The clue was a request that never reached the server.'
+date: '2026-12-18'
+draft: false
+---
+
+In [the reproduction for Toolbox issue #846](https://github.com/googleapis/mcp-toolbox-sdk-python/issues/846), a Python client tries to load the same tool three times. All three calls report HTTP 503. The test server only rejects its first request.
+
+The clue is in the server log. **Only one request arrived.**
+
+## How the error survived the outage
+
+Some versions of the Model Context Protocol (MCP) require a handshake before a client can use a tool. Google’s Toolbox Python SDK lets several callers share that work. The first caller creates an asynchronous task. The others wait for its result.
+
+That task remembers how it finished. When the handshake failed, the client kept the failed task. Each later caller got the same exception before it could reach the network.
+
+## A race between the next two callers
+
+Discarding the failed task creates another question. If two callers arrive together, which one should start the next handshake?
+
+Following [the maintainer’s suggestion](https://github.com/googleapis/mcp-toolbox-sdk-python/issues/846#issuecomment-7549482822), the [merged change](https://github.com/googleapis/mcp-toolbox-sdk-python/blob/6cf801dc98c8f1e780a8fe2ca1472dae7e52e87a/packages/toolbox-core/src/toolbox_core/mcp_transport/transport_base.py#L99-L114) checks the task under the existing lock. With the session still open, the first caller can replace a failed or cancelled task. The second sees a handshake in progress and waits for it. A successful task stays available for reuse.
+
+A closed session is different. If the server lacks a required capability, trying again on a closed connection could hide that explanation behind a generic connection error. The client preserves the original failure.
+
+## Count the handshakes
+
+The [concurrency test](https://github.com/googleapis/mcp-toolbox-sdk-python/blob/6cf801dc98c8f1e780a8fe2ca1472dae7e52e87a/packages/toolbox-core/tests/mcp_transport/test_base.py#L316-L347) holds the second handshake open while two callers try to initialize. Both finish, and the count is **two attempts in total**. One failed. Both callers shared the next one.
+
+Run the test from a checkout of [Toolbox PR #847](https://github.com/googleapis/mcp-toolbox-sdk-python/pull/847) in a fresh Python 3.12 environment.
+
+```sh
+cd packages/toolbox-core
+python -m pip install -e '.[test]'
+python -m pytest tests/mcp_transport/test_base.py -k concurrent_callers_share_one_retry
+```
+
+The default protocol at the time skipped this handshake unless it fell back to an older version. Even then, the fix only retries initialization on a later call. Repeating a tool action, such as creating a booking after losing its confirmation, requires a separate check for duplicate writes.

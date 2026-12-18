@@ -1,0 +1,182 @@
+[
+  {
+    "repo": "googleapis/mcp-toolbox-sdk-python",
+    "number": 847,
+    "title": "fix(core): retry the MCP handshake after a failed attempt",
+    "summary": "Let the Python client recover after a failed handshake. Concurrent callers share one retry.",
+    "url": "https://github.com/googleapis/mcp-toolbox-sdk-python/pull/847",
+    "mergedAt": "2026-12-16T11:36:27Z",
+    "category": "AI tools"
+  },
+  {
+    "repo": "aeon-toolkit/aeon",
+    "number": 4151,
+    "title": "[BUG] Promote integer input before the Yeo-Johnson transform",
+    "summary": "Preserved fractional results when the Yeo–Johnson transform receives integer time series.",
+    "url": "https://github.com/aeon-toolkit/aeon/pull/4151",
+    "mergedAt": "2026-12-13T11:34:16Z",
+    "category": "Machine learning"
+  },
+  {
+    "repo": "uber/causalml",
+    "number": 1104,
+    "title": "Scale unnormalized AUUC and Qini bootstrap draws to the full sample",
+    "summary": "Rescaled bootstrap estimates for two uplift metrics. In simulations, coverage of 95% intervals rose from 61% to 94%.",
+    "url": "https://github.com/uber/causalml/pull/1104",
+    "mergedAt": "2026-12-13T07:44:04Z",
+    "category": "Machine learning"
+  },
+  {
+    "repo": "bytedance/deer-flow",
+    "number": 9046,
+    "title": "fix(title): keep the local fallback title on one line",
+    "summary": "Kept multiline prompts from pushing the model and token counts off the terminal status bar.",
+    "url": "https://github.com/bytedance/deer-flow/pull/9046",
+    "mergedAt": "2026-12-13T05:28:40Z",
+    "category": "AI tools"
+  },
+  {
+    "repo": "scikit-learn-contrib/category_encoders",
+    "number": 596,
+    "title": "Fix GrayEncoder ignoring the order of an ordered Categorical",
+    "summary": "Made Gray encoding respect the order of pandas categories so adjacent levels differ by one bit.",
+    "url": "https://github.com/scikit-learn-contrib/category_encoders/pull/596",
+    "mergedAt": "2026-12-13T00:48:20Z",
+    "category": "Machine learning"
+  },
+  {
+    "repo": "scikit-learn-contrib/category_encoders",
+    "number": 595,
+    "title": "Fix NestedCVWrapper failing on regression targets with an integer cv",
+    "summary": "Fixed cross-validation for continuous targets by choosing the fold strategy based on target type.",
+    "url": "https://github.com/scikit-learn-contrib/category_encoders/pull/595",
+    "mergedAt": "2026-12-13T00:39:02Z",
+    "category": "Machine learning"
+  },
+  {
+    "repo": "HKUDS/LightRAG",
+    "number": 5155,
+    "title": "fix(parser): flatten line breaks in native Markdown HTML tables",
+    "summary": "Kept multiline HTML tables in Markdown from breaking into unrelated paragraphs during document indexing.",
+    "url": "https://github.com/HKUDS/LightRAG/pull/5155",
+    "mergedAt": "2026-12-12T04:52:47Z",
+    "category": "Document processing"
+  },
+  {
+    "repo": "mozilla-ai/any-llm",
+    "number": 1760,
+    "title": "fix(tools): use the type arguments of generic Pydantic models in tool schemas",
+    "summary": "Fixed tool schemas that described lists of Pydantic objects as lists of strings.",
+    "url": "https://github.com/mozilla-ai/any-llm/pull/1760",
+    "mergedAt": "2026-12-11T10:59:31Z",
+    "category": "AI tools"
+  },
+  {
+    "repo": "dmlc/xgboost",
+    "number": 12952,
+    "title": "[dask] Keep the objective set on DaskXGBClassifier",
+    "summary": "Stopped the distributed Dask classifier from silently replacing a selected training objective.",
+    "url": "https://github.com/dmlc/xgboost/pull/12952",
+    "mergedAt": "2026-12-11T04:47:48Z",
+    "category": "Machine learning"
+  },
+  {
+    "repo": "Mirascope/mirascope",
+    "number": 3082,
+    "title": "fix(google): keep format.schema intact when sending strict formats",
+    "summary": "Protected reusable response schemas from changes made by the Google SDK during a request.",
+    "url": "https://github.com/Mirascope/mirascope/pull/3082",
+    "mergedAt": "2026-12-10T21:51:17Z",
+    "category": "AI tools"
+  },
+  {
+    "repo": "HKUDS/LightRAG",
+    "number": 5083,
+    "title": "fix(parser): read PPTX decks that hold a shape python-pptx cannot classify",
+    "summary": "Recovered slide text when an unrecognized PowerPoint shape would otherwise stop the entire import.",
+    "url": "https://github.com/HKUDS/LightRAG/pull/5083",
+    "mergedAt": "2026-12-10T17:09:49Z",
+    "category": "Document processing"
+  },
+  {
+    "repo": "feast-dev/feast",
+    "number": 7288,
+    "title": "fix: Compute feature service null rates from features, not view averages",
+    "summary": "Fixed a monitoring report that showed a maximum missing rate of 45% when one feature was 90% empty.",
+    "url": "https://github.com/feast-dev/feast/pull/7288",
+    "mergedAt": "2026-12-10T13:22:32Z",
+    "category": "Data engineering"
+  },
+  {
+    "repo": "feast-dev/feast",
+    "number": 7301,
+    "title": "fix: Report the window that transient metrics were read from",
+    "summary": "Aligned the dates shown in monitoring reports with the window actually queried when only an end date is given.",
+    "url": "https://github.com/feast-dev/feast/pull/7301",
+    "mergedAt": "2026-12-10T13:19:02Z",
+    "category": "Data engineering"
+  },
+  {
+    "repo": "apache/iceberg-python",
+    "number": 4661,
+    "title": "PyArrow: Delete NaN rows that match a not null filter",
+    "summary": "Made deletes match scans for non-null filters on floating-point columns containing NaN.",
+    "url": "https://github.com/apache/iceberg-python/pull/4661",
+    "mergedAt": "2026-12-09T22:29:05Z",
+    "category": "Data engineering"
+  },
+  {
+    "repo": "comet-ml/opik",
+    "number": 10167,
+    "title": "[issue-10166] [SDK] fix: correct metric docstring examples",
+    "summary": "Corrected five Python SDK examples whose metric scores, arguments or names differed from the code.",
+    "url": "https://github.com/comet-ml/opik/pull/10167",
+    "mergedAt": "2026-12-09T10:55:23Z",
+    "category": "AI tools"
+  },
+  {
+    "repo": "duckdb/dbt-duckdb",
+    "number": 989,
+    "title": "Add duckdb__safe_cast using try_cast",
+    "summary": "Added safe casting so an invalid value returns NULL without failing the entire query.",
+    "url": "https://github.com/duckdb/dbt-duckdb/pull/989",
+    "mergedAt": "2026-12-08T16:43:49Z",
+    "category": "Data engineering"
+  },
+  {
+    "repo": "HKUDS/LightRAG",
+    "number": 5009,
+    "title": "fix(evaluation): treat blank numeric settings as unset and reject EVAL_MAX_CONCURRENT below 1",
+    "summary": "Made blank evaluation settings use their defaults and rejected a zero concurrency limit that stalled runs.",
+    "url": "https://github.com/HKUDS/LightRAG/pull/5009",
+    "mergedAt": "2026-12-08T10:22:00Z",
+    "category": "AI tools"
+  },
+  {
+    "repo": "duckdb/dbt-duckdb",
+    "number": 986,
+    "title": "Fix merge failing when a model adds a column with on_schema_change ignore",
+    "summary": "Kept incremental merges working when a model adds a column and the target table ignores schema changes.",
+    "url": "https://github.com/duckdb/dbt-duckdb/pull/986",
+    "mergedAt": "2026-12-08T07:19:02Z",
+    "category": "Data engineering"
+  },
+  {
+    "repo": "lancedb/lancedb",
+    "number": 5484,
+    "title": "fix(python): convert JSON and map values in iterator batches on add and create_table",
+    "summary": "Fixed writes of JSON and map values when Python callers stream batches through an iterator.",
+    "url": "https://github.com/lancedb/lancedb/pull/5484",
+    "mergedAt": "2026-12-08T01:22:36Z",
+    "category": "Data engineering"
+  },
+  {
+    "repo": "HKUDS/DeepTutor",
+    "number": 3344,
+    "title": "fix(capabilities): match non-ASCII text in the MarginNote search regardless of case",
+    "summary": "Extended case-insensitive note search to Unicode so a search for STRASSE also finds Straße.",
+    "url": "https://github.com/HKUDS/DeepTutor/pull/3344",
+    "mergedAt": "2026-12-07T21:11:05Z",
+    "category": "Document processing"
+  }
+]

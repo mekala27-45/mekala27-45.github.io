@@ -1,0 +1,35 @@
+---
+title: 'Two totals on one receipt'
+description: 'A receipt reader found 30,000 and 25,000 rupiah with nearly identical confidence. I wanted to know when it should ask a bookkeeper to check.'
+date: '2026-12-18'
+draft: false
+---
+
+On receipt `validation_097`, the number after TOTAL in the extracted text is **30,000 IDR**. Look across the same row on the page and the number is **25,000 IDR**. Both confidence scores round to 1.000.
+
+A text reader can be confident about the digits in both boxes. The bookkeeper needs to know which box belongs to TOTAL.
+
+## Put the two readings side by side
+
+In [Pagebound](https://github.com/mekala27-45/pagebound/pull/1), the review screen shows both candidates, their positions and the reason the receipt needs attention. The [regression test](https://github.com/mekala27-45/pagebound/blob/a7ae733968e985a290bea25cfe8316941d1ebd05/tests/unit/test_receipt_queue.py#L16-L28) recreates the disagreement with three boxes. The reviewer sees both amounts and neither becomes an approved total.
+
+On 100 development receipts, 11 had a reading-order conflict. In all 11, the number beside the label matched the reference amount. That’s a good reason to show it first. I’d still want separate evidence before automatically accepting it.
+
+## What did an extra check cost?
+
+A [separate pilot](https://github.com/mekala27-45/pagebound/blob/a7ae733968e985a290bea25cfe8316941d1ebd05/docs/RECEIPT-REVIEW-2026-12-14.md) compared two rules on the same 32 held-out receipts. The first took the next box after TOTAL. The second checked position, confidence and payment details before staging a value in a local file.
+
+- The first rule staged 19 correct totals and one wrong total. It sent 12 receipts to review.
+- The second staged 15 correct totals and no wrong totals. It sent 17 receipts to review.
+
+That’s **five extra reviews for one fewer observed error**. Low confidence caught that particular error. On [another 68 receipts](https://github.com/mekala27-45/pagebound/blob/a7ae733968e985a290bea25cfe8316941d1ebd05/docs/RECEIPT-ABLATION-2026-12-15.md), a wrong amount scored 0.999. Cash minus change exposed the discrepancy.
+
+## Try the review screen
+
+From the [draft revision](https://github.com/mekala27-45/pagebound/tree/a7ae733968e985a290bea25cfe8316941d1ebd05), use Python 3.12 and a fresh output directory.
+
+```sh
+python -m evaluator.receipt_review.queue outputs/review --fetch
+```
+
+Open `outputs/review/index.html` and find `validation_097`. The [replay](https://github.com/mekala27-45/pagebound/blob/a7ae733968e985a290bea25cfe8316941d1ebd05/docs/RECEIPT-QUEUE-2026-12-16.md) uses archived RapidOCR results from Palakshchat15 on Park and colleagues’ CORD v2 receipts. It simulates review decisions. How long the extra checks take a bookkeeper is still an open question.

@@ -1,0 +1,33 @@
+---
+title: 'How Feast turned 90% into 45%'
+description: 'One feature was missing nine times out of ten. A monitoring summary cut that number in half. Five features were enough to expose two errors.'
+date: '2026-12-18'
+draft: false
+---
+
+Suppose a team sets an alert when any input to a model is missing more than half the time. In the example behind [my Feast fix](https://github.com/feast-dev/feast/pull/7288), one input was **90% missing**. The service reported a maximum of **45%**. That alert would have stayed quiet.
+
+## Five features in two groups
+
+Feast groups related model inputs into feature views. The example uses a driver service with two views. In `trips`, the distance is always present and the tip is missing 90% of the time. In `ratings`, all three scores are complete.
+
+The batch monitor had already calculated the right numbers for each view. The trouble came when it combined them.
+
+- For the maximum, it picked the larger of the two view averages, 45% and 0%. The missing tips disappeared into the average for trips.
+- For the mean, it gave the two views equal weight. That produced 22.5%, even though three of the five features came from ratings.
+
+## Count each feature once
+
+The [service calculation](https://github.com/feast-dev/feast/blob/7bfe536f6c19f3a3fb8562a4a83b8c9051b5c837/sdk/python/feast/monitoring/monitoring_utils.py#L321) now takes the highest maximum across views. For the mean, it multiplies each view average by its feature count before dividing by the total number of features.
+
+The average falls to **18%** while the maximum rises to **90%**. Both are useful. The first describes the inputs as a group. The second tells the team to investigate the tip field.
+
+## A smaller regression test
+
+[During review](https://github.com/feast-dev/feast/pull/7288#discussion_r4797521752), a maintainer suggested testing the aggregation step directly. The [final test](https://github.com/feast-dev/feast/blob/7bfe536f6c19f3a3fb8562a4a83b8c9051b5c837/sdk/python/tests/unit/monitoring/test_feature_service_aggregates.py#L24) supplies just two view summaries and checks the row that Feast saves. In a Feast development checkout at the linked revision, run this from the repository root.
+
+```sh
+python -m pytest sdk/python/tests/unit/monitoring/test_feature_service_aggregates.py
+```
+
+One limit remains. If a service selects only a few features from a view, the batch summary still includes the whole view. A team monitoring just those selected inputs needs finer-grained data.

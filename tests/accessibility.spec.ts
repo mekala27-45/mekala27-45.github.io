@@ -1,7 +1,16 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const ROUTES = ['/', '/writing', '/work/ml-platform', '/writing/when-coding-agents-pass']
+const ROUTES = [
+  '/',
+  '/writing',
+  '/contributions',
+  '/writing/feast-missing-values',
+  '/writing/mcp-handshake-retry',
+  '/writing/pagebound-receipt-totals',
+  '/work/ml-platform',
+  '/writing/when-coding-agents-pass',
+]
 
 test.describe('accessibility', () => {
   for (const route of ROUTES) {

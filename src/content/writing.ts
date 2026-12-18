@@ -1,8 +1,8 @@
 import type { PlannedPost } from './schema'
 
-export const writingTitle = 'Engineering notes'
+export const writingTitle = 'Engineering case studies'
 export const writingSummary =
-  'I write about the tests behind my projects, what they caught and what I would check next.'
+  'Three recent investigations into missing data, a failed connection and conflicting receipt totals. Each includes the code and a way to reproduce the result.'
 
 // Published titles and descriptions come from the MDX frontmatter.
 export const plannedPosts: PlannedPost[] = []

@@ -4,7 +4,7 @@ export const projects = [
     field: 'Backend engineering',
     outcome: '50 requests, one booking',
     description:
-      'I sent 50 simultaneous requests for one appointment to a local PostgreSQL database. One request booked it. The other 49 received a conflict response.',
+      'When 50 requests competed for one appointment in a local test, PostgreSQL recorded one booking. The other 49 requests received a conflict response.',
     stack: 'FastAPI · PostgreSQL · Docker',
     slug: 'frontdesk',
     demo: 'https://mekala27-45.github.io/frontdesk/evidence/',
@@ -28,11 +28,11 @@ export const projects = [
     field: 'Machine learning',
     outcome: '300 held-out search queries',
     description:
-      'I fine-tuned a scientific search model. The ranking score (nDCG@10) rose from 0.6451 to 0.6602 on the same test queries. The workbench lets you compare both models.',
+      'Fine-tuning improved the ranking score (nDCG@10) from 0.6451 to 0.6602 on the same scientific queries. Compare the training setup with the held-out evaluation.',
     stack: 'PyTorch · Transformers · ONNX',
     slug: 'hardcase',
     demo: 'https://mekala27-45.github.io/hardcase/',
-    action: 'Try search',
+    action: 'Open workbench',
     evidence: 'README.md',
   },
   {
@@ -40,11 +40,11 @@ export const projects = [
     field: 'AI evaluation',
     outcome: '29 passing runs with tool errors',
     description:
-      'I tracked five coding models across 120 runs. Of the 70 runs that passed, 29 included an invalid tool call. Step-by-step replays show how the agents recovered or got stuck.',
+      'Compare agents on matched tasks and inspect individual runs. A separate five-model study found invalid tool calls in 29 of the 70 runs that passed.',
     stack: 'Python · Docker · LiteLLM',
     slug: 'trajectory',
-    demo: 'https://mekala27-45.github.io/trajectory/',
-    action: 'Explore replays',
+    demo: 'https://mekala27-45.github.io/trajectory/reliability/',
+    action: 'Compare agents',
     evidence: 'MODEL-RESULTS.md',
   },
 ] as const

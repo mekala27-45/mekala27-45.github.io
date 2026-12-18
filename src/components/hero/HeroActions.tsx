@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 import * as m from 'motion/react-m'
 import { hero } from '@/content'
 import { useMagnetic } from '@/hooks/useMagnetic'
@@ -10,7 +12,7 @@ export function HeroActions() {
   const primary = useMagnetic()
 
   return (
-    <div className="flex">
+    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
       <m.a
         ref={primary.ref}
         href={hero.primaryCta.href}
@@ -25,6 +27,9 @@ export function HeroActions() {
       >
         {hero.primaryCta.label}
       </m.a>
+      <Link href="/contributions" className={buttonClasses('ghost', 'lg')}>
+        Open source
+      </Link>
     </div>
   )
 }

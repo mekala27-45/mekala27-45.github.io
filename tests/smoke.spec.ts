@@ -3,6 +3,10 @@ import { expect, test, type Page } from '@playwright/test'
 const ROUTES = [
   '/',
   '/writing',
+  '/contributions',
+  '/writing/feast-missing-values',
+  '/writing/mcp-handshake-retry',
+  '/writing/pagebound-receipt-totals',
   '/writing/preventing-double-bookings',
   '/writing/when-coding-agents-pass',
   '/work/promotions-ai',
@@ -48,12 +52,52 @@ test.describe('smoke', () => {
       await expect(links).toHaveCount(3)
       await expect(links.first()).toHaveAttribute(
         'href',
-        `https://mekala27-45.github.io/${name}/${name === 'frontdesk' ? 'evidence/' : ''}`,
+        `https://mekala27-45.github.io/${name}/${name === 'frontdesk' ? 'evidence/' : name === 'trajectory' ? 'reliability/' : ''}`,
       )
       await expect(links.nth(1)).toHaveAttribute('href', `https://github.com/mekala27-45/${name}`)
       await expect(links.nth(2)).toHaveAttribute('href', /\/blob\/main\//)
     }
     await expect(page.locator('#open-source a[href*="/pull/"]')).toHaveCount(4)
+  })
+
+  test('readers can switch between the pass rate and tool errors', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    const chart = page.getByRole('region', { name: 'What did the pass rate miss?' })
+    await expect(chart.getByText('Passed with invalid calls', { exact: true })).toBeVisible()
+    await chart.getByRole('button', { name: 'Pass or fail' }).click()
+    await expect(chart.getByText('70', { exact: true })).toBeVisible()
+    await chart.getByRole('button', { name: 'Tool errors' }).click()
+    await expect(chart.getByText('29', { exact: true })).toBeVisible()
+    await expect(chart.getByText('41', { exact: true })).toBeVisible()
+  })
+
+  test('preview images load and close with Escape', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    for (const name of ['Frontdesk', 'Northstar', 'Hardcase', 'Trajectory']) {
+      await page.getByRole('button', { name: 'Enlarge ' + name + ' screenshot' }).click()
+      const modal = page.getByRole('dialog', { name: name + ' screenshot' })
+      await expect(modal).toBeVisible()
+      await expect
+        .poll(() => modal.locator('img').evaluate((el) => (el as HTMLImageElement).naturalWidth))
+        .toBeGreaterThan(0)
+      await page.keyboard.press('Escape')
+      await expect(modal).not.toBeVisible()
+    }
+  })
+
+  test('each merged change has a unique source and the filters work', async ({ page }) => {
+    await page.goto('/contributions', { waitUntil: 'networkidle' })
+    const prLinks = page.locator('main a[href*="/pull/"]')
+    await expect(prLinks).toHaveCount(20)
+    const urls = await prLinks.evaluateAll((links) =>
+      links.map((item) => item.getAttribute('href') || ''),
+    )
+    expect(new Set(urls).size).toBe(20)
+    expect(new Set(urls.map((url) => url.split('/pull/')[0])).size).toBe(15)
+    await page.getByRole('button', { name: 'AI tools', exact: true }).click()
+    await expect(prLinks).toHaveCount(6)
+    await page.getByRole('button', { name: 'All', exact: true }).click()
+    await expect(prLinks).toHaveCount(20)
   })
 
   test('retired document URLs are unavailable and absent from navigation', async ({ page }) => {

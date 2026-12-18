@@ -1,3 +1,4 @@
+import { ProjectPreview } from '@/components/systems/ProjectPreview'
 import { caseStudies, toCardData } from '@/content'
 import { projects } from '@/content/projects'
 import { SectionHeader } from '@/components/primitives/SectionHeader'
@@ -14,7 +15,7 @@ export function Systems() {
           label="PROJECTS"
           heading="Selected work"
           headingId="systems-heading"
-          lede="These are independent projects. Each result links to the code, data or test run behind it."
+          lede="Open a demo, inspect the code or check the test behind each result. Select a screenshot for a closer look."
         />
         <div className="grid gap-5 md:grid-cols-2">
           {projects.map((item) => (
@@ -23,7 +24,8 @@ export function Systems() {
               id={item.slug}
               className="lit flex min-w-0 flex-col gap-4 rounded-[var(--radius-card)] p-6 sm:p-8"
             >
-              <p className="label">{item.field}</p>
+              <ProjectPreview name={item.name} slug={item.slug} />
+              <p className="label mt-2">{item.field}</p>
               <h3 className="text-headline font-display font-semibold">{item.name}</h3>
               <p className="text-accent font-medium">{item.outcome}</p>
               <p className="text-ink-2 leading-relaxed">{item.description}</p>

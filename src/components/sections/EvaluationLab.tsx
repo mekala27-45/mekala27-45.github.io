@@ -44,6 +44,12 @@ export function EvaluationLab() {
               Read the study and its limitations
             </a>
             <a
+              href="https://mekala27-45.github.io/trajectory/reliability/"
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              Compare runs and set thresholds
+            </a>
+            <a
               href="https://mekala27-45.github.io/trajectory/"
               className="inline-flex min-h-11 items-center underline underline-offset-4"
             >
