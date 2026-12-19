@@ -296,6 +296,41 @@ test.describe('smoke', () => {
     await expect(status).toContainText('Pick a candidate')
   })
 
+  test('a payment can confirm a receipt total or send it to review', async ({ page }) => {
+    await page.goto('/writing/pagebound-receipt-totals#receipt-review', {
+      waitUntil: 'networkidle',
+    })
+    const demo = page.getByRole('region', { name: 'Synthetic receipt review' })
+    const button = (name: string) => demo.getByRole('button', { name, exact: true })
+    const status = demo.getByRole('status')
+    const boxes = demo.locator('figure [aria-hidden="true"] > div')
+    await button('Payment check').click()
+    await expect(button('80,000 IDR')).toHaveAttribute('aria-pressed', 'true')
+    await expect(status).toContainText('Pagebound selects 20,000 IDR.')
+    await expect(boxes).toHaveCount(6)
+    await button('OCR order').click()
+    await expect(demo.locator('figcaption')).toContainText('100,000 immediately after')
+    const fits = await boxes.evaluateAll((items) =>
+      items.every((box) => box.scrollWidth <= box.clientWidth),
+    )
+    expect(fits).toBe(true)
+    await button('81,000 IDR').click()
+    await expect(status).toContainText('19,000 IDR.')
+    await expect(status).toContainText('flags it without replacing the total')
+    await expect(boxes.nth(4)).toContainText('81.000')
+    await expect(button('OCR order')).toHaveAttribute('aria-pressed', 'true')
+    await button('Missing').click()
+    await expect(boxes).toHaveCount(4)
+    await expect(status).toContainText('Review required.')
+    await button('Receipt layout').click()
+    await expect(demo.locator('figcaption')).toContainText('20,000 IDR sits beside TOTAL')
+    await button('Reset demo').click()
+    await expect(button('Reading order')).toHaveAttribute('aria-pressed', 'true')
+    await expect(button('Missing')).toHaveCount(0)
+    await button('Payment check').click()
+    await expect(status).toContainText('Pagebound selects 20,000 IDR.')
+  })
+
   test('the experiments lead directly to six live demos', async ({ page }) => {
     await page.goto('/')
     const experiments = page.locator('#systems')

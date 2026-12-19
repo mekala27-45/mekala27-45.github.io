@@ -11,7 +11,7 @@ A text reader can be confident about the digits in both boxes. The bookkeeper ne
 
 ## Try the receipt review
 
-These three examples use synthetic boxes from the regression tests. Switch between the receipt layout and the order in which the text reader returned the boxes. The scores in these examples belong to the test fixtures.
+These four examples use synthetic boxes from the regression tests. Switch between the receipt layout and the order in which the text reader returned the boxes. Then try **Payment check**. Change the amount of cash returned to the customer and see when the reader can resolve a disagreement.
 
 <ReceiptReview />
 
@@ -31,6 +31,12 @@ A [separate pilot](https://github.com/mekala27-45/pagebound/blob/a7ae733968e985a
 <ReceiptPilot />
 
 That’s **five extra reviews for one fewer observed error**. Low confidence caught that particular error. On [another 68 receipts](https://github.com/mekala27-45/pagebound/blob/a7ae733968e985a290bea25cfe8316941d1ebd05/docs/RECEIPT-ABLATION-2026-12-15.md), a wrong amount scored 0.999. Cash minus change exposed the discrepancy.
+
+That same check can also flag a correct total. On `test_099`, the total of **75,000 IDR** matched the reference, but the reader saw zero for both cash and change. Pagebound asked for a review. It never replaced the printed total with zero.
+
+## What if the reader misses the label?
+
+On [eight new receipts](https://github.com/mekala27-45/pagebound/blob/ad59b33733a94657b8e21d308fb8bddd5c1ce84a/docs/SROIE-OCR-2026-12-18.md) from a different dataset, both rules sent every receipt to review. Five had no unique total label in the Tesseract output. With no proposed amounts, there was no way to compare accuracy. The next question is whether grouping words differently can recover those labels.
 
 ## Run the full queue locally
 
