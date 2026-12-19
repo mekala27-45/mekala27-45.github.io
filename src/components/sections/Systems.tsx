@@ -86,6 +86,16 @@ export function Systems() {
                 href: 'https://mekala27-45.github.io/stream-recovery/',
               },
               {
+                name: 'Two-database recovery',
+                task: 'Replay three crashes and trace the extra $75 in the ledger.',
+                href: 'https://mekala27-45.github.io/stream-recovery/dual-store/#repeat_crash',
+              },
+              {
+                name: 'FrameFind',
+                task: 'Find a duplicate bug report, then try an outdated screenshot.',
+                href: 'https://mekala27-45.github.io/engineering-lab/2026-12-19-framefind/',
+              },
+              {
                 name: 'Pagebound',
                 task: 'Choose the right total from two readings of a receipt.',
                 href: '/writing/pagebound-receipt-totals#receipt-review',

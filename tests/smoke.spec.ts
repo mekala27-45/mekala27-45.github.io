@@ -336,9 +336,13 @@ test.describe('smoke', () => {
     await expect(status).toContainText('Pagebound selects 20,000 IDR.')
   })
 
-  test('the experiments lead directly to six live demos', async ({ page }) => {
+  test('the experiments lead directly to eight live demos', async ({ page }) => {
     await page.goto('/')
     const experiments = page.locator('#systems')
+    await expect(experiments.getByRole('link', { name: /Open release matrix/ })).toHaveAttribute(
+      'href',
+      'https://mekala27-45.github.io/trajectory/reliability/',
+    )
     for (const href of [
       'https://mekala27-45.github.io/mcp-retry-lab/',
       'https://mekala27-45.github.io/northstar/sql-check/',
@@ -346,6 +350,8 @@ test.describe('smoke', () => {
       'https://mekala27-45.github.io/datatrust-sql/',
       'https://mekala27-45.github.io/hopmark/',
       'https://mekala27-45.github.io/stream-recovery/',
+      'https://mekala27-45.github.io/stream-recovery/dual-store/#repeat_crash',
+      'https://mekala27-45.github.io/engineering-lab/2026-12-19-framefind/',
     ]) {
       await expect(experiments.locator('a[href="' + href + '"]')).toHaveCount(1)
     }

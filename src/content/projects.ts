@@ -40,11 +40,11 @@ export const projects = [
     field: 'AI evaluation',
     outcome: '29 passing runs with tool errors',
     description:
-      'Compare agents on matched tasks and inspect individual runs. A separate five-model study found invalid tool calls in 29 of the 70 runs that passed.',
+      'Compare agents against a baseline, protect critical tasks and replay failures. In a separate study of five models, 29 of 70 passing runs contained invalid tool calls.',
     stack: 'Python · Docker · LiteLLM',
     slug: 'trajectory',
     demo: 'https://mekala27-45.github.io/trajectory/reliability/',
-    action: 'Compare agents',
+    action: 'Open release matrix',
     evidence: 'MODEL-RESULTS.md',
   },
 ] as const
