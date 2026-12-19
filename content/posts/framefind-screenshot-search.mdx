@@ -1,0 +1,55 @@
+---
+title: 'When a screenshot changes the top match'
+description: 'Adding images helped FrameFind rank 52 more bug reports correctly and cost it two good matches. A closer look at the ties explains why.'
+date: '2026-12-19'
+draft: false
+---
+
+A tester writes “Popup will not close when returning.” Someone else has already filed “Dialog stuck over results.” Would you open a new ticket?
+
+[Try the first example in FrameFind](https://mekala27-45.github.io/engineering-lab/2026-12-19-framefind/). Select **Text only**. Four tickets tie on the words they share with the report. The right one comes fourth because the search breaks ties by ticket number. Select **Reset case** and the screenshot moves it to first.
+
+## What changed across 180 reports
+
+I built FrameFind to see whether an image could help find duplicates when people describe the same bug in different words. Each of the 180 synthetic test reports has one known match among 30 tickets.
+
+Text search put the right ticket first **80 times**. Adding a comparison of raw pixel patterns raised that to **112**. A small neural network trained in the browser on 480 generated screenshots brought it to **130**. I chose the image weight on a separate validation set, then kept it at 40% for the final comparison with the trained model.
+
+The net gain of 50 hides two different outcomes. The combined search moved 52 correct tickets into first place and knocked two out. Select **Stale** below to see what happened when the screenshot showed a different problem.
+
+<FrameFind />
+
+## A tie can look like a win
+
+Of the 52 gains, **24** broke a tie that text search had settled by ticket number. In the other **28**, the right ticket had scored strictly below the best text match. The distinction matters if the person reviewing a report already sees several suggestions.
+
+Both lost matches had also started as ties. In **Misleading match**, the right ticket describes an empty table. It came first in a four-way tie. Adding a relevant screenshot put a ticket about a loading screen just ahead of it. Both candidates were still in the top two.
+
+That is why I show three candidates and let the reviewer switch the image off. All the screens come from one generator, and every report has a duplicate. Before using this search to close tickets automatically, I would test it on real reports where the correct answer can be “none of these.”
+
+## Reproduce the comparison
+
+The [saved results](https://github.com/mekala27-45/engineering-lab/blob/6cd4f2e8d0c94c832d84918fa08cd09007a36522/projects/2026-12-19-framefind/results.json) give the totals for each method. To compare the same reports one at a time, open [the project at the tested revision](https://github.com/mekala27-45/engineering-lab/tree/6cd4f2e8d0c94c832d84918fa08cd09007a36522/projects/2026-12-19-framefind). From the FrameFind directory, run `./verify.sh` and then save the following as `paired.mjs`. Run `node paired.mjs` with Node 22 or newer.
+
+```js
+import { run, rank } from './demo/search.mjs'
+
+const { cases, report } = run()
+const groups = {}
+let tiesResolved = 0
+for (const { scores, key, attachment } of cases) {
+  const text = rank(scores, 0)
+  const hybrid = rank(scores, report.hybrid.weight)
+  const before = text[0].text === key
+  const after = hybrid[0].text === key
+  const result = before ? (after ? 'both' : 'lost') : after ? 'gained' : 'neither'
+  groups[attachment] ??= { both: 0, gained: 0, lost: 0, neither: 0 }
+  groups[attachment][result]++
+  const target = text.find((item) => item.text === key)
+  if (!before && after && target.score === text[0].score) tiesResolved++
+}
+console.table(groups)
+console.log({ tiesResolved })
+```
+
+All 52 gains came from reports with relevant screenshots. With stale attachments, text alone found five first matches out of 24 and the combined search found four. On the 22 reports with no image, the ranking stayed the same.

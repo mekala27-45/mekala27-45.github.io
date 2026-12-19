@@ -4,6 +4,7 @@ import changes from '../src/content/merged.json'
 const ROUTES = [
   '/',
   '/writing',
+  '/writing/framefind-screenshot-search',
   '/contributions',
   '/writing/feast-missing-values',
   '/writing/mcp-handshake-retry',
@@ -214,6 +215,27 @@ test.describe('smoke', () => {
         .map((node) => `${node.tagName} ${(node.textContent ?? '').trim().slice(0, 30)}`),
     )
     expect(small, small.join('\n')).toEqual([])
+  })
+
+  test('FrameFind counts gains and losses by screenshot type', async ({ page }) => {
+    await page.goto('/writing/framefind-screenshot-search', { waitUntil: 'networkidle' })
+    const chart = page.getByRole('region', { name: 'When did the right ticket rank first?' })
+    for (const [name, reportCount, text, hybrid, gained, lost] of [
+      ['Stale', 24, 5, 4, 0, 1],
+      ['Missing', 22, 13, 13, 0, 0],
+      ['Relevant', 134, 62, 113, 52, 1],
+      ['All', 180, 80, 130, 52, 2],
+    ] as const) {
+      const button = chart.getByRole('button', { name, exact: true })
+      await button.click()
+      await expect(button).toHaveAttribute('aria-pressed', 'true')
+      await expect(chart).toContainText(
+        `${reportCount} reports · Text alone ${text} · Combined search ${hybrid}`,
+      )
+      const both = text - lost
+      const neither = reportCount - both - gained - lost
+      await expect(chart.locator('strong')).toHaveText([both, gained, lost, neither].map(String))
+    }
   })
 
   test('the missing tips example shows the alert boundary', async ({ page }) => {

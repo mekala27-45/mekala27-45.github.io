@@ -163,3 +163,66 @@ export function ReceiptPilot() {
     </Example>
   )
 }
+
+const attachmentRows = [
+  { name: 'Relevant', both: 61, gained: 52, lost: 1, neither: 20 },
+  { name: 'Stale', both: 4, gained: 0, lost: 1, neither: 19 },
+  { name: 'Missing', both: 13, gained: 0, lost: 0, neither: 9 },
+]
+
+export function FrameFind() {
+  const [filter, setFilter] = useState('All')
+  const rows = attachmentRows.filter((row) => filter === 'All' || row.name === filter)
+  const sum = (key: 'both' | 'gained' | 'lost' | 'neither') =>
+    rows.reduce((total, row) => total + row[key], 0)
+  const both = sum('both')
+  const gained = sum('gained')
+  const lost = sum('lost')
+  const neither = sum('neither')
+  const total = both + gained + lost + neither
+
+  return (
+    <Example title="When did the right ticket rank first?">
+      <div role="group" aria-label="Screenshot type" className="flex flex-wrap gap-2">
+        {['All', ...attachmentRows.map((row) => row.name)].map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={name === filter}
+            onClick={() => setFilter(name)}
+            className="border-edge-control bg-canvas text-ink hover:border-accent aria-pressed:bg-ink aria-pressed:text-canvas min-h-11 rounded-lg border px-3 py-2 text-sm font-medium"
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite" aria-atomic="true" className="space-y-4 tabular-nums">
+        <p className="text-ink text-sm font-medium">
+          {total} reports · Text alone {both + lost} · Combined search {both + gained}
+        </p>
+        {[
+          { label: 'Both ranked it first', count: both, color: 'bg-ink-3' },
+          { label: 'Gained first place', count: gained, color: 'bg-accent' },
+          { label: 'Lost first place', count: lost, color: 'bg-warm' },
+          { label: 'Neither ranked it first', count: neither, color: 'bg-ink-3' },
+        ].map(({ label, count, color }) => (
+          <div key={label}>
+            <div className="flex justify-between gap-3 text-sm">
+              <span>{label}</span>
+              <strong>{count}</strong>
+            </div>
+            <div className="bg-edge mt-1 h-2 rounded-full" aria-hidden>
+              <div
+                className={`h-full rounded-full ${color}`}
+                style={{ width: (100 * count) / total + '%' }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="text-sm">
+        Each report counts once. Bar lengths show the share of reports in the selected group.
+      </p>
+    </Example>
+  )
+}
