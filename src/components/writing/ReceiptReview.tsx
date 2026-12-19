@@ -203,7 +203,7 @@ export function ReceiptReview() {
             type="button"
             key={item.name}
             className={control}
-            aria-pressed={example === item}
+            aria-pressed={example.name === item.name}
             onClick={() => select(item)}
           >
             {item.name}
