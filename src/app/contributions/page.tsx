@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
-import { mergedSearch } from '@/content'
-import changes from '@/content/merged.json'
+import { mergedCount, mergedSearch, repositoryCount } from '@/content'
 import { ContributionList } from './ContributionList'
 
 export const metadata: Metadata = {
@@ -13,7 +12,6 @@ export const metadata: Metadata = {
 }
 
 export default function ContributionsPage() {
-  const count = new Set(changes.map((c) => c.repo)).size
   return (
     <div className="shell pt-28 pb-24">
       <Link
@@ -24,7 +22,7 @@ export default function ContributionsPage() {
       </Link>
       <p className="label mb-4">Open source / December 2026</p>
       <h1 className="text-section font-display max-w-[18ch] font-semibold">
-        {changes.length} merged changes across {count} projects
+        {mergedCount} merged changes across {repositoryCount} projects
       </h1>
       <p className="text-ink-2 text-lede mt-5 max-w-[60ch]">
         A classifier changed its objective. A monitor hid missing data. These fixes started with

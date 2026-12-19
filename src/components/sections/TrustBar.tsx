@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { contributions } from '@/content'
+import { contributions, mergedCount } from '@/content'
 import { ArrowUpRight } from 'lucide-react'
 
 export function TrustBar() {
@@ -18,7 +18,7 @@ export function TrustBar() {
             href="/contributions"
             className="mono text-accent inline-flex min-h-11 items-center gap-1 text-sm hover:underline"
           >
-            Explore all 20 merged pull requests <ArrowUpRight size={16} aria-hidden />
+            Explore all {mergedCount} merged pull requests <ArrowUpRight size={16} aria-hidden />
           </Link>
         </div>
         <ul className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">

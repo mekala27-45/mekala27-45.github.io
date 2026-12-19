@@ -1,6 +1,6 @@
 # Ajay Mekala | Software, data and AI
 
-[Portfolio](https://mekala27-45.github.io/) · [20 merged contributions](https://mekala27-45.github.io/contributions) · [Case studies](https://mekala27-45.github.io/writing)
+[Portfolio](https://mekala27-45.github.io/) · [Merged contributions](https://mekala27-45.github.io/contributions) · [Case studies](https://mekala27-45.github.io/writing)
 
 Review 120 coding agent runs from two angles, inspect four project demos or explore upstream changes by area. The interactive run chart groups outcomes by count. It does not imply a chronological sequence.
 
@@ -27,7 +27,7 @@ Open [localhost:3000](http://localhost:3000). Run `npm run typecheck`, `npm run 
 ## Content
 
 - The [project index](src/content/projects.ts) maps demos to public evidence. The [case studies](src/content/case-studies.ts) retain existing URLs so shared links keep working.
-- The [open source index](src/content/merged.json) records each merged change. The [profile](src/content/site.ts) highlights four of them. The counts in [metrics](src/content/metrics.ts) are snapshots. Recheck them against the linked GitHub search before updating.
+- The [open source index](src/content/merged.json) records each merged change. The [profile](src/content/site.ts) highlights four of them. The homepage and contributions page count entries and distinct repositories from the same index. Verify each addition against the linked GitHub search.
 - The [background summary](src/content/experience.ts) supplies the work and education section.
 - The [posts](content/posts) use MDX frontmatter. The homepage, index and article pages use the same titles and summaries.
 - The [review exercise](src/content/evaluation.ts) uses original illustrations. The separate model study links directly to its dataset and limitations.

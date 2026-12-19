@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import changes from '../src/content/merged.json'
 
 const ROUTES = [
   '/',
@@ -43,6 +44,8 @@ test.describe('smoke', () => {
     await expect(page.locator('h1')).toHaveText('Ajay Mekala')
     await expect(page.getByText('Software Engineering').first()).toBeVisible()
     await expect(page.getByText('Merged open source PRs')).toBeVisible()
+    const overview = page.locator('#open-source a[href="/contributions"]')
+    await expect(overview).toContainText(`Explore all ${changes.length} merged pull requests`)
   })
 
   test('featured projects pair demos with code and published results', async ({ page }) => {
@@ -88,16 +91,27 @@ test.describe('smoke', () => {
   test('each merged change has a unique source and the filters work', async ({ page }) => {
     await page.goto('/contributions', { waitUntil: 'networkidle' })
     const prLinks = page.locator('main a[href*="/pull/"]')
-    await expect(prLinks).toHaveCount(20)
+    const sources = changes.map((change) => change.url)
+    const repos = new Set(changes.map((change) => change.repo))
+    await expect(page.locator('main h1')).toHaveText(
+      `${sources.length} merged changes across ${repos.size} projects`,
+    )
+    await expect(prLinks).toHaveCount(sources.length)
     const urls = await prLinks.evaluateAll((links) =>
       links.map((item) => item.getAttribute('href') || ''),
     )
-    expect(new Set(urls).size).toBe(20)
-    expect(new Set(urls.map((url) => url.split('/pull/')[0])).size).toBe(15)
+    expect(new Set(urls).size).toBe(sources.length)
+    expect(urls.sort()).toEqual(sources.sort())
+    expect(new Set(urls.map((url) => url.split('/pull/')[0])).size).toBe(repos.size)
+    await page.getByRole('button', { name: 'Machine learning', exact: true }).click()
+    const forecast = page.locator('main a[href="https://github.com/Nixtla/utilsforecast/pull/359"]')
+    await expect(forecast).toBeVisible()
     await page.getByRole('button', { name: 'AI tools', exact: true }).click()
-    await expect(prLinks).toHaveCount(6)
+    await expect(forecast).toHaveCount(0)
+    const aiTools = changes.filter((change) => change.category === 'AI tools')
+    await expect(prLinks).toHaveCount(aiTools.length)
     await page.getByRole('button', { name: 'All', exact: true }).click()
-    await expect(prLinks).toHaveCount(20)
+    await expect(prLinks).toHaveCount(sources.length)
   })
 
   test('retired document URLs are unavailable and absent from navigation', async ({ page }) => {

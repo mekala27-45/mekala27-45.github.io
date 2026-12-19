@@ -1,5 +1,14 @@
 [
   {
+    "repo": "Nixtla/utilsforecast",
+    "number": 359,
+    "title": "fix: number rectify horizons on the forecasts so a missing actual does not shift them",
+    "summary": "Kept forecast steps aligned when an observation was missing. If step 2 has no result, steps 3 and 4 keep their original numbers.",
+    "url": "https://github.com/Nixtla/utilsforecast/pull/359",
+    "mergedAt": "2026-12-18T07:58:01Z",
+    "category": "Machine learning"
+  },
+  {
     "repo": "googleapis/mcp-toolbox-sdk-python",
     "number": 847,
     "title": "fix(core): retry the MCP handshake after a failed attempt",
