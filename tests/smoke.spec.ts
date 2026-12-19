@@ -336,7 +336,7 @@ test.describe('smoke', () => {
     await expect(status).toContainText('Pagebound selects 20,000 IDR.')
   })
 
-  test('the experiments lead directly to eight live demos', async ({ page }) => {
+  test('the experiments lead directly to nine live demos', async ({ page }) => {
     await page.goto('/')
     const experiments = page.locator('#systems')
     await expect(experiments.getByRole('link', { name: /Open release matrix/ })).toHaveAttribute(
@@ -344,6 +344,7 @@ test.describe('smoke', () => {
       'https://mekala27-45.github.io/trajectory/reliability/',
     )
     for (const href of [
+      'https://mekala27-45.github.io/edge-vision/',
       'https://mekala27-45.github.io/mcp-retry-lab/',
       'https://mekala27-45.github.io/northstar/sql-check/',
       '/writing/pagebound-receipt-totals#receipt-review',
@@ -354,6 +355,24 @@ test.describe('smoke', () => {
       'https://mekala27-45.github.io/engineering-lab/2026-12-19-framefind/',
     ]) {
       await expect(experiments.locator('a[href="' + href + '"]')).toHaveCount(1)
+    }
+  })
+
+  test('visitors can narrow the experiments by subject and restore the list', async ({ page }) => {
+    await page.goto('/#experiments', { waitUntil: 'networkidle' })
+    const index = page.getByRole('region', { name: 'Try an experiment' })
+    for (const [name, count, item] of [
+      ['Data & SQL', 2, 'DataTrust SQL'],
+      ['Systems', 4, 'Two-database recovery'],
+      ['AI & ML', 3, 'EdgeVision'],
+      ['All demos', 9, 'Hopmark'],
+    ] as const) {
+      const button = index.getByRole('button', { name, exact: true })
+      await button.click()
+      await expect(button).toHaveAttribute('aria-pressed', 'true')
+      await expect(index.getByRole('link')).toHaveCount(count)
+      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 9 demos`)
+      await expect(index.getByRole('link', { name: new RegExp(item) })).toBeVisible()
     }
   })
 

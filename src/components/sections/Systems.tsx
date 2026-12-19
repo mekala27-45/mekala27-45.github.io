@@ -1,3 +1,4 @@
+import { ExperimentIndex } from '@/components/systems/ExperimentIndex'
 import { ProjectPreview } from '@/components/systems/ProjectPreview'
 import { caseStudies, toCardData } from '@/content'
 import { projects } from '@/content/projects'
@@ -56,64 +57,7 @@ export function Systems() {
           ))}
         </div>
 
-        <div className="border-edge mt-10 border-y py-6">
-          <h3 className="text-ink font-display mb-4 text-2xl font-semibold">Try an experiment</h3>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {[
-              {
-                name: 'MCP Retry Lab',
-                task: 'Replay a booking after the confirmation disappears.',
-                href: 'https://mekala27-45.github.io/mcp-retry-lab/',
-              },
-              {
-                name: 'Hopmark',
-                task: 'Find the network delay that a fixed alert rule missed.',
-                href: 'https://mekala27-45.github.io/hopmark/',
-              },
-              {
-                name: 'Northstar SQL checks',
-                task: 'Find the join that counts a payment twice.',
-                href: 'https://mekala27-45.github.io/northstar/sql-check/',
-              },
-              {
-                name: 'DataTrust SQL',
-                task: 'Trace a $100 overstatement back to two refunds.',
-                href: 'https://mekala27-45.github.io/datatrust-sql/',
-              },
-              {
-                name: 'StreamRecovery',
-                task: 'Crash a payment consumer and see which balance survives.',
-                href: 'https://mekala27-45.github.io/stream-recovery/',
-              },
-              {
-                name: 'Two-database recovery',
-                task: 'Replay three crashes and trace the extra $75 in the ledger.',
-                href: 'https://mekala27-45.github.io/stream-recovery/dual-store/#repeat_crash',
-              },
-              {
-                name: 'FrameFind',
-                task: 'Find a duplicate bug report, then try an outdated screenshot.',
-                href: 'https://mekala27-45.github.io/engineering-lab/2026-12-19-framefind/',
-              },
-              {
-                name: 'Pagebound',
-                task: 'Choose the right total from two readings of a receipt.',
-                href: '/writing/pagebound-receipt-totals#receipt-review',
-              },
-            ].map(({ name, task, href }) => (
-              <a
-                key={name}
-                href={href}
-                className="bg-sunken border-edge hover:border-accent rounded-xl border p-5"
-              >
-                <span className="text-accent font-semibold">
-                  {name} <span aria-hidden>↗</span>
-                </span>
-                <span className="text-ink-2 mt-2 block text-sm leading-relaxed">{task}</span>
-              </a>
-            ))}
-          </div>
-        </div>
+        <ExperimentIndex />
 
         <h3 className="text-headline font-display mt-16 mb-7 font-semibold">Case studies</h3>
         <div className="grid gap-5 md:grid-cols-2">
