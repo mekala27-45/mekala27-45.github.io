@@ -406,6 +406,21 @@ test.describe('smoke', () => {
     }
   })
 
+  test('reconcile a repeated sale in the published DataTrust workbook', async ({ page }) => {
+    await page.goto('/datatrust-sql/index.html')
+    await expect(page.locator('#cases button')).toHaveCount(36)
+    await expect(page.locator('#entry-note')).toContainText('refund #12')
+    await expect(page.locator('#delta')).toHaveText('+$100.00')
+    await page.locator('#compare-fix').click()
+    await expect(page.locator('#actual')).toHaveText('$75.00')
+    await expect(page.locator('#delta')).toHaveText('$0.00')
+    await page.locator('#compare-fix').click()
+    await page.locator('#next-mismatch').click()
+    await expect(page.locator('#delta')).toHaveText('+$0.30')
+    const fits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
+    expect(fits).toBe(true)
+  })
+
   test('sitemap and robots are served', async ({ page }) => {
     const sitemap = await page.request.get('/sitemap.xml')
     expect(sitemap.status()).toBe(200)
