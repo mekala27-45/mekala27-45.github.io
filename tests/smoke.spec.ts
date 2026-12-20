@@ -127,7 +127,7 @@ test.describe('smoke', () => {
   })
 
   test('the command palette opens, filters and navigates', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/', { waitUntil: 'networkidle' })
     await page.keyboard.press('ControlOrMeta+k')
     const palette = page.getByRole('dialog', { name: 'Command palette' })
     await expect(palette).toBeVisible()
@@ -294,6 +294,36 @@ test.describe('smoke', () => {
     await button('Reset demo').click()
     await expect(button('Reading order')).toHaveAttribute('aria-pressed', 'true')
     await expect(status).toContainText('Pick a candidate')
+  })
+
+  test('trace an OCR box between the scan and the printed receipt', async ({ page }) => {
+    await page.goto('/writing/pagebound-receipt-totals#receipt-review', {
+      waitUntil: 'networkidle',
+    })
+    const demo = page.getByRole('region', { name: 'Synthetic receipt review' })
+    const button = (name: string) => demo.getByRole('button', { name, exact: true })
+    const marker = demo.locator('figure [data-ink="true"]')
+    const trace = demo.getByRole('group', { name: 'Follow the scan' })
+    await expect(marker).toContainText('25.000')
+    await button('Previous box').press('Enter')
+    await expect(trace).toContainText('Box 3 of 3')
+    await expect(marker).toContainText('30.000')
+    await button('OCR order').click()
+    await expect(trace).toContainText('Row 2, column 2')
+    await expect(marker).toContainText('30.000')
+    await button('Next box').press('Space')
+    await expect(trace).toContainText('Box 1 of 3')
+    await demo.getByText('Compare readings', { exact: true }).click()
+    await expect(demo.locator('dd')).toHaveText(['30.000', '25.000'])
+    await button('Repeated amount').click()
+    await button('200 IDR').click()
+    await expect(demo.locator('figure [data-choice="true"]')).toHaveCount(2)
+    await expect(trace).toContainText('Box 2 of 3')
+    await button('Next box').click()
+    await expect(trace).toContainText('Box 3 of 3')
+    await button('Reset demo').click()
+    await expect(trace).toContainText('Box 1 of 3')
+    await expect(demo.locator('figure [data-choice="true"]')).toHaveCount(0)
   })
 
   test('a payment can confirm a receipt total or send it to review', async ({ page }) => {
