@@ -392,6 +392,10 @@ test.describe('smoke', () => {
       'https://mekala27-45.github.io/trajectory/agents/',
       'https://mekala27-45.github.io/bookline/',
       'https://mekala27-45.github.io/repopilot/',
+      'https://mekala27-45.github.io/doccite/',
+      'https://mekala27-45.github.io/sourcebrief/',
+      'https://mekala27-45.github.io/draftdesk/',
+      'https://mekala27-45.github.io/ragwatch/',
     ]) {
       await expect(index.locator('a[href="' + href + '"]')).toHaveCount(1)
     }
@@ -410,24 +414,24 @@ test.describe('smoke', () => {
     await expect(index.getByRole('link', { name: /Bookline/ })).toBeVisible()
     await index.getByRole('button', { name: 'Clear filters' }).click()
     await expect(search).toHaveValue('')
-    await expect(index.getByRole('link')).toHaveCount(17)
+    await expect(index.getByRole('link')).toHaveCount(21)
   })
 
   test('visitors can narrow the experiments by subject and restore the list', async ({ page }) => {
     await page.goto('/#experiments', { waitUntil: 'networkidle' })
     const index = page.getByRole('region', { name: 'Try an experiment' })
     for (const [name, count, items] of [
-      ['Data & SQL', 5, ['DataTrust SQL', 'Sheetwise', 'MetricQuery', 'Funnelpath']],
-      ['Operations', 3, ['ActionLedger', 'Gatefold', 'Bookline']],
+      ['Data & SQL', 6, ['DataTrust SQL', 'Sheetwise', 'MetricQuery', 'Funnelpath', 'Sourcebrief']],
+      ['Operations', 4, ['ActionLedger', 'Gatefold', 'Bookline', 'Draftdesk']],
       ['Systems', 5, ['Two-database recovery', 'RepoPilot']],
-      ['AI & ML', 4, ['EdgeVision', 'Agent map']],
-      ['All demos', 17, ['Hopmark']],
+      ['AI & ML', 6, ['EdgeVision', 'Agent map', 'DocCite', 'Ragwatch']],
+      ['All demos', 21, ['Hopmark']],
     ] as const) {
       const button = index.getByRole('button', { name, exact: true })
       await button.click()
       await expect(button).toHaveAttribute('aria-pressed', 'true')
       await expect(index.getByRole('link')).toHaveCount(count)
-      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 17 demos`)
+      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 21 demos`)
       for (const item of items) {
         await expect(index.getByRole('link', { name: new RegExp(item) })).toBeVisible()
       }

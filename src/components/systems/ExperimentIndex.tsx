@@ -105,6 +105,30 @@ const demos = [
     task: 'Inspect a Rust test patch and try applying it before approval.',
     href: 'https://mekala27-45.github.io/repopilot/',
   },
+  {
+    name: 'DocCite',
+    topic: 'AI & ML',
+    task: 'Ask a handbook question and jump to the exact passage behind each answer.',
+    href: 'https://mekala27-45.github.io/doccite/',
+  },
+  {
+    name: 'Sourcebrief',
+    topic: 'Data & SQL',
+    task: 'Remove the retailer listing and see why two conflicting prices become one.',
+    href: 'https://mekala27-45.github.io/sourcebrief/',
+  },
+  {
+    name: 'Draftdesk',
+    topic: 'Operations',
+    task: 'Edit a sample reply and see which unsupported amounts block approval.',
+    href: 'https://mekala27-45.github.io/draftdesk/',
+  },
+  {
+    name: 'Ragwatch',
+    topic: 'AI & ML',
+    task: 'Test a quality threshold on paired retrieval runs and inspect the failing cases.',
+    href: 'https://mekala27-45.github.io/ragwatch/',
+  },
 ]
 
 const topics = ['All demos', 'AI & ML', 'Data & SQL', 'Systems', 'Operations']
