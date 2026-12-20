@@ -57,9 +57,39 @@ const demos = [
     task: 'Choose the right total from two readings of a receipt.',
     href: '/writing/pagebound-receipt-totals#receipt-review',
   },
+  {
+    name: 'Sheetwise',
+    topic: 'Data & SQL',
+    task: 'Trace a sales total to its source cells, then edit a value and check the result.',
+    href: 'https://mekala27-45.github.io/sheetwise/',
+  },
+  {
+    name: 'MetricQuery',
+    topic: 'Data & SQL',
+    task: 'Ask for revenue by region and inspect the SQL behind the answer.',
+    href: 'https://mekala27-45.github.io/metricquery/',
+  },
+  {
+    name: 'Funnelpath',
+    topic: 'Data & SQL',
+    task: 'Compare Free and Pro conversions after shortening the purchase window to six hours.',
+    href: 'https://mekala27-45.github.io/funnelpath/',
+  },
+  {
+    name: 'ActionLedger',
+    topic: 'Operations',
+    task: 'Resolve conflicting owners in meeting notes and review the follow-up draft.',
+    href: 'https://mekala27-45.github.io/actionledger/',
+  },
+  {
+    name: 'Gatefold',
+    topic: 'Operations',
+    task: 'Assign airport gates, then replay a late arrival to see which flights lose a gate.',
+    href: 'https://mekala27-45.github.io/turnaround/gatefold.html',
+  },
 ]
 
-const topics = ['All demos', 'AI & ML', 'Data & SQL', 'Systems']
+const topics = ['All demos', 'AI & ML', 'Data & SQL', 'Systems', 'Operations']
 
 export function ExperimentIndex() {
   const [topic, setTopic] = useState(topics[0])

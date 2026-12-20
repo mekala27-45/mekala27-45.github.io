@@ -366,13 +366,14 @@ test.describe('smoke', () => {
     await expect(status).toContainText('Pagebound selects 20,000 IDR.')
   })
 
-  test('the experiments lead directly to nine live demos', async ({ page }) => {
+  test('each experiment links directly to its live demo', async ({ page }) => {
     await page.goto('/')
     const experiments = page.locator('#systems')
     await expect(experiments.getByRole('link', { name: /Open release matrix/ })).toHaveAttribute(
       'href',
       'https://mekala27-45.github.io/trajectory/reliability/',
     )
+    const index = page.getByRole('region', { name: 'Try an experiment' })
     for (const href of [
       'https://mekala27-45.github.io/edge-vision/',
       'https://mekala27-45.github.io/mcp-retry-lab/',
@@ -383,26 +384,34 @@ test.describe('smoke', () => {
       'https://mekala27-45.github.io/stream-recovery/',
       'https://mekala27-45.github.io/stream-recovery/dual-store/#repeat_crash',
       'https://mekala27-45.github.io/engineering-lab/2026-12-19-framefind/',
+      'https://mekala27-45.github.io/sheetwise/',
+      'https://mekala27-45.github.io/metricquery/',
+      'https://mekala27-45.github.io/funnelpath/',
+      'https://mekala27-45.github.io/actionledger/',
+      'https://mekala27-45.github.io/turnaround/gatefold.html',
     ]) {
-      await expect(experiments.locator('a[href="' + href + '"]')).toHaveCount(1)
+      await expect(index.locator('a[href="' + href + '"]')).toHaveCount(1)
     }
   })
 
   test('visitors can narrow the experiments by subject and restore the list', async ({ page }) => {
     await page.goto('/#experiments', { waitUntil: 'networkidle' })
     const index = page.getByRole('region', { name: 'Try an experiment' })
-    for (const [name, count, item] of [
-      ['Data & SQL', 2, 'DataTrust SQL'],
-      ['Systems', 4, 'Two-database recovery'],
-      ['AI & ML', 3, 'EdgeVision'],
-      ['All demos', 9, 'Hopmark'],
+    for (const [name, count, items] of [
+      ['Data & SQL', 5, ['DataTrust SQL', 'Sheetwise', 'MetricQuery', 'Funnelpath']],
+      ['Operations', 2, ['ActionLedger', 'Gatefold']],
+      ['Systems', 4, ['Two-database recovery']],
+      ['AI & ML', 3, ['EdgeVision']],
+      ['All demos', 14, ['Hopmark']],
     ] as const) {
       const button = index.getByRole('button', { name, exact: true })
       await button.click()
       await expect(button).toHaveAttribute('aria-pressed', 'true')
       await expect(index.getByRole('link')).toHaveCount(count)
-      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 9 demos`)
-      await expect(index.getByRole('link', { name: new RegExp(item) })).toBeVisible()
+      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 14 demos`)
+      for (const item of items) {
+        await expect(index.getByRole('link', { name: new RegExp(item) })).toBeVisible()
+      }
     }
   })
 

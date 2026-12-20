@@ -2,7 +2,7 @@
 
 [Portfolio](https://mekala27-45.github.io/) · [Merged contributions](https://mekala27-45.github.io/contributions) · [Case studies](https://mekala27-45.github.io/writing)
 
-Review 120 coding agent runs from two angles, inspect four project demos or explore upstream changes by area. The interactive run chart groups outcomes by count. It does not imply a chronological sequence.
+Review 120 coding agent runs from two angles, explore four featured projects or [try an experiment](https://mekala27-45.github.io/#experiments) in your browser. The interactive run chart groups outcomes by count. It does not imply a chronological sequence.
 
 ## Project screenshots
 
