@@ -419,7 +419,7 @@ test.describe('smoke', () => {
       ['TypeScript practice', 'InterviewLoop', 'interviewloop'],
       ['text matching', 'RoleMatch', 'rolematch'],
       ['rust bm25', 'DocCite', 'doccite'],
-    ]) {
+    ] as const) {
       await search.fill(query)
       await expect(index.getByRole('listitem')).toHaveCount(1)
       const code = index.getByRole('link', { name: `Code for ${name} on GitHub` })
