@@ -396,44 +396,73 @@ test.describe('smoke', () => {
       'https://mekala27-45.github.io/sourcebrief/',
       'https://mekala27-45.github.io/draftdesk/',
       'https://mekala27-45.github.io/ragwatch/',
+      'https://mekala27-45.github.io/cityflow/',
+      'https://mekala27-45.github.io/rolematch/',
+      'https://mekala27-45.github.io/interviewloop/',
     ]) {
-      await expect(index.locator('a[href="' + href + '"]')).toHaveCount(1)
+      const demo = page.locator('a[href="' + href + '"]')
+      const row = index.getByRole('listitem').filter({ has: demo })
+      await expect(row.getByRole('link', { name: /^Code for / })).toHaveAttribute(
+        'href',
+        /^https:\/\/github\.com\/mekala27-45\//,
+      )
     }
+  })
+
+  test('technology search points to the relevant project code', async ({ page }) => {
+    await page.goto('/#experiments', { waitUntil: 'networkidle' })
+    const index = page.getByRole('region', { name: 'Try an experiment' })
+    const search = index.getByRole('searchbox')
+    for (const [query, name, path] of [
+      [' dbt PARQUET ', 'Cityflow', 'cityflow'],
+      ['outbox', 'Two-database recovery', 'stream-recovery/tree/main/stream_recovery/outbox'],
+      ['TypeScript practice', 'InterviewLoop', 'interviewloop'],
+      ['text matching', 'RoleMatch', 'rolematch'],
+      ['rust bm25', 'DocCite', 'doccite'],
+    ]) {
+      await search.fill(query)
+      await expect(index.getByRole('listitem')).toHaveCount(1)
+      const code = index.getByRole('link', { name: `Code for ${name} on GitHub` })
+      await expect(code).toHaveAttribute('href', `https://github.com/mekala27-45/${path}`)
+    }
+    await search.fill('sql')
+    await expect(index.getByRole('link', { name: /^Funnelpath/ })).toHaveCount(0)
+    await expect(index.getByRole('link', { name: /^Sheetwise/ })).toBeVisible()
   })
 
   test('demo search combines task words with a topic and resets both', async ({ page }) => {
     await page.goto('/#experiments', { waitUntil: 'networkidle' })
     const index = page.getByRole('region', { name: 'Try an experiment' })
-    const search = index.getByRole('searchbox', { name: 'Search demos by project or task' })
+    const search = index.getByRole('searchbox', { name: 'Search by skill, project or task' })
     await search.fill('  PATCH    rust ')
-    await expect(index.getByRole('link')).toHaveCount(1)
-    await expect(index.getByRole('link', { name: /RepoPilot/ })).toBeVisible()
+    await expect(index.getByRole('listitem')).toHaveCount(1)
+    await expect(index.getByRole('link', { name: /^RepoPilot/ })).toBeVisible()
     await index.getByRole('button', { name: 'Operations' }).click()
     await expect(index.getByText(/No matching demos/)).toBeVisible()
     await search.fill('bookline')
-    await expect(index.getByRole('link', { name: /Bookline/ })).toBeVisible()
+    await expect(index.getByRole('link', { name: /^Bookline/ })).toBeVisible()
     await index.getByRole('button', { name: 'Clear filters' }).click()
     await expect(search).toHaveValue('')
-    await expect(index.getByRole('link')).toHaveCount(21)
+    await expect(index.getByRole('listitem')).toHaveCount(24)
   })
 
   test('visitors can narrow the experiments by subject and restore the list', async ({ page }) => {
     await page.goto('/#experiments', { waitUntil: 'networkidle' })
     const index = page.getByRole('region', { name: 'Try an experiment' })
     for (const [name, count, items] of [
-      ['Data & SQL', 6, ['DataTrust SQL', 'Sheetwise', 'MetricQuery', 'Funnelpath', 'Sourcebrief']],
-      ['Operations', 4, ['ActionLedger', 'Gatefold', 'Bookline', 'Draftdesk']],
+      ['Data & SQL', 7, ['DataTrust SQL', 'Sheetwise', 'MetricQuery', 'Funnelpath', 'Cityflow']],
+      ['Operations', 6, ['ActionLedger', 'Gatefold', 'Bookline', 'RoleMatch', 'InterviewLoop']],
       ['Systems', 5, ['Two-database recovery', 'RepoPilot']],
       ['AI & ML', 6, ['EdgeVision', 'Agent map', 'DocCite', 'Ragwatch']],
-      ['All demos', 21, ['Hopmark']],
+      ['All demos', 24, ['Hopmark']],
     ] as const) {
       const button = index.getByRole('button', { name, exact: true })
       await button.click()
       await expect(button).toHaveAttribute('aria-pressed', 'true')
-      await expect(index.getByRole('link')).toHaveCount(count)
-      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 21 demos`)
+      await expect(index.getByRole('listitem')).toHaveCount(count)
+      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 24 demos`)
       for (const item of items) {
-        await expect(index.getByRole('link', { name: new RegExp(item) })).toBeVisible()
+        await expect(index.getByRole('link', { name: new RegExp('^' + item) })).toBeVisible()
       }
     }
   })

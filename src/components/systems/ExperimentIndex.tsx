@@ -5,129 +5,195 @@ import { useState } from 'react'
 const demos = [
   {
     name: 'EdgeVision',
+    source: 'edge-vision',
+    stack: 'Python · TypeScript · MobileNetV2',
     topic: 'AI & ML',
     task: 'Drag across the cat photo and see what the model calls it at 14 × 14.',
     href: 'https://mekala27-45.github.io/edge-vision/',
   },
   {
     name: 'MCP Retry Lab',
+    source: 'mcp-retry-lab',
+    stack: 'Python · SQLite · PostgreSQL',
     topic: 'Systems',
     task: 'Replay a booking after the confirmation disappears.',
     href: 'https://mekala27-45.github.io/mcp-retry-lab/',
   },
   {
     name: 'Hopmark',
+    source: 'hopmark',
+    stack: 'Node.js · JavaScript · HTTP',
     topic: 'Systems',
     task: 'Find the network delay that a fixed alert rule missed.',
     href: 'https://mekala27-45.github.io/hopmark/',
   },
   {
     name: 'Northstar SQL checks',
+    source: 'northstar',
+    stack: 'Python · DuckDB · FastAPI',
     topic: 'Data & SQL',
     task: 'Find the join that counts a payment twice.',
     href: 'https://mekala27-45.github.io/northstar/sql-check/',
   },
   {
     name: 'DataTrust SQL',
+    source: 'datatrust-sql',
+    stack: 'Python · DuckDB · SQL',
     topic: 'Data & SQL',
     task: 'Trace a $100 overstatement back to two refunds.',
     href: 'https://mekala27-45.github.io/datatrust-sql/',
   },
   {
     name: 'StreamRecovery',
+    source: 'stream-recovery',
+    stack: 'Python · SQLite · Kafka',
     topic: 'Systems',
     task: 'Crash a payment consumer and see which balance survives.',
     href: 'https://mekala27-45.github.io/stream-recovery/',
   },
   {
     name: 'Two-database recovery',
+    source: 'stream-recovery/tree/main/stream_recovery/outbox',
+    stack: 'Python · SQLite · Transactional outbox',
     topic: 'Systems',
     task: 'Replay three crashes and trace the extra $75 in the ledger.',
     href: 'https://mekala27-45.github.io/stream-recovery/dual-store/#repeat_crash',
   },
   {
     name: 'FrameFind',
+    source: 'engineering-lab/tree/main/projects/2026-12-19-framefind',
+    stack: 'JavaScript · TF-IDF · Image search',
     topic: 'AI & ML',
     task: 'Find a duplicate bug report, then try an outdated screenshot.',
     href: 'https://mekala27-45.github.io/engineering-lab/2026-12-19-framefind/',
   },
   {
     name: 'Pagebound',
+    source: 'pagebound',
+    stack: 'Python · OCR · Tesseract',
     topic: 'AI & ML',
     task: 'Choose the right total from two readings of a receipt.',
     href: '/writing/pagebound-receipt-totals#receipt-review',
   },
   {
     name: 'Sheetwise',
+    source: 'sheetwise',
+    stack: 'Python · DuckDB · SQL',
     topic: 'Data & SQL',
     task: 'Trace a sales total to its source cells, then edit a value and check the result.',
     href: 'https://mekala27-45.github.io/sheetwise/',
   },
   {
     name: 'MetricQuery',
+    source: 'metricquery',
+    stack: 'Rust · SQLite · SQL',
     topic: 'Data & SQL',
     task: 'Ask for revenue by region and inspect the SQL behind the answer.',
     href: 'https://mekala27-45.github.io/metricquery/',
   },
   {
     name: 'Funnelpath',
+    source: 'funnelpath',
+    stack: 'Go · Event analytics',
     topic: 'Data & SQL',
     task: 'Compare Free and Pro conversions after shortening the purchase window to six hours.',
     href: 'https://mekala27-45.github.io/funnelpath/',
   },
   {
     name: 'ActionLedger',
+    source: 'actionledger',
+    stack: 'TypeScript · Text extraction',
     topic: 'Operations',
     task: 'Resolve conflicting owners in meeting notes and review the follow-up draft.',
     href: 'https://mekala27-45.github.io/actionledger/',
   },
   {
     name: 'Gatefold',
+    source: 'turnaround/tree/main/gatefold',
+    stack: 'JavaScript · Min-cost flow',
     topic: 'Operations',
     task: 'Assign airport gates, then replay a late arrival to see which flights lose a gate.',
     href: 'https://mekala27-45.github.io/turnaround/gatefold.html',
   },
   {
     name: 'Agent map',
+    source: 'trajectory',
+    stack: 'Python · Docker · OpenTelemetry',
     topic: 'AI & ML',
     task: 'Trace an error through two handoffs to the test runner in Trajectory.',
     href: 'https://mekala27-45.github.io/trajectory/agents/',
   },
   {
     name: 'Bookline',
+    source: 'bookline',
+    stack: 'Go · Scheduling',
     topic: 'Operations',
     task: 'Move an appointment from Tuesday to Thursday and see when the old slot reopens.',
     href: 'https://mekala27-45.github.io/bookline/',
   },
   {
     name: 'RepoPilot',
+    source: 'repopilot',
+    stack: 'Rust · Code search',
     topic: 'Systems',
     task: 'Inspect a Rust test patch and try applying it before approval.',
     href: 'https://mekala27-45.github.io/repopilot/',
   },
   {
     name: 'DocCite',
+    source: 'doccite',
+    stack: 'Rust · BM25 · Retrieval',
     topic: 'AI & ML',
     task: 'Ask a handbook question and jump to the exact passage behind each answer.',
     href: 'https://mekala27-45.github.io/doccite/',
   },
   {
     name: 'Sourcebrief',
+    source: 'sourcebrief',
+    stack: 'Go · Citation tracking',
     topic: 'Data & SQL',
     task: 'Remove the retailer listing and see why two conflicting prices become one.',
     href: 'https://mekala27-45.github.io/sourcebrief/',
   },
   {
     name: 'Draftdesk',
+    source: 'draftdesk',
+    stack: 'TypeScript · Fact checking',
     topic: 'Operations',
     task: 'Edit a sample reply and see which unsupported amounts block approval.',
     href: 'https://mekala27-45.github.io/draftdesk/',
   },
   {
     name: 'Ragwatch',
+    source: 'ragwatch',
+    stack: 'Python · DuckDB · RAG evaluation',
     topic: 'AI & ML',
     task: 'Test a quality threshold on paired retrieval runs and inspect the failing cases.',
     href: 'https://mekala27-45.github.io/ragwatch/',
+  },
+  {
+    name: 'Cityflow',
+    source: 'cityflow',
+    stack: 'SQL · dbt · DuckDB-WASM · Parquet',
+    topic: 'Data & SQL',
+    task: 'Compare New York taxi trips by hour and trace the busiest routes.',
+    href: 'https://mekala27-45.github.io/cityflow/',
+  },
+  {
+    name: 'RoleMatch',
+    source: 'rolematch',
+    stack: 'Python · DuckDB · Text matching',
+    topic: 'Operations',
+    task: 'Check which skills a sample project history supports and find the gaps.',
+    href: 'https://mekala27-45.github.io/rolematch/',
+  },
+  {
+    name: 'InterviewLoop',
+    source: 'interviewloop',
+    stack: 'TypeScript · Node.js',
+    topic: 'Operations',
+    task: 'Practice a technical answer and see which follow-up your wording triggers.',
+    href: 'https://mekala27-45.github.io/interviewloop/',
   },
 ]
 
@@ -139,7 +205,9 @@ export function ExperimentIndex() {
   const words = query.toLowerCase().trim().split(/\s+/)
   const shown = demos.filter((demo) => {
     if (topic !== topics[0] && demo.topic !== topic) return false
-    const text = [demo.name, demo.task, demo.topic].join(' ').toLowerCase()
+    // Searching for SQL should skip Go projects that only share the Data & SQL category.
+    const category = demo.topic === 'Data & SQL' ? 'Data' : demo.topic
+    const text = [demo.name, demo.task, category, demo.stack].join(' ').toLowerCase()
     return words.every((word) => text.includes(word))
   })
 
@@ -170,8 +238,8 @@ export function ExperimentIndex() {
       <div className="mt-4 mb-3 flex flex-wrap items-center gap-x-5 gap-y-2">
         <input
           type="search"
-          aria-label="Search demos by project or task"
-          placeholder="Search demos by project or task"
+          aria-label="Search by skill, project or task"
+          placeholder="Search by skill, project or task"
           className="border-edge text-ink min-h-11 w-full border bg-transparent px-3 sm:w-80"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
@@ -193,22 +261,30 @@ export function ExperimentIndex() {
         )}
       </div>
       {!shown.length && (
-        <p className="text-ink-2 py-4">No matching demos. Try another task or clear the filters.</p>
+        <p className="text-ink-2 py-4">No matching demos. Try Python or clear the filters.</p>
       )}
       <ul className="border-edge divide-edge divide-y border-y">
-        {shown.map(({ name, task, href }) => (
-          <li key={name}>
+        {shown.map(({ name, task, href, stack, source }) => (
+          <li
+            key={name}
+            className="hover:bg-sunken grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3 sm:px-3"
+          >
             <a
               href={href}
-              className="group hover:bg-sunken grid min-h-11 grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-4 sm:grid-cols-[13rem_1fr_auto] sm:px-3"
+              className="group grid min-h-11 items-center gap-x-4 gap-y-1 sm:grid-cols-[13rem_1fr]"
             >
-              <span className="text-accent font-semibold group-hover:underline">{name}</span>
-              <span className="text-ink-2 col-start-1 text-sm leading-relaxed sm:col-start-2">
-                {task}
+              <span className="text-accent font-semibold group-hover:underline">
+                {name} <span aria-hidden>↗</span>
               </span>
-              <span aria-hidden className="text-accent col-start-2 row-start-1 sm:col-start-3">
-                ↗
-              </span>
+              <span className="text-ink-2 text-sm leading-relaxed">{task}</span>
+              <span className="text-ink-2 text-xs leading-relaxed sm:col-start-2">{stack}</span>
+            </a>
+            <a
+              href={`https://github.com/mekala27-45/${source}`}
+              aria-label={`Code for ${name} on GitHub`}
+              className="text-ink-2 hover:text-accent flex min-h-11 min-w-11 items-center justify-center text-sm underline underline-offset-4"
+            >
+              Code
             </a>
           </li>
         ))}
