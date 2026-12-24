@@ -52,14 +52,14 @@
   --container-content: 80rem;
   --container-bleed: 90rem;
 
-  --radius-card: 14px;
+  --radius-card: 18px;
 }
 
 /* Dark is the default surface. */
 :root {
   color-scheme: dark;
-  --canvas: oklch(0.14 0.012 265);
-  --raised: oklch(0.18 0.014 265);
+  --canvas: oklch(0.17 0.032 250);
+  --raised: oklch(0.225 0.036 250);
   --sunken: oklch(0.11 0.01 265);
   --edge: oklch(0.26 0.016 265);
   --edge-strong: oklch(0.34 0.02 265);
@@ -70,8 +70,8 @@
   --ink: oklch(0.96 0.004 265);
   --ink-2: oklch(0.72 0.012 265);
   --ink-3: oklch(0.62 0.014 265);
-  --accent: oklch(0.8 0.14 24);
-  --accent-soft: oklch(0.8 0.14 24 / 0.14);
+  --accent: oklch(0.86 0.13 173);
+  --accent-soft: oklch(0.86 0.13 173 / 0.14);
   --warm: oklch(0.8 0.16 75);
   --success: oklch(0.75 0.15 150);
   --edge-lit: oklch(1 0 0 / 0.06);
@@ -84,7 +84,7 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
     color-scheme: light;
-    --canvas: oklch(0.98 0.004 85);
+    --canvas: oklch(0.976 0.009 90);
     --raised: oklch(1 0 0);
     --sunken: oklch(0.955 0.005 85);
     --edge: oklch(0.87 0.006 265);
@@ -95,8 +95,8 @@
     --ink: oklch(0.2 0.01 265);
     --ink-2: oklch(0.42 0.012 265);
     --ink-3: oklch(0.5 0.014 265);
-    --accent: oklch(0.44 0.16 24);
-    --accent-soft: oklch(0.44 0.16 24 / 0.1);
+    --accent: oklch(0.39 0.075 187);
+    --accent-soft: oklch(0.39 0.075 187 / 0.1);
     --warm: oklch(0.44 0.13 55);
     --success: oklch(0.52 0.13 150);
     --edge-lit: oklch(0.2 0.01 265 / 0.08);
@@ -109,7 +109,7 @@
 /* An explicit choice always wins over the system preference. */
 :root[data-theme='light'] {
   color-scheme: light;
-  --canvas: oklch(0.98 0.004 85);
+  --canvas: oklch(0.976 0.009 90);
   --raised: oklch(1 0 0);
   --sunken: oklch(0.955 0.005 85);
   --edge: oklch(0.87 0.006 265);
@@ -119,8 +119,8 @@
   --ink: oklch(0.2 0.01 265);
   --ink-2: oklch(0.42 0.012 265);
   --ink-3: oklch(0.5 0.014 265);
-  --accent: oklch(0.44 0.16 24);
-  --accent-soft: oklch(0.44 0.16 24 / 0.1);
+  --accent: oklch(0.39 0.075 187);
+  --accent-soft: oklch(0.39 0.075 187 / 0.1);
   --warm: oklch(0.44 0.13 55);
   --success: oklch(0.52 0.13 150);
   --edge-lit: oklch(0.2 0.01 265 / 0.08);
@@ -131,8 +131,8 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --canvas: oklch(0.14 0.012 265);
-  --raised: oklch(0.18 0.014 265);
+  --canvas: oklch(0.17 0.032 250);
+  --raised: oklch(0.225 0.036 250);
   --sunken: oklch(0.11 0.01 265);
   --edge: oklch(0.26 0.016 265);
   --edge-strong: oklch(0.34 0.02 265);
@@ -143,8 +143,8 @@
   --ink: oklch(0.96 0.004 265);
   --ink-2: oklch(0.72 0.012 265);
   --ink-3: oklch(0.62 0.014 265);
-  --accent: oklch(0.8 0.14 24);
-  --accent-soft: oklch(0.8 0.14 24 / 0.14);
+  --accent: oklch(0.86 0.13 173);
+  --accent-soft: oklch(0.86 0.13 173 / 0.14);
   --warm: oklch(0.8 0.16 75);
   --success: oklch(0.75 0.15 150);
   --edge-lit: oklch(1 0 0 / 0.06);
@@ -1035,5 +1035,129 @@ html.js .line-mask > span {
 @media (prefers-reduced-motion: reduce) {
   html.js .timeline-dot {
     animation: none;
+  }
+}
+
+/* Give each section a title column and keep the evidence in reading order. */
+@media screen {
+  .masthead {
+    background-image: radial-gradient(var(--edge-strong) 0.7px, transparent 0.8px);
+    background-size: 22px 22px;
+  }
+
+  #hero-name,
+  .text-section {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: -0.055em;
+  }
+
+  .masthead .lit,
+  .replay {
+    border-radius: var(--radius-card);
+    box-shadow: 0 14px 42px rgb(0 20 40 / 8%);
+  }
+
+  .replay {
+    padding: clamp(1rem, 3vw, 1.75rem);
+    background: #102438;
+    color: #f3faf9;
+    border: 1px solid #355066;
+  }
+
+  .replay .label,
+  .replay summary {
+    color: #86efd1;
+  }
+
+  .replay h2 {
+    margin: 0.6rem 0 1rem;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  .replay table {
+    width: 100%;
+    font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .replay caption {
+    text-align: left;
+    color: #bfd2e0;
+    padding-bottom: 0.5rem;
+  }
+
+  .replay th,
+  .replay td {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #355066;
+  }
+
+  .replay th:first-child {
+    text-align: left;
+  }
+
+  .replay td:nth-child(3),
+  .replay td:last-child {
+    background: #19474f;
+    color: #bafde9;
+  }
+
+  .replay summary {
+    padding: 1rem 0 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .replay summary:focus-visible {
+    outline: 2px solid #86efd1;
+  }
+
+  .replay details {
+    font-size: 0.925rem;
+    line-height: 1.6;
+  }
+
+  .section-pad {
+    border-top: 1px solid var(--edge);
+  }
+
+  #systems,
+  #capabilities,
+  #contact {
+    background: var(--sunken);
+  }
+
+  .section-pad header .label {
+    color: var(--accent);
+    border-left: 3px solid;
+    padding-left: 0.8rem;
+  }
+
+  #capabilities button,
+  #experiments button[aria-pressed] {
+    border-radius: 2rem;
+    min-height: 44px;
+  }
+
+  .post-body {
+    line-height: 1.8;
+  }
+}
+
+@media screen and (min-width: 64rem) {
+  .section-pad header:has(.text-section) {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    align-items: baseline;
+    column-gap: 2rem;
+  }
+
+  .section-pad header .text-lede {
+    grid-column: 2;
   }
 }
