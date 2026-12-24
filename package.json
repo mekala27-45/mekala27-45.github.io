@@ -13,7 +13,7 @@
     "format:check": "prettier --check .",
     "analyze": "ANALYZE=true next build",
     "export": "STATIC_EXPORT=true next build && node scripts/fix-export-og.mjs",
-    "test": "playwright test tests/smoke.spec.ts tests/accessibility.spec.ts",
+    "test": "playwright test tests/smoke.spec.ts tests/accessibility.spec.ts tests/verification.spec.ts",
     "test:update": "playwright test tests/visual.spec.ts --update-snapshots",
     "lighthouse": "node scripts/lighthouse.mjs",
     "prepare": "husky",
