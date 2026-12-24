@@ -1,7 +1,6 @@
 import { RunExplorer } from './RunExplorer'
 import { hero, heroMetrics, identity } from '@/content'
 import { MetricStrip } from '@/components/primitives/MetricStrip'
-import { FieldBackdrop } from './FieldBackdrop'
 import { HeroActions } from './HeroActions'
 import { StatusChip } from './StatusChip'
 
@@ -9,11 +8,10 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-name"
-      className="relative overflow-hidden pt-28 pb-12 lg:pt-36 lg:pb-16"
+      className="masthead relative overflow-hidden pt-24 pb-12 lg:pt-28 lg:pb-16"
     >
-      <FieldBackdrop opacity={0.24} pointer />
       <div className="shell relative grid items-center gap-x-12 gap-y-10 lg:grid-cols-[1.3fr_1fr]">
-        <div className="flex min-w-0 flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-5">
           <StatusChip />
           <h1
             id="hero-name"
@@ -61,7 +59,49 @@ export function Hero() {
           </div>
           <HeroActions />
         </div>
-        <RunExplorer />
+        <div className="grid min-w-0 gap-6">
+          <div className="replay">
+            <p className="label">XDP Watch · Offline replay</p>
+            <h2>Same count, different packets</h2>
+            <table>
+              <caption>Packet decisions by arrival time in milliseconds</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Time (ms)</th>
+                  <th scope="col">0</th>
+                  <th scope="col">800</th>
+                  <th scope="col">900</th>
+                  <th scope="col">1000</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1 slot</th>
+                  <td>Pass</td>
+                  <td>Drop</td>
+                  <td>Drop</td>
+                  <td>Pass</td>
+                </tr>
+                <tr>
+                  <th scope="row">2 slots</th>
+                  <td>Pass</td>
+                  <td>Pass</td>
+                  <td>Drop</td>
+                  <td>Drop</td>
+                </tr>
+              </tbody>
+            </table>
+            <details>
+              <summary>Why did the last packet drop?</summary>
+              <p>
+                The larger table let flow B through at 800 ms. At one token per second, it had only
+                0.2 tokens at 1,000 ms. The smaller table had just freed a slot, so B started with a
+                full token.
+              </p>
+            </details>
+          </div>
+          <RunExplorer />
+        </div>
       </div>
       <div className="shell relative mt-10 lg:mt-14">
         <MetricStrip metrics={heroMetrics} startOnMount />
