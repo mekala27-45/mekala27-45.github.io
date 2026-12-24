@@ -140,6 +140,8 @@ export const educationSchema = z.object({
 export const capabilitySchema = z.object({
   name: nonEmpty,
   group: z.enum([
+    'Networking and Verification',
+    'NVIDIA BlueField Study',
     'Software Engineering',
     'Machine Learning',
     'MLOps and Infrastructure',
