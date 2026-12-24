@@ -35,7 +35,7 @@ export function Hero() {
           </p>
           <div className="text-ink-2 flex flex-col gap-2 text-sm leading-relaxed">
             <a
-              className="text-accent w-fit font-semibold underline underline-offset-4"
+              className="text-accent flex min-h-11 w-fit items-center font-semibold underline underline-offset-4"
               href="https://github.com/mekala27-45/xdp-watch#compare-two-table-sizes"
             >
               XDP Watch · Compare the four packet decisions
