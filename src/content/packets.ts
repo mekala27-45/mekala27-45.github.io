@@ -26,6 +26,6 @@ export const packets = [
     flow: 'B',
     one: 'Pass',
     two: 'Drop',
-    reason: 'A expires. B gets a fresh token in the smaller table but is still short in the larger.',
+    reason: 'A expires. B gets a new token only in the smaller table.',
   },
 ] as const

@@ -1154,9 +1154,8 @@ html.js .line-mask > span {
   --accent: #61e5fa;
   --warm: #ff926d;
   color: var(--ink);
-  background:
-    radial-gradient(ellipse at 74% 38%, #12305a 0%, transparent 45%),
-    var(--canvas);
+  background-color: var(--canvas);
+  background-image: radial-gradient(ellipse at 74% 38%, #12305a 0%, transparent 45%);
   padding-top: 4rem;
 }
 
@@ -1246,7 +1245,8 @@ html.js .line-mask > span {
   width: 100%;
   max-width: 40rem;
   margin-inline: auto;
-  background: radial-gradient(#81cdf72e 0.7px, transparent 1px) center / 17px 17px;
+  background-image: radial-gradient(#81cdf72e 0.7px, transparent 1px);
+  background-size: 17px 17px;
 }
 
 .signal figcaption,
@@ -1285,7 +1285,10 @@ html.js .line-mask > span {
 .circuit {
   position: relative;
   aspect-ratio: 600 / 378;
-  background: url('/signal-path.svg') center / contain no-repeat;
+  background-image: url('/signal-path.svg');
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 
 .circuit span {
