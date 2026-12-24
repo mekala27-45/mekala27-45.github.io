@@ -42,11 +42,17 @@ export function Hero() {
             </a>
             <p>
               More verification work:{' '}
-              <a className="underline underline-offset-4" href="https://mekala27-45.github.io/tracepath/">
+              <a
+                className="underline underline-offset-4"
+                href="https://mekala27-45.github.io/tracepath/"
+              >
                 Tracepath receipt checks
               </a>{' '}
               and{' '}
-              <a className="underline underline-offset-4" href="https://mekala27-45.github.io/trajectory/reliability/">
+              <a
+                className="underline underline-offset-4"
+                href="https://mekala27-45.github.io/trajectory/reliability/"
+              >
                 Trajectory regression tests
               </a>
               .
