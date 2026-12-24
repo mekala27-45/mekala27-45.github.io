@@ -207,8 +207,14 @@ export function ExperimentIndex() {
     if (topic !== topics[0] && demo.topic !== topic) return false
     // Searching for SQL should skip Go projects that only share the Data & SQL category.
     const category = demo.topic === 'Data & SQL' ? 'Data' : demo.topic
-    const text = [demo.name, demo.task, category, demo.stack].join(' ').toLowerCase()
-    return words.every((word) => text.includes(word))
+    const repo = demo.source.split('/')[0]
+    const text = [demo.name, demo.task, category, demo.stack, repo].join(' ').toLowerCase()
+    const tokens = text.split(/[^a-z0-9]+/)
+    return words.every((word) => {
+      if (word === 'networking') return text.includes('network')
+      if (word === 'ai' || word === 'ml' || word === 'go') return tokens.includes(word)
+      return text.includes(word)
+    })
   })
 
   return (
@@ -261,7 +267,7 @@ export function ExperimentIndex() {
         )}
       </div>
       {!shown.length && (
-        <p className="text-ink-2 py-4">No matching demos. Try Python or clear the filters.</p>
+        <p className="text-ink-2 py-4">No matching demos. Clear filters to see all experiments.</p>
       )}
       <ul className="border-edge divide-edge divide-y border-y">
         {shown.map(({ name, task, href, stack, source }) => (

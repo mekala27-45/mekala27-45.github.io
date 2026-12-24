@@ -24,6 +24,17 @@ export function MobileSheet({ open, onOpenChange }: MobileSheetProps) {
     if (!open && node.open) node.close()
   }, [open])
 
+  useEffect(() => {
+    if (!open) return
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const closeOnDesktop = () => {
+      if (desktop.matches) dialog.current?.close()
+    }
+    closeOnDesktop()
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [open])
+
   const close = () => onOpenChange(false)
 
   return (
@@ -31,7 +42,7 @@ export function MobileSheet({ open, onOpenChange }: MobileSheetProps) {
       ref={dialog}
       aria-label="Site menu"
       onClose={close}
-      className="bg-canvas open:fixed open:inset-0 open:m-0 h-full max-h-none w-full max-w-none p-0 lg:hidden"
+      className="bg-canvas open:fixed open:inset-0 open:m-0 h-full max-h-none w-full max-w-none p-0"
     >
       <div className="flex h-full flex-col">
         <div className="flex h-16 items-center justify-between px-5">

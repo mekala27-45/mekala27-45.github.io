@@ -55,3 +55,51 @@ test('explain the last packet decision from the replay table', async ({ page }) 
   await page.getByText('Why did the last packet drop?').click()
   await expect(reason).toBeVisible()
 })
+
+test('step through the frozen packet decisions with the keyboard', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  const replay = page.getByRole('figure', { name: 'XDP Watch packet replay' })
+  for (const [arrival, one, two] of [
+    ['0 ms', 'Pass', 'Pass'],
+    ['800 ms', 'Drop', 'Pass'],
+    ['900 ms', 'Drop', 'Drop'],
+    ['1000 ms', 'Pass', 'Drop'],
+  ] as const) {
+    const choice = replay.getByRole('button', { name: arrival, exact: true })
+    await choice.press('Enter')
+    await expect(choice).toHaveAttribute('aria-pressed', 'true')
+    await expect(replay.getByRole('status')).toContainText(
+      `${arrival}. One slot: ${one}. Two slots: ${two}.`,
+    )
+    await expect(replay.getByText(`1 slot · ${one}`, { exact: true })).toBeVisible()
+    await expect(replay.getByText(`2 slots · ${two}`, { exact: true })).toBeVisible()
+  }
+})
+
+test('find demos by skill or repository without matching airport as AI', async ({ page }) => {
+  await page.goto('/#experiments', { waitUntil: 'networkidle' })
+  const index = page.getByRole('region', { name: 'Try an experiment' })
+  const search = index.getByRole('searchbox')
+  await search.fill('AI')
+  await expect(index.getByRole('listitem')).toHaveCount(6)
+  await expect(index).not.toContainText('Gatefold')
+  await expect(index).not.toContainText('Sourcebrief')
+  await search.fill('networking')
+  await expect(index).toContainText('Hopmark')
+  await search.fill('stream-recovery')
+  await expect(index.getByRole('listitem')).toHaveCount(2)
+  await search.fill('edge-vision')
+  await expect(index).toContainText('EdgeVision')
+})
+
+test('resizing an open menu to desktop restores page interaction', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: 'Open menu' }).click()
+  const menu = page.getByRole('dialog', { name: 'Site menu' })
+  await expect(menu).toBeVisible()
+  await page.setViewportSize({ width: 1200, height: 800 })
+  await expect(menu).toBeHidden()
+  await page.getByRole('button', { name: '900 ms', exact: true }).click()
+  await expect(page.getByText('1 slot · Drop', { exact: true })).toBeVisible()
+})
