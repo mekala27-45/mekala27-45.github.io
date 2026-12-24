@@ -36,3 +36,22 @@ test('filter verification skills separately from BlueField study topics', async 
   await expect(skills).toContainText('Packet replay')
   await expect(skills).toContainText('SR-IOV virtual functions')
 })
+
+test('explain the last packet decision from the replay table', async ({ page }) => {
+  await page.goto('/')
+  const table = page.getByRole('table', { name: /packet decisions by arrival time/i })
+  await expect(table.getByRole('cell')).toHaveText([
+    'Pass',
+    'Drop',
+    'Drop',
+    'Pass',
+    'Pass',
+    'Pass',
+    'Drop',
+    'Drop',
+  ])
+  const reason = page.getByText(/0\.2 tokens at 1,000 ms/)
+  await expect(reason).toBeHidden()
+  await page.getByText('Why did the last packet drop?').click()
+  await expect(reason).toBeVisible()
+})
