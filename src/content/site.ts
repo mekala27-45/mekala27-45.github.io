@@ -35,9 +35,9 @@ export const statusChip = {
 
 export const hero = {
   roleLine: 'Software Engineering',
-  roleDetail: 'Data & Analytics · Machine Learning',
+  roleDetail: 'Linux networking · Verification · Data & AI',
   paragraph:
-    'I build software for booking appointments, analyzing sales and testing AI agents. I also contribute fixes to XGBoost, Feast and Apache Iceberg.',
+    'I build software for Linux networking and verification, using Python for test automation and Rust for packet replay. In one packet replay, two rate limiters each admitted two of four packets. Checking which packets passed revealed where their behavior differed.',
   primaryCta: { label: 'Explore projects', href: '#systems' },
 } as const
 

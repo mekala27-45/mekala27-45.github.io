@@ -33,6 +33,32 @@ export function Hero() {
           <p className="text-ink-2 max-w-[52ch] text-[1.0625rem] leading-[1.58] sm:text-[1.125rem]">
             {hero.paragraph}
           </p>
+          <div className="text-ink-2 flex flex-col gap-2 text-sm leading-relaxed">
+            <a
+              className="text-accent flex min-h-11 w-fit items-center font-semibold underline underline-offset-4"
+              href="https://github.com/mekala27-45/xdp-watch#compare-two-table-sizes"
+            >
+              XDP Watch · Compare the four packet decisions
+            </a>
+            <p>
+              More verification work:{' '}
+              <a
+                className="underline underline-offset-4"
+                href="https://mekala27-45.github.io/tracepath/"
+              >
+                Tracepath receipt checks
+              </a>{' '}
+              and{' '}
+              <a
+                className="underline underline-offset-4"
+                href="https://mekala27-45.github.io/trajectory/reliability/"
+              >
+                Trajectory regression tests
+              </a>
+              .
+            </p>
+            <p>Studying NVIDIA BlueField DPU architecture, SmartNIC offload and SR-IOV.</p>
+          </div>
           <HeroActions />
         </div>
         <RunExplorer />
