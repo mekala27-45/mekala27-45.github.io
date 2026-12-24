@@ -18,13 +18,9 @@ export function Systems() {
           headingId="systems-heading"
           lede="Open a demo, inspect the code or check the test behind each result. Select a screenshot for a closer look."
         />
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="project-list">
           {projects.map((item) => (
-            <article
-              key={item.slug}
-              id={item.slug}
-              className="lit flex min-w-0 flex-col gap-4 rounded-[var(--radius-card)] p-6 sm:p-8"
-            >
+            <article key={item.slug} id={item.slug}>
               <ProjectPreview name={item.name} slug={item.slug} />
               <p className="label mt-2">{item.field}</p>
               <h3 className="text-headline font-display font-semibold">{item.name}</h3>

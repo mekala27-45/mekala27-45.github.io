@@ -37,7 +37,7 @@ export const hero = {
   roleLine: 'Software Engineering',
   roleDetail: 'Linux networking · Verification · Data & AI',
   paragraph:
-    'I build software for Linux networking and verification, using Python for test automation and Rust for packet replay. In one packet replay, two rate limiters each admitted two of four packets. Checking which packets passed revealed where their behavior differed.',
+    'I build software for Linux networks, data platforms and AI agents. I use Python and Rust to reproduce failures and turn them into regression tests.',
   primaryCta: { label: 'Explore projects', href: '#systems' },
 } as const
 
