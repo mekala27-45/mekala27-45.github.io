@@ -5,5 +5,5 @@ playwright-report
 test-results
 public/*.pdf
 lighthouse
-# Verbatim static demo from mekala27-45/datatrust-sql, 3edd4b9, docs/
+# Verbatim static demo from mekala27-45/datatrust-sql, a336fc0, docs/
 public/datatrust-sql/

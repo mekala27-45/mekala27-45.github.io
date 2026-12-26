@@ -32,15 +32,15 @@ const demos = [
     source: 'mcp-retry-lab',
     stack: 'Python · SQLite · PostgreSQL',
     topic: 'Systems',
-    task: 'Replay a booking after the confirmation disappears.',
+    task: 'Predict how many bookings survive a lost confirmation and a retry.',
     href: 'https://mekala27-45.github.io/mcp-retry-lab/',
   },
   {
     name: 'Hopmark',
     source: 'hopmark',
-    stack: 'Node.js · JavaScript · HTTP',
+    stack: 'Node.js · JavaScript · HTTP · Network monitoring',
     topic: 'Systems',
-    task: 'Find the network delay that a fixed alert rule missed.',
+    task: 'Compare the HTTP delay with a regional baseline on a request waterfall.',
     href: 'https://mekala27-45.github.io/hopmark/',
   },
   {
@@ -56,7 +56,7 @@ const demos = [
     source: 'datatrust-sql',
     stack: 'Python · DuckDB · SQL',
     topic: 'Data & SQL',
-    task: 'Trace a $100 overstatement back to two refunds.',
+    task: 'Step through two refunds to find the first $100 overstatement.',
     href: 'https://mekala27-45.github.io/datatrust-sql/',
   },
   {
@@ -80,7 +80,7 @@ const demos = [
     source: 'engineering-lab/tree/main/projects/2026-12-19-framefind',
     stack: 'JavaScript · TF-IDF · Image search',
     topic: 'AI & ML',
-    task: 'Find a duplicate bug report, then try an outdated screenshot.',
+    task: 'Compare a duplicate bug report with its top screenshot match pixel by pixel.',
     href: 'https://mekala27-45.github.io/engineering-lab/2026-12-19-framefind/',
   },
   {
@@ -96,7 +96,7 @@ const demos = [
     source: 'sheetwise',
     stack: 'Python · DuckDB · SQL',
     topic: 'Data & SQL',
-    task: 'Trace a sales total to its source cells, then edit a value and check the result.',
+    task: 'Pin a sales total, edit a source cell and trace the difference.',
     href: 'https://mekala27-45.github.io/sheetwise/',
   },
   {
@@ -112,7 +112,7 @@ const demos = [
     source: 'funnelpath',
     stack: 'Go · Event analytics',
     topic: 'Data & SQL',
-    task: 'Compare Free and Pro conversions after shortening the purchase window to six hours.',
+    task: 'See who purchased after six hours and compare Free and Pro conversions.',
     href: 'https://mekala27-45.github.io/funnelpath/',
   },
   {
