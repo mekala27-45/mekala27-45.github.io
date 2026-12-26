@@ -38,7 +38,7 @@ const demos = [
   {
     name: 'Hopmark',
     source: 'hopmark',
-    stack: 'Node.js · JavaScript · HTTP',
+    stack: 'Node.js · JavaScript · HTTP · Network monitoring',
     topic: 'Systems',
     task: 'Compare the HTTP delay with a regional baseline on a request waterfall.',
     href: 'https://mekala27-45.github.io/hopmark/',
