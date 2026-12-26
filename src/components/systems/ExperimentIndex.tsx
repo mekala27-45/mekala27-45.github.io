@@ -4,6 +4,22 @@ import { useState } from 'react'
 
 const demos = [
   {
+    name: 'Rankshift',
+    source: 'rankshift',
+    stack: 'Node.js · JavaScript · Bootstrap inference',
+    topic: 'AI & ML',
+    task: 'Find the 21 queries that lost ground after a retrieval model improved on average.',
+    href: 'https://mekala27-45.github.io/rankshift/',
+  },
+  {
+    name: 'Depbrief',
+    source: 'depbrief',
+    stack: 'Go · JavaScript · Dependency analysis',
+    topic: 'Systems',
+    task: 'Decide which dependency to upgrade first and work through five review steps.',
+    href: 'https://mekala27-45.github.io/depbrief/',
+  },
+  {
     name: 'EdgeVision',
     source: 'edge-vision',
     stack: 'Python · TypeScript · MobileNetV2',

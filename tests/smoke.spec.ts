@@ -375,6 +375,8 @@ test.describe('smoke', () => {
     )
     const index = page.getByRole('region', { name: 'Try an experiment' })
     for (const href of [
+      'https://mekala27-45.github.io/rankshift/',
+      'https://mekala27-45.github.io/depbrief/',
       'https://mekala27-45.github.io/edge-vision/',
       'https://mekala27-45.github.io/mcp-retry-lab/',
       'https://mekala27-45.github.io/northstar/sql-check/',
@@ -414,6 +416,8 @@ test.describe('smoke', () => {
     const index = page.getByRole('region', { name: 'Try an experiment' })
     const search = index.getByRole('searchbox')
     for (const [query, name, path] of [
+      ['retrieval bootstrap', 'Rankshift', 'rankshift'],
+      ['go dependency', 'Depbrief', 'depbrief'],
       [' dbt PARQUET ', 'Cityflow', 'cityflow'],
       ['outbox', 'Two-database recovery', 'stream-recovery/tree/main/stream_recovery/outbox'],
       ['TypeScript practice', 'InterviewLoop', 'interviewloop'],
@@ -443,7 +447,7 @@ test.describe('smoke', () => {
     await expect(index.getByRole('link', { name: /^Bookline/ })).toBeVisible()
     await index.getByRole('button', { name: 'Clear filters' }).click()
     await expect(search).toHaveValue('')
-    await expect(index.getByRole('listitem')).toHaveCount(24)
+    await expect(index.getByRole('listitem')).toHaveCount(26)
   })
 
   test('visitors can narrow the experiments by subject and restore the list', async ({ page }) => {
@@ -452,15 +456,15 @@ test.describe('smoke', () => {
     for (const [name, count, items] of [
       ['Data & SQL', 7, ['DataTrust SQL', 'Sheetwise', 'MetricQuery', 'Funnelpath', 'Cityflow']],
       ['Operations', 6, ['ActionLedger', 'Gatefold', 'Bookline', 'RoleMatch', 'InterviewLoop']],
-      ['Systems', 5, ['Two-database recovery', 'RepoPilot']],
-      ['AI & ML', 6, ['EdgeVision', 'Agent map', 'DocCite', 'Ragwatch']],
-      ['All demos', 24, ['Hopmark']],
+      ['Systems', 6, ['Two-database recovery', 'RepoPilot']],
+      ['AI & ML', 7, ['EdgeVision', 'Agent map', 'DocCite', 'Ragwatch']],
+      ['All demos', 26, ['Hopmark']],
     ] as const) {
       const button = index.getByRole('button', { name, exact: true })
       await button.click()
       await expect(button).toHaveAttribute('aria-pressed', 'true')
       await expect(index.getByRole('listitem')).toHaveCount(count)
-      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 24 demos`)
+      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 26 demos`)
       for (const item of items) {
         await expect(index.getByRole('link', { name: new RegExp('^' + item) })).toBeVisible()
       }
