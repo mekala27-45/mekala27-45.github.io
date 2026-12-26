@@ -1,5 +1,68 @@
 [
   {
+    "repo": "feast-dev/feast",
+    "number": 7327,
+    "title": "fix: Convert UUID lists and sets for Arrow when the first one is empty",
+    "summary": "Fixed Arrow conversion for UUID lists and sets when the first collection is empty.",
+    "url": "https://github.com/feast-dev/feast/pull/7327",
+    "mergedAt": "2026-12-24T03:54:36Z",
+    "category": "Data engineering"
+  },
+  {
+    "repo": "duckdb/dbt-duckdb",
+    "number": 1056,
+    "title": "Use a random name for the registered dataframe of a Python model",
+    "summary": "Kept spaces and hyphens in Python model aliases from breaking SQL that references the temporary dataframe.",
+    "url": "https://github.com/duckdb/dbt-duckdb/pull/1056",
+    "mergedAt": "2026-12-24T03:33:27Z",
+    "category": "Data engineering"
+  },
+  {
+    "repo": "py-why/dowhy",
+    "number": 1898,
+    "title": "Test the average effect in LinearRegressionEstimator significance with effect modifiers",
+    "summary": "Made the significance test evaluate the reported average effect when a regression includes effect modifiers.",
+    "url": "https://github.com/py-why/dowhy/pull/1898",
+    "mergedAt": "2026-12-23T08:02:58Z",
+    "category": "Machine learning"
+  },
+  {
+    "repo": "py-why/dowhy",
+    "number": 1897,
+    "title": "Pass treatment and control values to the bootstrap significance test",
+    "summary": "Preserved the requested treatment and control values when bootstrapping the null distribution.",
+    "url": "https://github.com/py-why/dowhy/pull/1897",
+    "mergedAt": "2026-12-23T08:00:06Z",
+    "category": "Machine learning"
+  },
+  {
+    "repo": "huggingface/sentence-transformers",
+    "number": 4548,
+    "title": "[fix] Cap the CSR top-k budget at the number of latents",
+    "summary": "Prevented sparse encoder training from requesting more active features than a small model has available.",
+    "url": "https://github.com/huggingface/sentence-transformers/pull/4548",
+    "mergedAt": "2026-12-22T15:07:18Z",
+    "category": "Machine learning"
+  },
+  {
+    "repo": "Nixtla/utilsforecast",
+    "number": 390,
+    "title": "test: distinguish nanosecond overflow from valid microsecond offsets",
+    "summary": "Separated nanosecond overflow from valid microsecond dates in the offset tests.",
+    "url": "https://github.com/Nixtla/utilsforecast/pull/390",
+    "mergedAt": "2026-12-21T02:49:18Z",
+    "category": "Machine learning"
+  },
+  {
+    "repo": "Nixtla/utilsforecast",
+    "number": 387,
+    "title": "fix: report mismatched categorical IDs without a pandas 3 warning",
+    "summary": "Reported mismatched category IDs before a pandas 3 warning could hide the offending values.",
+    "url": "https://github.com/Nixtla/utilsforecast/pull/387",
+    "mergedAt": "2026-12-21T02:48:32Z",
+    "category": "Machine learning"
+  },
+  {
     "repo": "Nixtla/utilsforecast",
     "number": 359,
     "title": "fix: number rectify horizons on the forecasts so a missing actual does not shift them",
