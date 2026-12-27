@@ -25,8 +25,14 @@ The difference looked small until I compared the two lists. They had 69 cases in
 
 To check both examples, [open the queue](https://mekala27-45.github.io/millcheck/), keep the budget at 78 and export the ranked CSV. Switch to **Smallest gap between top two** and export again. Match the files by `source_row`. The high-confidence mistake at the start of this article is row 1036.
 
+## Did the advantage hold up?
+
+I reshuffled the data 20 more times. For each split I retrained the network, recalibrated the scores and compared the two queues on the same test rows. The gap rule put more errors in front of a reviewer on eight splits, tied on three and put fewer there on nine.
+
+The average difference was just **0.10 errors per 78 reviews**. The splits reuse records, so they show how sensitive the result is to the split. I would keep the simpler confidence rule until I could test both on a later batch from the mill.
+
 ## What I would measure next
 
-The second rule still left 52 errors outside the queue. I would reserve a few slots for a random audit of cases both rules would skip, then record which labels reviewers actually change. That would help distinguish a confident model error from a disagreement about the original label.
+On the original split, the gap rule still left 52 errors outside the queue. I would reserve a few slots for a random audit of cases both rules would skip, then record which labels reviewers actually change. That would help distinguish a confident model error from a disagreement about the original label.
 
 This replay measures opportunities to catch mistakes. It cannot tell us what an inspector would correct or how the model would perform at a different mill. The [model card](https://github.com/mekala27-45/millcheck/blob/main/MODEL.md) covers the split and calibration. The [ranking code](https://github.com/mekala27-45/millcheck/blob/main/docs/core.mjs) shows exactly when the known labels enter the calculation.
