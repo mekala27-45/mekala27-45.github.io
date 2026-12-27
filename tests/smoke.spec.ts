@@ -4,6 +4,9 @@ import changes from '../src/content/merged.json'
 const ROUTES = [
   '/',
   '/writing',
+  '/writing/feast-empty-collections',
+  '/writing/dowhy-average-effect',
+  '/writing/causalml-bootstrap-scale',
   '/writing/xgboost-dask-objective',
   '/writing/generic-tool-schema',
   '/writing/lightrag-table-boundaries',
@@ -632,6 +635,9 @@ test('open source studies link to each merged PR and its diff', async ({ page })
 
 test('open source article links are visible', async ({ page }) => {
   for (const [slug, url] of [
+    ['feast-empty-collections', 'https://github.com/feast-dev/feast/pull/7327'],
+    ['dowhy-average-effect', 'https://github.com/py-why/dowhy/pull/1898'],
+    ['causalml-bootstrap-scale', 'https://github.com/uber/causalml/pull/1104'],
     ['xgboost-dask-objective', 'https://github.com/dmlc/xgboost/pull/12952'],
     ['generic-tool-schema', 'https://github.com/mozilla-ai/any-llm/pull/1760'],
     ['lightrag-table-boundaries', 'https://github.com/HKUDS/LightRAG/pull/5155'],

@@ -1,0 +1,16 @@
+---
+title: 'Why reversing two Feast entities broke Arrow conversion'
+description: 'How Feast failed to convert Arrow extension types when the first online entity held an empty collection.'
+date: '2026-12-26'
+draft: false
+---
+
+In a Feast 0.69.0 SQLite reproduction with an `Array(Uuid)` feature across two entities, entity order broke Arrow conversion. Requesting `[2, 1]` succeeded and returned pandas on-demand feature view counts of `[2, 0]`. Reversing the order to `[1, 2]` placed an empty collection first, causing both `OnlineResponse.to_arrow()` and the on-demand view to raise `ArrowNotImplementedError: extension`.
+
+## Scanning past empty collections
+
+The conversion helper previously inspected only the first nonmissing collection to decide whether elements needed string conversion for Arrow. When that collection was empty, the UUID values in later rows went undetected. I replaced that check in [PR #7327](https://github.com/feast-dev/feast/pull/7327) with `_first_collection_item`, which scans across lists or sets until it finds the first non-`None` element so UUIDs can be converted to strings reliably.
+
+## Verification and boundaries
+
+After the change, the `[1, 2]` request completed and produced counts of `[0, 2]`, matching the reversed order. The [PR diff](https://github.com/feast-dev/feast/pull/7327/files) adds regression coverage for empty-then-populated UUID and `TimeUUID` lists and sets. The helper relies on one representative element. It assumes that each collection column has a consistent type.
