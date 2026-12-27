@@ -28,6 +28,14 @@ const demos = [
     href: 'https://mekala27-45.github.io/rankshift/',
   },
   {
+    name: 'Millcheck',
+    source: 'millcheck',
+    stack: 'Python · NumPy · Neural networks · Calibration',
+    topic: 'AI & ML',
+    task: 'Choose 78 of 388 steel faults for review and see which mistakes get through.',
+    href: 'https://mekala27-45.github.io/millcheck/',
+  },
+  {
     name: 'Depbrief',
     source: 'depbrief',
     stack: 'Go · JavaScript · Dependency analysis',
