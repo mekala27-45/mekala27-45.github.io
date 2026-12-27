@@ -62,7 +62,7 @@ function calculate() {
 }
 $('order').oninput = ()=>invalidate('Recalculate to see the updated order.')
 $('order').onsubmit = e=>{e.preventDefault();calculate()}
-$('reset').onclick = ()=>{$('order').reset();calculate()}
+$('load-sample').onclick = ()=>{$('order').reset();calculate()}
 $('download').onclick = ()=>{
   if (!current) return
   const rows = ['bar,stock_mm,piece_id,length_mm,gap_before_mm,offcut_after_last_mm']

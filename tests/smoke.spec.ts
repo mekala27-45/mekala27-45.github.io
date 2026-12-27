@@ -424,6 +424,9 @@ test.describe('smoke', () => {
     await pieces.fill('3000, 2997')
     await page.getByText('Calculate layouts').click()
     await expect(page.getByText('Minimum stock · 1 bar')).toBeVisible()
+    await page.getByRole('button', { name: 'Load example' }).click()
+    await expect(pieces).toHaveValue('3600, 3000, 1794, 1197, 1197, 1197')
+    await expect(page.getByRole('status')).toHaveText('Save 1 bar with the exact plan.')
   })
 
   test('technology search points to the relevant project code', async ({ page }) => {
