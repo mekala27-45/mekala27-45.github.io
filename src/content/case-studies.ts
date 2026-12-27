@@ -4,6 +4,77 @@ import type { CaseStudy, CaseStudySlug } from './schema'
 // Figures describe the linked public projects, separate from employer work.
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'frontdesk',
+    eyebrow: 'PLATFORM',
+    name: 'One appointment, fifty requests',
+    thesis:
+      'Two customers can choose different start times and still need the same clinician at the same moment. That changed where I put the lock.',
+    summary:
+      'I tested overlapping appointments, concurrent booking attempts and duplicate webhook deliveries against PostgreSQL.',
+    metrics: [
+      { value: '50', label: 'CONCURRENT CLAIMS', tone: 'accent' },
+      { value: '1', label: 'BOOKING ROW', tone: 'accent' },
+      { value: '49', label: 'REJECTED CLAIMS', tone: 'warm' },
+    ],
+    tech: ['FastAPI', 'PostgreSQL', 'Transactions', 'Docker'],
+    narrative: {
+      context: [
+        'Consider a 45-minute visit starting at nine and a 30-minute visit starting at half past nine. The start times differ, yet the appointments overlap for 15 minutes. A unique key on provider and start time would accept both.',
+      ],
+      constraints: [
+        'The time between seeing an opening and confirming it is long enough for someone else to book. A second complication arrives after confirmation. The messaging provider can deliver the same request twice.',
+      ],
+      built: [
+        'I made the availability check part of the booking transaction. I also recorded inbound messages so the application could recognize a replay after a restart.',
+      ],
+      architecture: [
+        'A booking request locks the provider first. Once it holds that lock, it checks for conflicts and commits the booking together with an outbox entry. The next request for that provider can then see the committed appointment. This serializes even unrelated times for a busy provider.',
+      ],
+      results: [
+        'In a local run, 50 requests claimed the same slot. The API confirmed one and rejected 49. I checked PostgreSQL independently and found one booking row. This measured contention on one slot. It does not estimate public API latency.',
+        'A separate replay test delivered the same message twice. After the application restarted, the database contained one inbound record and one booking. The retry produced no additional outbound message.',
+      ],
+      differently: [
+        'I would compare provider locking with a database exclusion constraint on time ranges. I would vary the share of overlapping requests and measure lock waits for customers choosing unrelated hours.',
+      ],
+    },
+  },
+  {
+    slug: 'northstar',
+    eyebrow: 'ANALYTICS',
+    name: 'The month I left out of growth',
+    thesis:
+      'August had R$838,576.64 in observed delivered sales. A monthly growth chart would have treated every quiet day as evidence about demand. The source could not support that assumption.',
+    summary:
+      'I kept partial sales visible while withholding growth rates for periods with sparse data or unresolved deliveries.',
+    metrics: [
+      { value: '6,512', label: 'AUGUST ORDERS PLACED', tone: 'accent' },
+      { value: '10', label: 'DAILY PURCHASE FLOOR', tone: 'warm' },
+      { value: '96,470', label: 'DELIVERED IN DATASET', tone: 'accent' },
+    ],
+    tech: ['DuckDB', 'dbt', 'SQL', 'Olist'],
+    narrative: {
+      context: [
+        'An analyst comparing August 2018 with July might see a slowdown. Before interpreting that movement, I needed to answer two questions. Did the source capture enough purchases each day? Had those orders had enough time to arrive?',
+      ],
+      constraints: [
+        'A month can easily exceed a minimum order count while missing the last few days. Pending deliveries create a different problem. A complete purchase feed can still understate the eventual delivered value.',
+      ],
+      built: [
+        'I kept observed value, a source coverage flag and a delivery maturity flag together. A reader can inspect a rejected period and see which rule failed without losing the underlying amount.',
+      ],
+      architecture: [
+        'I aggregate item values at order level before counting orders. The monthly comparison requires complete calendar periods, at least ten accepted purchases per day, mature outcomes and at least 100 orders in both months. The weekly view checks coverage independently.',
+      ],
+      results: [
+        'August recorded 6,512 placed orders. Its sparse-source flag was set and its delivery censoring flag was clear. The monthly growth cell stayed blank. In the same snapshot, the week starting August 20 qualified and showed R$125,413 in delivered sales.',
+      ],
+      differently: [
+        'A quiet day can be genuine. I would compare the purchase floor with source arrival logs and replay known outages to measure how often the rule hides a valid comparison.',
+      ],
+    },
+  },
+  {
     slug: 'hardcase',
     eyebrow: 'EVALUATION',
     name: 'Ranking scientific papers',
