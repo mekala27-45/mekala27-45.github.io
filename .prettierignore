@@ -7,3 +7,5 @@ public/*.pdf
 lighthouse
 # Verbatim static demo from mekala27-45/datatrust-sql, a336fc0, docs/
 public/datatrust-sql/
+# Self-contained static material planner, tested separately from Next.js
+public/kerfplan/
