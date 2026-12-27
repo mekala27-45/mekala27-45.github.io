@@ -4,6 +4,78 @@ import type { CaseStudy, CaseStudySlug } from './schema'
 // Figures describe the linked public projects, separate from employer work.
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'stream-recovery',
+    eyebrow: 'PLATFORM',
+    name: 'The queue was empty. The balance was wrong.',
+    thesis:
+      'A worker delivered a $25 payment four times. The sender eventually marked the job complete. I used the receiving ledger to find the extra $75.',
+    summary:
+      'I forced a worker to exit at transaction boundaries and checked both databases after every recovery.',
+    metrics: [
+      { value: '14', label: 'FORCED EXITS', tone: 'warm' },
+      { value: '3/8', label: 'NAIVE TRIALS CORRECT', tone: 'warm' },
+      { value: '8/8', label: 'RECEIPT TRIALS CORRECT', tone: 'accent' },
+    ],
+    tech: ['Python', 'SQLite', 'Transactional outbox', 'Fault injection'],
+    narrative: {
+      context: [
+        'Five synthetic events should leave $50 in account A and $32.50 in account B. I wanted to see what happens if a ledger records a payment and the worker dies before the sender saves the acknowledgement.',
+      ],
+      constraints: [
+        'The sender and receiver use separate databases. The sender cannot distinguish a lost acknowledgement from a failed write. Skipping the retry risks losing money from the record. Retrying risks posting it twice.',
+      ],
+      built: [
+        'I ran the same eight scenarios against two receivers. One posted every delivery. The other stored a receipt keyed by event ID in the same transaction as the posting. A repeated ID with a different payload went to conflict review.',
+      ],
+      architecture: [
+        'The sender keeps pending work in an outbox. A worker delivers an event and saves its progress after the receiver commits. I forced process exits around both commits, then restarted from durable state. A separate calculation supplied the expected balances.',
+      ],
+      results: [
+        'Every queue drained. The first receiver matched the reference in three trials. The receipt-based receiver matched it in all eight. In the repeated crash scenario, account B ended at $107.50 on the first receiver and $32.50 on the second.',
+        'The replay isolates a lost acknowledgement on local SQLite databases. It cannot establish how an external payment provider behaves after a timeout.',
+      ],
+      differently: [
+        'I would replay an event after its receipt expires. That would show how the longest retry delay should constrain retention and when a worker needs to stop for reconciliation.',
+      ],
+    },
+  },
+  {
+    slug: 'rankshift',
+    eyebrow: 'EVALUATION',
+    name: 'Which searches paid for the gain?',
+    thesis:
+      'A better average can still leave a search team with a difficult release decision. I measured how much of the total decline came from a handful of queries.',
+    summary:
+      'Nine searches accounted for 71.4% of the lost ranking credit across 300 paired queries. I used that concentration to prioritize review.',
+    metrics: [
+      { value: '21', label: 'QUERIES WITH LOSSES', tone: 'warm' },
+      { value: '9', label: 'LOSSES OF AT LEAST 0.10', tone: 'warm' },
+      { value: '71.4%', label: 'SHARE OF GROSS LOSS', tone: 'accent' },
+    ],
+    tech: ['JavaScript', 'Information retrieval', 'nDCG@10', 'Paired evaluation'],
+    narrative: {
+      context: [
+        'The Hardcase benchmark showed an increase in average ranking quality. A reviewer with time for only a few searches needed to know where the model gave up the most credit.',
+      ],
+      constraints: [
+        'The paired scores have query IDs and group labels. They do not contain traffic volumes or user outcomes. Each question gets equal weight, and the review order reflects score loss alone.',
+      ],
+      built: [
+        'For each query I subtracted the candidate score from the baseline and kept only positive differences. I sorted those losses from largest to smallest and divided each running total by the sum of all losses.',
+      ],
+      architecture: [
+        'The evaluator checks unique IDs and bounded scores before comparing pairs. The release rule counts large losses. A separate review calculation measures their size. The two questions need different denominators.',
+      ],
+      results: [
+        'Of 300 queries, 39 improved, 240 stayed level and 21 declined. Query 729 dropped from 1.0000 to 0.6309. That single change explains 18.2% of all lost credit. The largest five explain 46.4% and the largest nine explain 71.4%.',
+        'Query 452 lost all its previous credit, but its starting score was only 0.1772. Ranking by percentage loss would put it ahead of query 729. The absolute loss puts it second.',
+      ],
+      differently: [
+        'I would ask a reviewer to compare the ranked papers for these IDs and label the failure modes. A score change alone cannot distinguish a missing result from a relevant paper moving down the list.',
+      ],
+    },
+  },
+  {
     slug: 'frontdesk',
     eyebrow: 'PLATFORM',
     name: 'One appointment, fifty requests',
