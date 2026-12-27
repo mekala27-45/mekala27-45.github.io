@@ -48,7 +48,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   const demos: Partial<Record<CaseStudy['slug'], string>> = {
     'stream-recovery': 'https://mekala27-45.github.io/stream-recovery/dual-store/#repeat_crash',
-    rankshift: 'https://mekala27-45.github.io/rankshift/',
+    rankshift: 'https://mekala27-45.github.io/rankshift/loss-share.html',
     frontdesk: 'https://mekala27-45.github.io/frontdesk/evidence/',
     northstar: 'https://mekala27-45.github.io/northstar/',
     hardcase: 'https://mekala27-45.github.io/hardcase/#compare',

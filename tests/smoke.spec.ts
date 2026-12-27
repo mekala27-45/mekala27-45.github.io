@@ -597,3 +597,16 @@ test('streaming replay links to the chart and holdout results', async ({ page })
     'https://github.com/mekala27-45/decodelane/blob/main/holdout.json',
   )
 })
+
+test('ranking review opens the loss curve and its paired data', async ({ page }) => {
+  await page.goto('/work/rankshift')
+  const story = page.getByRole('article')
+  await expect(story.getByRole('link', { name: /Try the demo/ })).toHaveAttribute(
+    'href',
+    'https://mekala27-45.github.io/rankshift/loss-share.html',
+  )
+  await expect(story.getByRole('link', { name: /View test results/ })).toHaveAttribute(
+    'href',
+    'https://github.com/mekala27-45/rankshift/blob/main/sample.json',
+  )
+})
