@@ -61,6 +61,8 @@ export const caseStudySchema = z.object({
     'cityflow',
     'frontdesk',
     'northstar',
+    'stream-recovery',
+    'rankshift',
   ]),
   eyebrow: z.enum(['ANALYTICS', 'PRICING ML', 'PLATFORM', 'EVALUATION']),
   name: nonEmpty,

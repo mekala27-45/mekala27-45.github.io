@@ -50,6 +50,8 @@ export const projects = [
 ] as const
 
 export const caseSources = {
+  'stream-recovery': ['stream-recovery', 'docs/dual-store/results.json'],
+  rankshift: ['rankshift', 'sample.json'],
   frontdesk: ['frontdesk', 'RESULTS.md'],
   northstar: ['northstar', 'RESULTS.md'],
   hardcase: ['hardcase', 'RESULTS.md'],

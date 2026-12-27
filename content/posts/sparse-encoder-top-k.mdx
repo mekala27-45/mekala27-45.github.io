@@ -1,0 +1,35 @@
+---
+title: 'When a sparse encoder asks for four values from three slots'
+description: 'A three-number example shows why a small encoder failed on its first training step and how I tested the fix in Sentence Transformers.'
+date: '2026-12-26'
+draft: false
+---
+
+I could load a small transformer and build a sparse encoder around it. The first training step stopped with `selected index k out of range`. The fastest way to explain the failure turned out to be a vector of three numbers.
+
+## The request that failed
+
+A sparse autoencoder projects an input into a wider set of features, then keeps the strongest activations. On a backbone with 128 dimensions, the default CSR head had 512 slots. The regular pass asked for 256. The training pass that uses four times that budget asked for 1,024.
+
+PyTorch cannot select 1,024 distinct positions from a row with 512 entries. Reducing the default budget would have changed the behavior of larger models and still left custom requests exposed.
+
+## Trace a single row
+
+I used an identity encoder and the input `[3, 2, 1]`. An identity matrix makes it easy to see exactly which values survive each path.
+
+- **Main pass.** Keeping one activation gives `[3, 0, 0]`. This valid request must stay sparse.
+- **Wider training pass.** Asking for four entries should keep all three available values. The expected result is `[3, 2, 1]`.
+- **Auxiliary pass.** With the strongest feature already used and the others eligible, the auxiliary output should be `[0, 2, 1]`.
+- **Inference.** Setting the active dimension limit to four should return all three values without raising an exception.
+
+The first assertion matters as much as the last three. An implementation that always returns the full vector would avoid the exception while breaking sparsity.
+
+## Put the limit next to the operation
+
+I used the last dimension of the actual tensor to cap each selection. For the primary pass the call becomes `torch.topk(x, k=min(k, num_latents), dim=-1)`. The auxiliary path has its own budget and needs the same guard.
+
+The [merged Sentence Transformers change](https://github.com/huggingface/sentence-transformers/pull/4548) includes the original reproduction. The [implementation and regression test](https://github.com/huggingface/sentence-transformers/pull/4548/files) show both selection paths.
+
+## What this proves
+
+The test establishes that oversized requests respect the available dimension and that a smaller valid request still selects one feature. It says nothing about whether a smaller encoder retrieves better papers. I measured that separate question in [the ranking evaluation](/work/hardcase).
