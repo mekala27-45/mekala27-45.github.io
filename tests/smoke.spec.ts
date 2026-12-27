@@ -4,6 +4,9 @@ import changes from '../src/content/merged.json'
 const ROUTES = [
   '/',
   '/writing',
+  '/writing/xgboost-dask-objective',
+  '/writing/generic-tool-schema',
+  '/writing/lightrag-table-boundaries',
   '/writing/decodelane-streaming-pauses',
   '/writing/delivery-window',
   '/writing/caption-timing',
@@ -619,6 +622,19 @@ test('open source studies link to each merged PR and its diff', async ({ page })
     ['forecast-horizon-gap', 'https://github.com/Nixtla/utilsforecast/pull/359'],
     ['bootstrap-contrast', 'https://github.com/py-why/dowhy/pull/1897'],
     ['duckdb-model-alias', 'https://github.com/duckdb/dbt-duckdb/pull/1056'],
+  ] as const) {
+    await page.goto('/writing/' + slug)
+    const story = page.getByRole('article')
+    await expect(story.locator(`a[href="${url}"]`)).toBeVisible()
+    await expect(story.locator(`a[href="${url}/files"]`)).toBeVisible()
+  }
+})
+
+test('open source article links are visible', async ({ page }) => {
+  for (const [slug, url] of [
+    ['xgboost-dask-objective', 'https://github.com/dmlc/xgboost/pull/12952'],
+    ['generic-tool-schema', 'https://github.com/mozilla-ai/any-llm/pull/1760'],
+    ['lightrag-table-boundaries', 'https://github.com/HKUDS/LightRAG/pull/5155'],
   ] as const) {
     await page.goto('/writing/' + slug)
     const story = page.getByRole('article')

@@ -1,0 +1,18 @@
+---
+title: 'Stopping silent objective swaps in Dask XGBoost'
+description: 'How DaskXGBClassifier replaced binary:hinge and misread multi:softmax class indices in XGBoost 3.4.1, and the merged fix.'
+date: '2026-12-26'
+draft: false
+---
+
+In XGBoost 3.4.1, `DaskXGBClassifier` and the local `XGBClassifier` disagreed on 14 of 400 synthetic rows. Both received `binary:hinge` as the objective. The distributed classifier silently switched to `binary:logistic` during `fit`.
+
+A second test exposed a different problem. A loaded three-class `multi:softmax` model predicted only `0` and `1`, getting 93 of 300 rows wrong. The prediction code applied a `0.5` threshold to class indices, turning every `2` into a `1`.
+
+## Preserving objectives and class indices
+
+I updated the training path to keep valid objectives intact instead of overwriting them. For `multi:softmax`, the prediction path now passes class indices straight through and derives probabilities from margins. You can read the [merged XGBoost pull request](https://github.com/dmlc/xgboost/pull/12952) and review the [changed files](https://github.com/dmlc/xgboost/pull/12952/files).
+
+## Checking trained state and limits
+
+Silent objective swaps fail softly by returning plausible numbers without raising an error. The new tests check the trained objective and compare `predict` against `inplace_predict` and the `argmax` of `predict_proba`. These checks rely on synthetic inputs, so they make no claim about production accuracy.
