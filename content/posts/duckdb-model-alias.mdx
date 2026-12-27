@@ -1,0 +1,30 @@
+---
+title: 'Why a hyphenated model alias broke DuckDB Python builds'
+description: 'Replacing an alias-based temporary dataframe name with a random UUID stopped spaces, hyphens, and single quotes from breaking dbt-duckdb Python model builds.'
+date: '2026-12-26'
+draft: false
+---
+
+Before this change, a dbt Python model whose alias contained a space or a hyphen failed to build in `dbt-duckdb`. The problem lived in a short-lived temporary name used while saving the dataframe to DuckDB.
+
+## How an alias reached unquoted SQL
+
+Inside `materialize`, the adapter registered the Python dataframe under a temporary name, used that name unquoted in `CREATE` and `INSERT` statements, and unregistered it right away. Because the name appended the model alias directly, aliases with spaces, hyphens, or single quotes could produce broken SQL.
+
+Take an illustrative alias like `daily-orders`. In the unquoted temporary name, the hyphen sat straight inside the SQL identifier.
+
+- **Illustrative alias.** `daily-orders`, unchanged as the model's public name.
+- **Before the fix.** `__dbt_python_model_df_daily-orders`, which carried the hyphen into unquoted SQL.
+- **After the fix.** `__dbt_python_model_df_` followed by a random hex UUID from `uuid.uuid4().hex`.
+
+## Changing only the internal name
+
+I replaced the alias suffix with `uuid.uuid4().hex` in `dbt/include/duckdb/macros/adapters.sql` after importing `uuid`. The model's public alias stays unchanged. Only the internal dataframe name inside `materialize` changed.
+
+Thanks to `jwills` for suggesting this simpler approach. I removed the extra functional test I had added because the existing Python model tests already exercise `materialize`.
+
+You can read the short discussion in the [merged dbt-duckdb pull request](https://github.com/duckdb/dbt-duckdb/pull/1056) and view the two-line change in the [pull request diff](https://github.com/duckdb/dbt-duckdb/pull/1056/files).
+
+## One limit of the diff
+
+Because the merged pull request dropped its added functional test, it relies on existing Python model tests covering `materialize` and on hex UUID characters staying valid unquoted identifiers. Quoting of the model alias elsewhere in the adapter stayed unchanged.
