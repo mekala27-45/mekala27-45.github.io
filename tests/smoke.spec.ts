@@ -12,6 +12,9 @@ const ROUTES = [
   '/work/stream-recovery',
   '/work/rankshift',
   '/writing/sparse-encoder-top-k',
+  '/writing/forecast-horizon-gap',
+  '/writing/bootstrap-contrast',
+  '/writing/duckdb-model-alias',
   '/work/frontdesk',
   '/work/northstar',
   '/work/hardcase',
@@ -609,4 +612,17 @@ test('ranking review opens the loss curve and its paired data', async ({ page })
     'href',
     'https://github.com/mekala27-45/rankshift/blob/main/sample.json',
   )
+})
+
+test('open source studies link to each merged PR and its diff', async ({ page }) => {
+  for (const [slug, url] of [
+    ['forecast-horizon-gap', 'https://github.com/Nixtla/utilsforecast/pull/359'],
+    ['bootstrap-contrast', 'https://github.com/py-why/dowhy/pull/1897'],
+    ['duckdb-model-alias', 'https://github.com/duckdb/dbt-duckdb/pull/1056'],
+  ] as const) {
+    await page.goto('/writing/' + slug)
+    const story = page.getByRole('article')
+    await expect(story.locator(`a[href="${url}"]`)).toBeVisible()
+    await expect(story.locator(`a[href="${url}/files"]`)).toBeVisible()
+  }
 })

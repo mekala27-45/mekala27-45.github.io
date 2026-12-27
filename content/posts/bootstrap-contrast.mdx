@@ -1,0 +1,35 @@
+---
+title: 'When a bootstrap test compared a ten-unit jump to a one-unit null'
+description: 'A continuous treatment example shows why omitting treatment and control values broke DoWhy bootstrap p-values and how passing both fixed a tenfold contrast.'
+date: '2026-12-26'
+draft: false
+---
+
+On a weak continuous treatment effect comparing `10` vs `0`, DoWhy reported a bootstrap p-value of `(0, 0.0025)` and marked the result significant. An OLS t-test on the same fit gave `0.167`.
+
+## Why the two scales drifted apart
+
+To build a null distribution, DoWhy refits the estimator on data with a permuted outcome. Before this fix, `_test_significance_with_bootstrap` passed the target units to that refit while leaving out the treatment and control values.
+
+Each null estimate fell back to the default `1` vs `0` contrast, while the observed estimate used `10` vs `0`. In a linear model with that positive tenfold contrast, the observed estimate scales up by 10 while the old null stayed at one tenth of the scale, shrinking the null relative to the effect and pushing the p-value sharply downward. Binary `1` vs `0` treatments matched the defaults and were unaffected.
+
+## One weak-effect example
+
+The pull request compared four significance checks on the same weak continuous treatment with `10` vs `0`.
+
+- **Before the fix (DoWhy `0.14`).** Reported `(0, 0.0025)`, significant.
+- **OLS t-test on the same fit.** Reported `0.167`.
+- **Permutation test with matching contrast.** Reported `0.305`.
+- **After the fix.** Reported `0.157`.
+
+## Passing both values through
+
+I forwarded the estimator's treatment and control values into the bootstrap refit inside `dowhy/causal_estimator.py`. DoWhy's separate bootstrap estimate generator already passed both arguments.
+
+To lock down the behavior, I added a separate regression test in `tests/test_causal_estimator.py` on 500 synthetic rows from a linear data-generating process with a fixed seed. It fits linear regression using 20 null simulations and checks that `10` vs `0` returns the same float p-value as `1` vs `0`. Before the fix that test failed, and after the fix it passed.
+
+The [merged DoWhy pull request](https://github.com/py-why/dowhy/pull/1897) records the example and background. Both edited files appear in the [pull request diff](https://github.com/py-why/dowhy/pull/1897/files).
+
+## One limit of the test
+
+The 20-draw regression test covers only linear regression with a tenfold contrast. Other estimators that call the same helper, including GLM, IV, two-stage regression, and EconML wrappers, have no separate test in this pull request.

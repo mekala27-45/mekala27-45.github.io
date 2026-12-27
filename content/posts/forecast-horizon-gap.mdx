@@ -1,0 +1,35 @@
+---
+title: 'When a missing actual shifted every later forecast horizon'
+description: 'A four-step forecast example shows how a missing observation relabeled later horizons in UtilsForecast and how numbering earlier fixed it.'
+date: '2026-12-26'
+draft: false
+---
+
+When one actual value was missing inside a forecast window, UtilsForecast quietly shifted every later horizon label down by one. No warning fired, so per-horizon correction models learned from and adjusted the wrong steps.
+
+## Why the gap collapsed
+
+`compute_rectify_residuals` numbered each forecast step with a cumulative count grouped by series (and cutoff when provided). Because it ran that count after an inner join with the actuals, any missing actual vanished before the count began.
+
+## A four-step example
+
+My regression test follows series `a` with cutoff `10` and four forecasts at steps `11`, `12`, `13`, and `14`, predicted as `10.0`, `20.0`, `30.0`, and `40.0`. The actuals include only `11`, `13`, and `14`, with values `11.0`, `33.0`, and `44.0`.
+
+- **Step `11`.** Forecast `10.0`, actual `11.0`, residual `1.0`. Before the fix this was horizon `1`. After the fix it stayed horizon `1`.
+- **Step `12`.** Forecast `20.0`, actual missing. The inner join dropped this row in both versions.
+- **Step `13`.** Forecast `30.0`, actual `33.0`, residual `3.0`. Before the fix this became horizon `2`. After the fix it stayed horizon `3`.
+- **Step `14`.** Forecast `40.0`, actual `44.0`, residual `4.0`. Before the fix this became horizon `3`. After the fix it stayed horizon `4`.
+
+The residuals stayed `[1.0, 3.0, 4.0]` in both runs. Only the horizon labels changed, moving from `[1, 2, 3]` before the fix to `[1, 3, 4]` after it.
+
+## Numbering before the join
+
+I moved the horizon count ahead of the join so each forecast receives its label inside the forecast table first. The join keeps that column attached, and I updated the docstring to define horizon as the 1-indexed forecast position within its series and cutoff.
+
+The [merged UtilsForecast pull request](https://github.com/Nixtla/utilsforecast/pull/359) covers issue 358 and the checks I ran. The [diff and regression test](https://github.com/Nixtla/utilsforecast/pull/359/files) show the change in `utilsforecast/rectify.py` and the new test in `tests/test_rectify.py`.
+
+## Checks and one limit
+
+The new test checks both `pandas` and `polars`, with and without a cutoff column. Before the fix it failed with `[1, 2, 3]`, and after the fix it passed with `[1, 3, 4]`. All 30 tests in `tests/test_rectify.py` passed, along with `ruff check` and `mypy`.
+
+One limit remains. The count still orders rows inside the forecast table, so a missing forecast row itself would still collapse later horizon numbers.
