@@ -422,7 +422,7 @@ test.describe('smoke', () => {
     for (const [query, name, path] of [
       ['retrieval bootstrap', 'Rankshift', 'rankshift'],
       ['ml checkpoint', 'Shardproof', 'engineering-lab/tree/main/projects/2026-12-23-shardproof'],
-      ['finops invoice', 'Counterfoil', 'engineering-lab/tree/main/projects/2026-12-22-counterfoil'],
+      ['finops java', 'Counterfoil', 'engineering-lab/tree/main/projects/2026-12-22-counterfoil'],
       ['sqlite forecast', 'Timeproof', 'engineering-lab/tree/main/projects/2026-12-21-timeproof'],
       ['urgent dependency', 'Patchline', 'engineering-lab/tree/main/projects/2026-12-20-patchline'],
       ['go dependency', 'Depbrief', 'depbrief'],
