@@ -1,0 +1,32 @@
+---
+title: 'The caption said eleven. The train left from seven.'
+description: 'A transcript can have the right words at the wrong time. I separated three text edits from five delayed matches in a station announcement.'
+date: '2026-12-26'
+draft: false
+---
+
+In the synthetic announcement I used to test [CueTrace](https://mekala27-45.github.io/engineering-lab/2026-12-26-cuetrace/), the captions send a passenger to platform eleven instead of seven. Later, a whole sentence arrives 800 milliseconds late. Correcting the platform number would still leave the second problem.
+
+## Count the edits first
+
+I aligned the reference and candidate as two continuous sequences of words. A line break can move when a captioner shortens a cue. Comparing the first reference line with the first candidate line would turn some of those harmless changes into apparent errors.
+
+The cheapest alignment replaces seven with eleven, drops north from the exit instruction and adds paper before ticket. Three edits divided by 16 reference words give a **word error rate of 18.75%**. The inserted word increases the numerator without increasing the reference length.
+
+## Put the time back
+
+For each of the 14 matching words, I subtracted the start of its reference cue from the start of its candidate cue. Six offsets were 100 ms, three were 150 ms and five were 800 ms. The median of 150 ms looks reassuring until you see the last five words together.
+
+Open the sample and choose **Next issue**. The review moves from the platform number to the delayed sentence. At a tolerance of 500 ms the queue has eight entries. At 800 ms only the three word edits remain. A match exactly on the boundary counts as inside.
+
+## What the timestamps cannot tell me
+
+The five delayed matches all come from one cue. I would ask an editor to inspect one timing decision there. Treating those five words as five independent failures would inflate the workload estimate.
+
+The files supply cue timestamps, so a split or merge can change the measured offset without changing when anyone spoke. To measure acoustic latency I would need audio and word-level alignment.
+
+## Check the implementation
+
+The [alignment code](https://github.com/mekala27-45/engineering-lab/blob/main/projects/2026-12-26-cuetrace/demo/align.mjs) stores two score rows plus a direction for each cell. The directions let the reviewer walk back through an optimal alignment. Repeated words can admit more than one valid path.
+
+The [tests](https://github.com/mekala27-45/engineering-lab/blob/main/projects/2026-12-26-cuetrace/test.mjs) compare all 3,969 pairs of binary strings up to length five with a separate recursive solver. They also reconstruct both inputs after alignment. A correct distance alone would not catch a review screen that put an edit on the wrong side.

@@ -4,6 +4,78 @@ import type { CaseStudy, CaseStudySlug } from './schema'
 // Figures describe the linked public projects, separate from employer work.
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'hardcase',
+    eyebrow: 'EVALUATION',
+    name: 'Ranking scientific papers',
+    thesis:
+      'A search model improved its average ranking score. I wanted to know how much of that gain would survive a different mix of related questions.',
+    summary:
+      'I compared two encoders on 300 held-out questions and kept related queries together when estimating uncertainty.',
+    metrics: [
+      { value: '300', label: 'HELD-OUT QUERIES', tone: 'accent' },
+      { value: '0.6602', label: 'TUNED NDCG@10', tone: 'accent' },
+      { value: '+0.0151', label: 'PAIRED GAIN', tone: 'warm' },
+    ],
+    tech: ['Python', 'Contrastive learning', 'ONNX', 'Retrieval evaluation'],
+    narrative: {
+      context: [
+        'A reader usually sees only the first few search results. Moving a relevant paper from tenth place to second can help even when the set of papers stays the same. I used nDCG@10 because it rewards relevant papers more when they appear near the top.',
+      ],
+      constraints: [
+        'Related questions can move together. Treating every query as independent would ignore that shared variation. I also needed to keep model selection separate from the final comparison.',
+      ],
+      built: [
+        'I trained candidates with contrastive examples and teacher scores, selected a checkpoint on validation queries and froze its export before opening the test labels. The original encoder provided a baseline for each query.',
+      ],
+      architecture: [
+        'The offline evaluator scored both rankings against the same relevance judgments. I subtracted the baseline score from the candidate score for each query, then resampled whole groups to estimate uncertainty. A separate path serves the exported model for interactive search.',
+      ],
+      results: [
+        'The original encoder averaged 0.6451 and the selected candidate averaged 0.6602. The grouped 95% bootstrap interval for the difference ran from +0.0058 to +0.0254. That supports a gain on this benchmark. It cannot tell me how much credit belongs to the choice of negative examples.',
+        'A live query lets a reader inspect rank changes. Without judgments for that query, I cannot score whether those changes helped.',
+      ],
+      differently: [
+        'I would hold the training budget, initial weights and query groups fixed, then vary only the negative sampler across several seeds. That would let me test the training decision behind the gain.',
+      ],
+    },
+  },
+  {
+    slug: 'cityflow',
+    eyebrow: 'PLATFORM',
+    name: 'Accounting for a billion trips',
+    thesis:
+      'A trip can belong in the citywide total even when there is nowhere to draw it on a map. I made that distinction visible from ingestion through the browser.',
+    summary:
+      'I reconciled 144 NYC trip files and separated rejected rows from valid trips with unknown locations.',
+    metrics: [
+      { value: '144', label: 'SOURCE FILES', tone: 'accent' },
+      { value: '1.004B', label: 'ACCEPTED ROWS', tone: 'accent' },
+      { value: '0.7867%', label: 'QUARANTINED', tone: 'warm' },
+    ],
+    tech: ['Python', 'DuckDB', 'dbt', 'Parquet', 'WebAssembly'],
+    narrative: {
+      context: [
+        'A dashboard can lose trips by joining its fact table to a map. New York City records use pickup codes 264 and 265 for unknown locations. Those codes have no polygon, yet the rides still happened.',
+      ],
+      constraints: [
+        'The January 2021 through December 2024 release spans three services and five schema vintages. Even capitalization changed. Yellow taxi files began using Airport_fee in February 2023. The database could read the field, but a case-sensitive schema check would have stopped the import.',
+      ],
+      built: [
+        'I checked Parquet footers before loading rows and aligned the column comparison with DuckDB while retaining a record of spelling changes. A separate quarantine records why a rejected row failed. Unknown locations stay in the fact table.',
+      ],
+      architecture: [
+        'The warehouse publishes smaller aggregate tables for the browser. DuckDB running in WebAssembly reads the Parquet files. The map uses only zones with geometry and displays the excluded share. Selecting a zone highlights its pickup count without changing the citywide filters.',
+      ],
+      results: [
+        'The ledger balances exactly. Of 1,012,369,990 input rows, 1,004,405,361 landed in the warehouse and 7,964,629 went to quarantine. Those rejected rows are separate from the valid rides that cannot appear on a map.',
+        'To check the distinction, pin JFK Airport in Geography and switch off for-hire vehicles. The count and ranking update while the airport stays selected.',
+      ],
+      differently: [
+        'I would track the unknown-location share by service and month. A sudden increase could make a neighborhood look quieter even when citywide demand holds steady.',
+      ],
+    },
+  },
+  {
     slug: 'promotions-ai',
     eyebrow: 'ANALYTICS',
     name: 'Testing promotion lift',

@@ -6,7 +6,8 @@ import { SectionHeader } from '@/components/primitives/SectionHeader'
 import { Reveal } from '@/components/primitives/Reveal'
 
 export function WritingTeaser() {
-  const posts = getPublishedPosts().slice(0, 3)
+  const all = getPublishedPosts()
+  const posts = all.slice(0, 6)
 
   return (
     <section id="writing" aria-labelledby="writing-heading" className="section-pad below-fold">
@@ -54,7 +55,7 @@ export function WritingTeaser() {
           href="/writing"
           className="mono text-accent mt-8 inline-flex h-11 items-center gap-2 text-[0.75rem] tracking-[0.08em] uppercase"
         >
-          All articles
+          All articles ({all.length})
           <ArrowRight aria-hidden size={14} />
         </Link>
       </div>

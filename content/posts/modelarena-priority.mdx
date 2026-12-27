@@ -1,0 +1,32 @@
+---
+title: 'Accuracy rose to 80%. Both priority cases broke.'
+description: 'I traced a model upgrade through ten matched decisions and found a failure that the leaderboard hid.'
+date: '2026-12-26'
+draft: false
+---
+
+A candidate model gets eight answers right where the baseline got six. Would I deploy it? For the synthetic routing example in [ModelArena](https://github.com/mekala27-45/modelarena), I would keep the baseline on priority traffic while collecting more evidence.
+
+## Follow the same ten requests
+
+I paired the predictions by query ID. The candidate rows in the [sample CSV](https://github.com/mekala27-45/modelarena/blob/main/examples/routing.csv) run in the opposite order from the baseline rows. Comparing file positions would tell a convincing story about different requests.
+
+Four standard decisions were already correct and stayed correct. Four more changed from wrong to right. The candidate also lost both priority decisions the baseline handled correctly. The net gain of two hides six changed outcomes.
+
+## Price the mistakes
+
+Suppose a missed standard request costs one unit of rework and a missed priority request costs three. The baseline costs four units. The candidate costs six.
+
+The break-even point is **two standard mistakes per priority mistake**. Below that exchange rate the candidate wins on this sample. Above it the baseline wins. These weights are a decision exercise, not observed business costs.
+
+I would ask the support team for the actual recovery time by queue and check whether the sample reflects production traffic. With only two priority requests, the observed failure is a reason to investigate. It cannot establish the long-run error rate.
+
+## Check the statistical code too
+
+A second problem surfaced when I tested the paired randomization function directly. Twelve identical nonzero differences gave a p-value near 0.001 with a fixed seed. Multiplying every difference by a tiny positive constant moved that value to 1. The ordering of the outcomes had never changed.
+
+The comparison used a fixed absolute tolerance. At very small scales even a zero sum counted as extreme. I switched to accurate summation and a relative comparison, then checked both independent and clustered sign flips. The [regression tests](https://github.com/mekala27-45/modelarena/blob/main/tests/test_scale.py) cover the unit change. This separate probe uses continuous scores, while the routing example uses binary correctness.
+
+## Reproduce the review
+
+From a checkout of [ModelArena](https://github.com/mekala27-45/modelarena), run `python -m modelarena.cli compare examples/routing.csv` and open `reports/arena_report.html`. Swap the models. The four fixes become four losses, while the two priority losses become fixes. The same cases must move together in either direction.

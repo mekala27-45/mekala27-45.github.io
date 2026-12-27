@@ -12,6 +12,7 @@ import { ReadingProgress } from '@/components/writing/ReadingProgress'
 import { TableOfContents } from '@/components/writing/TableOfContents'
 import { ReceiptReview } from '@/components/writing/ReceiptReview'
 import { FrameFind, MissingTips, Handshake, ReceiptPilot } from '@/components/writing/CaseExamples'
+import { WindowLab } from '@/components/writing/WindowLab'
 import { CodeBlock } from '@/components/writing/CodeBlock'
 
 type PageProps = { params: Promise<{ slug: string }> }
@@ -45,11 +46,23 @@ export default async function PostPage({ params }: PageProps) {
   const { slug } = await params
   const post = getPost(slug)
   if (!post || post.draft) notFound()
-  const another = getPublishedPosts().find((candidate) => candidate.slug !== post.slug)
+  const posts = getPublishedPosts()
+  const another =
+    posts.length > 1
+      ? posts[(posts.findIndex((item) => item.slug === slug) + 1) % posts.length]
+      : undefined
 
   const { content } = await compileMDX({
     source: post.body,
-    components: { pre: CodeBlock, MissingTips, Handshake, ReceiptPilot, ReceiptReview, FrameFind },
+    components: {
+      pre: CodeBlock,
+      MissingTips,
+      Handshake,
+      ReceiptPilot,
+      ReceiptReview,
+      FrameFind,
+      WindowLab,
+    },
     options: {
       mdxOptions: {
         remarkPlugins: [remarkGfm],

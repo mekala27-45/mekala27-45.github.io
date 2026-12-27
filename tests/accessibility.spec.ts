@@ -4,6 +4,12 @@ import { expect, test } from '@playwright/test'
 const ROUTES = [
   '/',
   '/writing',
+  '/writing/delivery-window',
+  '/writing/caption-timing',
+  '/writing/cutting-stock',
+  '/writing/modelarena-priority',
+  '/work/hardcase',
+  '/work/cityflow',
   '/writing/millcheck-review-queue',
   '/writing/framefind-screenshot-search',
   '/contributions',

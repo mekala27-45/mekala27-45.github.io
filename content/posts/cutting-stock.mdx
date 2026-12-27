@@ -1,0 +1,35 @@
+---
+title: 'Six pieces, three bars and one avoidable purchase'
+description: 'A greedy layout wastes a stock bar. Trace the six pieces through an exact solver and see why a 3 mm gap changes the answer.'
+date: '2026-12-26'
+draft: false
+---
+
+The first layout in my scratch calculation looked reasonable. I put a 3,600 mm part beside a 1,794 mm part on a 6,000 mm bar. After a 3 mm gap, that left 603 mm. None of the remaining parts fit.
+
+That early choice forced a third bar. [KerfPlan](https://mekala27-45.github.io/kerfplan/) shows the same order under two rules. The shorter layout leaves only **3 mm** across two bars.
+
+## Rebuild the order
+
+The example asks for one part each at 3,600, 3,000 and 1,794 mm, plus three copies at 1,197 mm. I allow a 3 mm gap between adjacent finished pieces.
+
+- Pair 3,600 with two copies of 1,197. Two gaps bring the total to exactly 6,000 mm.
+- Pair 3,000 with 1,794 and the last 1,197. Two gaps bring this bar to 5,997 mm.
+
+The parts alone total 11,985 mm. One bar is impossible and the two layouts above fit, so two bars are optimal. This example gives the reader a proof independent of the code.
+
+## Why the solver can discard layouts
+
+I add one gap to each piece and one gap to the capacity of each bar. A bar with three pieces then pays for exactly two gaps. The rest of the calculation can treat part sizes as fixed.
+
+For every subset of pieces, I keep the fewest bars used and, among ties, the smallest load on the last bar. If a longer piece fits on a fuller last bar, it also fits on a less crowded one. If a state with fewer bars has to open another, it can at worst draw level with the competing state and begin with a fresh bar.
+
+That leaves one state per subset. I store which piece came last so the tool can reconstruct the order and export a cut list with the original piece numbers.
+
+## Where the saving disappears
+
+Change the gap to 4 mm. Even the best possible two-bar layout now needs four gaps, so the total rises to 12,001 mm. The third bar is unavoidable. This single millimetre change is the first thing I would show someone evaluating the tool.
+
+I limited the exact search to 18 parts because each extra piece doubles the number of subsets. The model excludes final separation cuts, end trim and clamp allowances. A real shop should verify those assumptions before treating a layout as a purchase order.
+
+[Read the solver](https://github.com/mekala27-45/mekala27-45.github.io/blob/main/public/kerfplan/plan.mjs) or [check the 600 small orders](https://github.com/mekala27-45/mekala27-45.github.io/blob/main/public/kerfplan/plan.test.mjs) against independent enumeration.
