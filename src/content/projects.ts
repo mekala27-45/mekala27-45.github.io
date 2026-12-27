@@ -50,6 +50,8 @@ export const projects = [
 ] as const
 
 export const caseSources = {
+  frontdesk: ['frontdesk', 'RESULTS.md'],
+  northstar: ['northstar', 'RESULTS.md'],
   hardcase: ['hardcase', 'RESULTS.md'],
   cityflow: ['cityflow', 'RESULTS.md'],
   'promotions-ai': ['readout', 'RESULTS.md'],

@@ -46,12 +46,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const [repo, report] = caseSources[study.slug]
   const source = `https://github.com/mekala27-45/${repo}`
 
-  const demo =
-    study.slug === 'hardcase'
-      ? 'https://mekala27-45.github.io/hardcase/#compare'
-      : study.slug === 'cityflow'
-        ? 'https://mekala27-45.github.io/cityflow/#geography'
-        : null
+  const demos: Partial<Record<CaseStudy['slug'], string>> = {
+    frontdesk: 'https://mekala27-45.github.io/frontdesk/evidence/',
+    northstar: 'https://mekala27-45.github.io/northstar/',
+    hardcase: 'https://mekala27-45.github.io/hardcase/#compare',
+    cityflow: 'https://mekala27-45.github.io/cityflow/#geography',
+  }
+  const demo = demos[study.slug]
 
   return (
     <article className="pb-24">
