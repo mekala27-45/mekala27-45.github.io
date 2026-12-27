@@ -4,6 +4,12 @@ import changes from '../src/content/merged.json'
 const ROUTES = [
   '/',
   '/writing',
+  '/writing/delivery-window',
+  '/writing/caption-timing',
+  '/writing/cutting-stock',
+  '/writing/modelarena-priority',
+  '/work/hardcase',
+  '/work/cityflow',
   '/writing/millcheck-review-queue',
   '/writing/framefind-screenshot-search',
   '/contributions',
@@ -531,4 +537,41 @@ test.describe('smoke', () => {
     expect(body.readUInt32BE(16)).toBe(1200)
     expect(body.readUInt32BE(20)).toBe(630)
   })
+})
+
+test('delivery windows separate calibration from delayed outcomes', async ({ page }) => {
+  await page.goto('/writing/delivery-window')
+  const lab = page.getByRole('region', { name: 'Delivery window simulator' })
+  const report = lab.getByRole('status')
+  await expect(report).toContainText('18 of 20 inside')
+  const delay = lab.getByRole('slider')
+  await delay.press('Home')
+  for (let i = 0; i < 5; i++) await delay.press('ArrowRight')
+  await expect(report).toContainText('13 of 20 inside')
+  await expect(report).toContainText('±9 min')
+  await lab.getByRole('button', { name: /^Delivery 6,/ }).click()
+  await expect(lab).toContainText('6 min beyond the window')
+  await lab.getByRole('combobox').selectOption('95')
+  await expect(report).toContainText('19 of 20 inside')
+  await expect(report).toContainText('±15 min')
+  await lab.getByRole('button', { name: 'Reset replay' }).click()
+  await expect(report).toContainText('18 of 20 inside')
+})
+
+test('case studies link each demo to the matching repository', async ({ page }) => {
+  for (const [slug, view] of [
+    ['cityflow', 'geography'],
+    ['hardcase', 'compare'],
+  ] as const) {
+    await page.goto('/work/' + slug)
+    const article = page.getByRole('article')
+    await expect(article.getByRole('link', { name: /Try the demo/ })).toHaveAttribute(
+      'href',
+      'https://mekala27-45.github.io/' + slug + '/#' + view,
+    )
+    await expect(article.getByRole('link', { name: /Source code/ })).toHaveAttribute(
+      'href',
+      'https://github.com/mekala27-45/' + slug,
+    )
+  }
 })

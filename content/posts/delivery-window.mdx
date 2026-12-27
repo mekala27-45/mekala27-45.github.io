@@ -1,0 +1,36 @@
+---
+title: 'When a 90% delivery window covers only 65%'
+description: 'Add five minutes to a dispatch replay and watch seven deliveries miss their promised window. Then try a wider interval.'
+date: '2026-12-26'
+draft: false
+---
+
+A driver arrives ten minutes after the forecast. The customer was promised a window of nine minutes on either side. The prediction missed by ten minutes, but the promise missed by **one**. Those are different numbers, and a dispatcher needs both.
+
+I built this small simulation to see what happens when yesterday’s forecast errors set today’s delivery windows. The example uses 19 synthetic calibration errors and 20 separate synthetic deliveries. It starts with predictions already made, so you can inspect the uncertainty calculation without training a model.
+
+## Try a traffic delay
+
+Leave the target at 90% and move the delay to five minutes. Select the sixth delivery to see how far it falls outside the window. Then change the target to 95% without removing the delay.
+
+<WindowLab />
+
+## How I set the window
+
+I used split conformal prediction with absolute errors. For a fixed predictor and a fresh calibration sample of size n, I sort the errors from smallest to largest. The rank is the target fraction multiplied by (n + 1), rounded up. In this example the calculation is **ceil(0.90 × 20) = 18**.
+
+The 18th smallest error is nine minutes. The largest is fifteen. Raising the target by five percentage points therefore adds six minutes on each side of every forecast. With just 19 calibration records, one unusually late trip can change the widest available window.
+
+## What changed in the replay
+
+At the original target, 18 of 20 deliveries fall inside. Adding five minutes puts only 13 inside. The calibration records stay fixed throughout. Changing them at the same time would hide the effect I wanted to measure.
+
+At the higher target, 19 of the delayed deliveries fit, but every customer gets a 30-minute window instead of an 18-minute one. The final order is still two minutes beyond the upper edge.
+
+## What I would do in dispatch
+
+I would monitor both the share of misses and their direction. If most misses move to the late side after a route change, I would check the point forecasts before widening every promise. I would also record the width offered to each neighborhood. Two neighborhoods can achieve identical coverage at very different levels of service.
+
+The usual marginal coverage guarantee assumes exchangeable calibration and future scores. A systematic delay can break that assumption. This small replay illustrates the failure mode and cannot estimate service quality for a real fleet.
+
+[Inspect the calculator and both samples](https://github.com/mekala27-45/mekala27-45.github.io/blob/main/src/components/writing/WindowLab.tsx)

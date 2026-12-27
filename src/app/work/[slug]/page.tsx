@@ -46,6 +46,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const [repo, report] = caseSources[study.slug]
   const source = `https://github.com/mekala27-45/${repo}`
 
+  const demo =
+    study.slug === 'hardcase'
+      ? 'https://mekala27-45.github.io/hardcase/#compare'
+      : study.slug === 'cityflow'
+        ? 'https://mekala27-45.github.io/cityflow/#geography'
+        : null
+
   return (
     <article className="pb-24">
       <header className="border-edge bg-sunken border-b pt-28 pb-14">
@@ -70,6 +77,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <a className={buttonClasses('primary', 'md')} href={`${source}/blob/main/${report}`}>
               View test results ↗
             </a>
+            {demo && (
+              <a className={buttonClasses('ghost', 'md')} href={demo}>
+                Try the demo ↗
+              </a>
+            )}
             <a className={buttonClasses('ghost', 'md')} href={source}>
               Source code ↗
             </a>

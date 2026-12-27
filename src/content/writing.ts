@@ -2,7 +2,7 @@ import type { PlannedPost } from './schema'
 
 export const writingTitle = 'Engineering case studies'
 export const writingSummary =
-  'Choose which predictions to review, compare screenshot search results and trace a missed data alert. Each case study links to the code and a way to check the result.'
+  'Try a delivery forecast, find a missed word in a caption or compare two cutting plans. Each study explains the decision, the evidence and what could change the result.'
 
 // Published titles and descriptions come from the MDX frontmatter.
 export const plannedPosts: PlannedPost[] = []

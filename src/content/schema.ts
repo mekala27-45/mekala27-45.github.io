@@ -52,7 +52,14 @@ export const caseStudyMetricSchema = z.object({
 })
 
 export const caseStudySchema = z.object({
-  slug: z.enum(['promotions-ai', 'clearance-ai', 'ml-platform', 'evaluation']),
+  slug: z.enum([
+    'promotions-ai',
+    'clearance-ai',
+    'ml-platform',
+    'evaluation',
+    'hardcase',
+    'cityflow',
+  ]),
   eyebrow: z.enum(['ANALYTICS', 'PRICING ML', 'PLATFORM', 'EVALUATION']),
   name: nonEmpty,
   thesis: nonEmpty,
