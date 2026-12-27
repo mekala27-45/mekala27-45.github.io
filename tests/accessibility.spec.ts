@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test'
 const ROUTES = [
   '/',
   '/writing',
+  '/writing/millcheck-review-queue',
   '/writing/framefind-screenshot-search',
   '/contributions',
   '/writing/feast-missing-values',

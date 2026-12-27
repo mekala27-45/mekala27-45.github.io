@@ -1,0 +1,38 @@
+---
+title: 'Which 78 predictions should an inspector review?'
+description: 'Two ways to rank steel faults agreed on 69 of 78 review slots. I traced the other nine to see which errors each rule missed.'
+date: '2026-12-26'
+draft: false
+---
+
+The network gave one steel fault a 99.9% score for “Other faults.” The recorded label was “Bumps.” In a queue that sends the least confident predictions to an inspector first, that mistake came **386th out of 388**.
+
+I built [Millcheck](https://mekala27-45.github.io/millcheck/) to test how far a limited review budget goes. All the samples in the [UCI Steel Plates Faults dataset](https://doi.org/10.24432/C5J88N) already have defects. The model's job is to name the type of fault. The inspector in this replay has 78 slots to check those names.
+
+## Two rules for a second look
+
+I trained a small neural network on 1,165 examples, calibrated it on 388 more, and held out another 388 for testing. The network got 92 test labels wrong. A random sample of 78 would contain 18.5 of those errors on average.
+
+Ranking by the lowest winning score put **37 mistakes** in the queue. Then I tried ranking by the smallest gap between the top two scores. That put **40 mistakes** in the queue.
+
+The difference looked small until I compared the two lists. They had 69 cases in common. Of the nine cases that left the queue, four were mistakes. Of the nine that entered, seven were mistakes. The new rule gained three chances to correct a label, but it also gave up four that the first rule had found.
+
+## Two rows explain the swap
+
+**Row 1550** ranked 47th by confidence. The network gave “Other faults” just 47.3%, yet its closest alternative, “K scratch,” had only 15.7%. The remaining scores were spread across five classes. The model had the right answer. Ranking by the gap moved the row to 97th, outside the queue.
+
+**Row 1068** went the other way. “Other faults” led with 55.2%, and “Bumps” followed at 40.5%. The higher winning score put the case 81st by confidence, three places outside the queue. The close contest moved it to 55th by gap. This time the runner-up was right.
+
+To check both examples, [open the queue](https://mekala27-45.github.io/millcheck/), keep the budget at 78 and export the ranked CSV. Switch to **Smallest gap between top two** and export again. Match the files by `source_row`. The high-confidence mistake at the start of this article is row 1036.
+
+## Did the advantage hold up?
+
+I reshuffled the data 20 more times. For each split I retrained the network, recalibrated the scores and compared the two queues on the same test rows. The gap rule put more errors in front of a reviewer on eight splits, tied on three and put fewer there on nine.
+
+The average difference was just **0.10 errors per 78 reviews**. The splits reuse records, so they show how sensitive the result is to the split. I would keep the simpler confidence rule until I could test both on a later batch from the mill.
+
+## What I would measure next
+
+On the original split, the gap rule still left 52 errors outside the queue. I would reserve a few slots for a random audit of cases both rules would skip, then record which labels reviewers actually change. That would help distinguish a confident model error from a disagreement about the original label.
+
+This replay measures opportunities to catch mistakes. It cannot tell us what an inspector would correct or how the model would perform at a different mill. The [model card](https://github.com/mekala27-45/millcheck/blob/main/MODEL.md) covers the split and calibration. The [ranking code](https://github.com/mekala27-45/millcheck/blob/main/docs/core.mjs) shows exactly when the known labels enter the calculation.
