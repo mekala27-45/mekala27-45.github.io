@@ -4,6 +4,22 @@ import { useState } from 'react'
 
 const demos = [
   {
+    name: 'CueTrace',
+    source: 'engineering-lab/tree/main/projects/2026-12-26-cuetrace',
+    stack: 'Speech recognition · WebVTT · JavaScript',
+    topic: 'AI & ML',
+    task: 'Separate caption errors from delays and review the words that changed.',
+    href: 'https://mekala27-45.github.io/engineering-lab/2026-12-26-cuetrace/',
+  },
+  {
+    name: 'KerfPlan',
+    source: 'mekala27-45.github.io/tree/main/public/kerfplan',
+    stack: 'Combinatorial optimization · Dynamic programming',
+    topic: 'Operations',
+    task: 'Fit six pieces into two bars and compare the layout with a greedy plan.',
+    href: 'https://mekala27-45.github.io/kerfplan/',
+  },
+  {
     name: 'Rankshift',
     source: 'rankshift',
     stack: 'Node.js · JavaScript · Bootstrap inference',

@@ -375,6 +375,8 @@ test.describe('smoke', () => {
     )
     const index = page.getByRole('region', { name: 'Try an experiment' })
     for (const href of [
+      'https://mekala27-45.github.io/engineering-lab/2026-12-26-cuetrace/',
+      'https://mekala27-45.github.io/kerfplan/',
       'https://mekala27-45.github.io/rankshift/',
       'https://mekala27-45.github.io/depbrief/',
       'https://mekala27-45.github.io/edge-vision/',
@@ -409,6 +411,19 @@ test.describe('smoke', () => {
         /^https:\/\/github\.com\/mekala27-45\//,
       )
     }
+  })
+
+  test('KerfPlan clears stale cuts and checks the revised order', async ({ page }) => {
+    await page.goto('/kerfplan/index.html')
+    await expect(page.getByRole('status')).toHaveText('Save 1 bar with the exact plan.')
+    const pieces = page.getByLabel('Piece lengths (mm)')
+    await pieces.fill('6001')
+    await expect(page.getByText('Cut list CSV')).toBeHidden()
+    await page.getByText('Calculate layouts').click()
+    await expect(page.getByRole('alert')).toContainText('fits the stock')
+    await pieces.fill('3000, 2997')
+    await page.getByText('Calculate layouts').click()
+    await expect(page.getByText('Minimum stock · 1 bar')).toBeVisible()
   })
 
   test('technology search points to the relevant project code', async ({ page }) => {
@@ -447,7 +462,7 @@ test.describe('smoke', () => {
     await expect(index.getByRole('link', { name: /^Bookline/ })).toBeVisible()
     await index.getByRole('button', { name: 'Clear filters' }).click()
     await expect(search).toHaveValue('')
-    await expect(index.getByRole('listitem')).toHaveCount(26)
+    await expect(index.getByRole('listitem')).toHaveCount(28)
   })
 
   test('visitors can narrow the experiments by subject and restore the list', async ({ page }) => {
@@ -455,16 +470,16 @@ test.describe('smoke', () => {
     const index = page.getByRole('region', { name: 'Try an experiment' })
     for (const [name, count, items] of [
       ['Data & SQL', 7, ['DataTrust SQL', 'Sheetwise', 'MetricQuery', 'Funnelpath', 'Cityflow']],
-      ['Operations', 6, ['ActionLedger', 'Gatefold', 'Bookline', 'RoleMatch', 'InterviewLoop']],
+      ['Operations', 7, ['ActionLedger', 'Gatefold', 'Bookline', 'RoleMatch', 'InterviewLoop']],
       ['Systems', 6, ['Two-database recovery', 'RepoPilot']],
-      ['AI & ML', 7, ['EdgeVision', 'Agent map', 'DocCite', 'Ragwatch']],
-      ['All demos', 26, ['Hopmark']],
+      ['AI & ML', 8, ['EdgeVision', 'Agent map', 'DocCite', 'Ragwatch']],
+      ['All demos', 28, ['Hopmark']],
     ] as const) {
       const button = index.getByRole('button', { name, exact: true })
       await button.click()
       await expect(button).toHaveAttribute('aria-pressed', 'true')
       await expect(index.getByRole('listitem')).toHaveCount(count)
-      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 26 demos`)
+      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 28 demos`)
       for (const item of items) {
         await expect(index.getByRole('link', { name: new RegExp('^' + item) })).toBeVisible()
       }
