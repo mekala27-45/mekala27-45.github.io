@@ -1,0 +1,16 @@
+---
+title: 'Rescaling subsampled bootstrap intervals for uplift curves'
+description: 'Correcting understated uncertainty when unnormalized AUUC and Qini scores are evaluated on half-sample draws.'
+date: '2026-12-26'
+draft: false
+---
+
+Unnormalized AUUC and Qini scores measure cumulative uplift, so their magnitude grows with sample size. Evaluating those raw scores on half-sample bootstrap draws produced intervals that were too narrow because the resampled datasets held half as many rows as the full input.
+
+## Scaling unnormalized draws only
+
+In [PR #1104](https://github.com/uber/causalml/pull/1104), unnormalized bootstrap draws are multiplied by `n / len(resampled)` to put each resampled curve back on the full-sample scale. Normalized AUUC and Qini scores remain unchanged because normalization already removes dependence on sample count.
+
+## Simulation evidence and scope
+
+In the PR simulation of `300` datasets with `2000` rows each, reported-to-true standard error ratios moved from `0.52` to `1.03` for Qini and from `0.51` to `1.02` for AUUC. Nominal `95%` interval coverage moved from roughly `61%` to `94%`. A separate regression test in the [PR diff](https://github.com/uber/causalml/pull/1104/files) compares bootstrap spread across `40` simulated datasets for both scores and both normalization settings. Coverage on other data distributions can differ.

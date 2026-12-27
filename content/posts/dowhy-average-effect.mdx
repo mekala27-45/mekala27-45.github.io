@@ -1,0 +1,16 @@
+---
+title: 'Testing the average treatment effect in DoWhy'
+description: 'Replacing a baseline coefficient t-test with a permutation test when effect modifiers are present.'
+date: '2026-12-26'
+draft: false
+---
+
+When effect modifiers are present, DoWhy's `LinearRegressionEstimator` reports the average treatment effect as `b_t + b_tx * mean(x)`, yet it tested only the baseline coefficient `b_t` at `x = 0`. In one example, an estimate of `4.96` carried `p = 0.768` while a contrast t-test stayed near zero. In another, an estimate of `-0.040` reported `p = 8.45e-172` even though the contrast t-test returned `p = 0.407`.
+
+## Falling back to permutation testing
+
+The contrast t-tests above show how the two hypotheses differ. The fix uses a separate permutation test. In [PR #1898](https://github.com/py-why/dowhy/pull/1898), when effect modifiers are present, the estimator routes significance testing through the existing fallback permutation test on the actual reported estimate instead of reading the baseline `b_t` p-value.
+
+## Runtime cost and test evidence
+
+Two regression cases with 40 null simulations each check the resulting significance decisions in the [PR diff](https://github.com/py-why/dowhy/pull/1898/files), failing before the patch and passing afterward. The tradeoff is computational cost, because the fallback permutation test defaults to `1000` re-estimations per call when modifiers are included.
