@@ -375,6 +375,8 @@ test.describe('smoke', () => {
     )
     const index = page.getByRole('region', { name: 'Try an experiment' })
     for (const href of [
+      'https://mekala27-45.github.io/engineering-lab/2026-12-26-cuetrace/',
+      'https://mekala27-45.github.io/kerfplan/',
       'https://mekala27-45.github.io/engineering-lab/2026-12-23-shardproof/',
       'https://mekala27-45.github.io/engineering-lab/2026-12-22-counterfoil/',
       'https://mekala27-45.github.io/engineering-lab/2026-12-21-timeproof/',
@@ -415,16 +417,29 @@ test.describe('smoke', () => {
     }
   })
 
+  test('KerfPlan clears stale cuts and checks the revised order', async ({ page }) => {
+    await page.goto('/kerfplan/index.html')
+    await expect(page.getByRole('status')).toHaveText('Save 1 bar with the exact plan.')
+    const pieces = page.getByLabel('Piece lengths (mm)')
+    await pieces.fill('6001')
+    await expect(page.getByText('Cut list CSV')).toBeHidden()
+    await page.getByText('Calculate layouts').click()
+    await expect(page.getByRole('alert')).toContainText('fits the stock')
+    await pieces.fill('3000, 2997')
+    await page.getByText('Calculate layouts').click()
+    await expect(page.getByText('Minimum stock · 1 bar')).toBeVisible()
+  })
+
   test('technology search points to the relevant project code', async ({ page }) => {
     await page.goto('/#experiments', { waitUntil: 'networkidle' })
     const index = page.getByRole('region', { name: 'Try an experiment' })
     const search = index.getByRole('searchbox')
     for (const [query, name, path] of [
-      ['retrieval bootstrap', 'Rankshift', 'rankshift'],
       ['ml checkpoint', 'Shardproof', 'engineering-lab/tree/main/projects/2026-12-23-shardproof'],
       ['finops java', 'Counterfoil', 'engineering-lab/tree/main/projects/2026-12-22-counterfoil'],
       ['sqlite forecast', 'Timeproof', 'engineering-lab/tree/main/projects/2026-12-21-timeproof'],
       ['urgent dependency', 'Patchline', 'engineering-lab/tree/main/projects/2026-12-20-patchline'],
+      ['retrieval bootstrap', 'Rankshift', 'rankshift'],
       ['go dependency', 'Depbrief', 'depbrief'],
       [' dbt PARQUET ', 'Cityflow', 'cityflow'],
       ['outbox', 'Two-database recovery', 'stream-recovery/tree/main/stream_recovery/outbox'],
@@ -455,7 +470,7 @@ test.describe('smoke', () => {
     await expect(index.getByRole('link', { name: /^Bookline/ })).toBeVisible()
     await index.getByRole('button', { name: 'Clear filters' }).click()
     await expect(search).toHaveValue('')
-    await expect(index.getByRole('listitem')).toHaveCount(30)
+    await expect(index.getByRole('listitem')).toHaveCount(32)
   })
 
   test('visitors can narrow the experiments by subject and restore the list', async ({ page }) => {
@@ -463,16 +478,16 @@ test.describe('smoke', () => {
     const index = page.getByRole('region', { name: 'Try an experiment' })
     for (const [name, count, items] of [
       ['Data & SQL', 8, ['DataTrust SQL', 'Sheetwise', 'MetricQuery', 'Funnelpath', 'Cityflow']],
-      ['Operations', 7, ['ActionLedger', 'Gatefold', 'Bookline', 'RoleMatch', 'InterviewLoop']],
+      ['Operations', 8, ['ActionLedger', 'Gatefold', 'Bookline', 'RoleMatch', 'InterviewLoop']],
       ['Systems', 7, ['Two-database recovery', 'RepoPilot']],
-      ['AI & ML', 8, ['EdgeVision', 'Agent map', 'DocCite', 'Ragwatch']],
-      ['All demos', 30, ['Hopmark']],
+      ['AI & ML', 9, ['EdgeVision', 'Agent map', 'DocCite', 'Ragwatch']],
+      ['All demos', 32, ['Hopmark']],
     ] as const) {
       const button = index.getByRole('button', { name, exact: true })
       await button.click()
       await expect(button).toHaveAttribute('aria-pressed', 'true')
       await expect(index.getByRole('listitem')).toHaveCount(count)
-      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 30 demos`)
+      await expect(index.getByRole('status')).toHaveText(`Showing ${count} of 32 demos`)
       for (const item of items) {
         await expect(index.getByRole('link', { name: new RegExp('^' + item) })).toBeVisible()
       }

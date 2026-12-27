@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KerfPlan | Material planner</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1f332f;--forest:#12493c;--orange:#f7ae4b;--line:#b6beb1;--ivory:#f7f6ed}
+body{margin:0;color:var(--ink);background:var(--ivory);font:16px/1.5 system-ui,sans-serif}
+main,header,footer{max-width:1280px;margin:auto;padding:22px 4%}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink)}
+header b{font:900 28px Georgia,serif;letter-spacing:-1px}
+small,footer,.label,.tag,output{font:600 13px/1.5 ui-monospace,Consolas,monospace}
+a{color:var(--forest)}
+h1{font:normal clamp(36px,5vw,74px)/1 Georgia,serif;letter-spacing:-.055em;margin:12px 0}
+h2,p{margin:0}h2{font:normal 28px Georgia,serif}
+.workspace{display:grid;grid-template-columns:275px minmax(0,1fr);gap:28px;margin-top:35px}
+form{background:var(--forest);color:white;align-self:start;padding:24px}
+label{display:block;margin:16px 0 0}
+input,textarea,button{color:inherit;font:inherit;padding:11px;border:1px solid var(--line);border-radius:2px;min-height:44px}
+input,textarea{background:#ffffff0a;font:18px/1.5 monospace;display:block;width:100%;margin:6px 0}
+textarea{resize:vertical}
+button{cursor:pointer;background:transparent;font-weight:650}
+form button{width:100%;margin-top:12px}
+.primary{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+button:hover{box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid #ec7712;outline-offset:3px}
+#warning{color:#ffe7bb;padding-top:10px}
+#summary{font:normal clamp(24px,3vw,42px)/1.1 Georgia,serif;margin:10px 0}
+#paper{background-color:#fffef7;background-image:radial-gradient(#deded1 1px,transparent 1px);background-size:14px 14px;padding:20px;border:1px solid var(--line);margin:22px 0}
+section+section{border-top:2px dashed var(--line);padding-top:24px;margin-top:24px}
+.track{display:flex;height:44px;margin:6px 0;overflow:hidden;background:repeating-linear-gradient(-45deg,#dadfd3 0 3px,#fffef7 3px 7px);outline:1px solid var(--ink)}
+.part{display:grid;place-items:center;overflow:hidden;white-space:nowrap;font:600 14px monospace;box-shadow:inset -1px 0 var(--ink)}
+.cut{background:#8c351c}
+.bar{margin:20px 0}
+.ticket{font:14px/1.6 monospace;overflow-wrap:anywhere}
+.note{font-size:14px;max-width:76ch}
+footer{border-top:1px solid var(--line)}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}form{padding:18px}#paper{padding:14px}.row{gap:8px}}
+@media print{form,button,footer{display:none}.workspace{display:block}body{background:white}.bar{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><b>▥ KerfPlan</b><small>01 / MATERIAL PLANNING</small></header>
+<main>
+<h1>Can one less bar do the job?</h1>
+<p>Compare a quick first-fit layout with the minimum stock required for the same order.</p>
+<div class="workspace">
+<form id="order" novalidate>
+<h2>Cut list</h2>
+<label>Stock length (mm)<input id="stock" inputmode="numeric" value="6000"></label>
+<label>Gap between pieces (mm)<input id="gap" inputmode="numeric" value="3"></label>
+<label>Piece lengths (mm)<textarea id="pieces" rows="3">3600, 3000, 1794, 1197, 1197, 1197</textarea></label>
+<small>1–18 pieces · Use commas or spaces. Repeat a length for each copy.</small>
+<button class="primary">Calculate layouts →</button>
+<button type="button" id="reset">Load example</button>
+<p role="alert" id="warning"></p>
+</form>
+<div id="results">
+<div class="row"><span class="label" id="spec"></span><button id="download">Cut list CSV ↓</button></div>
+<h2 id="summary" role="status"></h2>
+<p id="reason"></p>
+<div id="paper"></div>
+<p class="note">Hatching marks unused material. Piece numbers follow input order. The model charges one gap between adjacent parts, with no end trim, clamp allowance or final separation cut. Confirm allowances before using a layout in a shop.</p>
+</div></div></main>
+<footer>Exact subset optimization · Runs locally<a href="https://github.com/mekala27-45/mekala27-45.github.io/tree/main/public/kerfplan">Source and tests ↗</a></footer>
+<script type="module" src="./view.mjs"></script>
+</body></html>
