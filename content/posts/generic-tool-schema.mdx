@@ -1,0 +1,16 @@
+---
+title: 'Preserving generic field types in any-llm tool schemas'
+description: 'Fixing callable_to_tool so parameterized generic Pydantic fields emit object schemas instead of string arrays.'
+date: '2026-12-26'
+draft: false
+---
+
+Suppose a Python function accepts a paginated Pydantic response like `Page[Item]` with `items: list[T]`. When `callable_to_tool` built the tool schema, `items` became an array of plain strings even though Pydantic expected structured `Item` objects.
+
+## Resolving generic annotations
+
+The change uses resolved generic field annotations so parameterized types keep their real schema shape. It supports nested models and forward references, while unparameterized generics keep the existing fallback behavior. You can read the [merged any-llm pull request](https://github.com/mozilla-ai/any-llm/pull/1760) and inspect the [PR diff](https://github.com/mozilla-ai/any-llm/pull/1760/files). Per the PR disclosure, Claude Code generated the patch and tests, and Codex reviewed the diff and ran checks.
+
+## Catching schema drift early
+
+Six of the ten new schema cases failed on the parent commit, and all ten passed on the branch. Catching that drift keeps tool definitions aligned with Pydantic models before bad schemas reach a model call. Coverage stops at unit-level schema checks, with no live provider integration tests.

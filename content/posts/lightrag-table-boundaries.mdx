@@ -1,0 +1,18 @@
+---
+title: 'Keeping multiline HTML tables intact in LightRAG chunks'
+description: 'Why newline splitting broke an HTML table embedded in Markdown during LightRAG chunking, and the line feed fix.'
+date: '2026-12-26'
+draft: false
+---
+
+Should adding line breaks to an HTML table change what a retrieval system sees? In LightRAG, a table embedded in Markdown gave two very different results. The test used 40 body rows, a header, a character tokenizer and a chunk size of 512.
+
+On one line, the table produced 15 complete chunks, each with a header. Across multiple lines, the paragraph splitter cut the table into five fragments. Only one retained the header, and the parser treated some row markup as headings.
+
+## Flattening table line feeds
+
+The fix replaces line feeds with spaces when building the HTML table output. With that normalization in place, both forms yield 15 complete chunks with headers in the reproduction, while tables that fit in one chunk skip splitting. See the [merged LightRAG pull request](https://github.com/HKUDS/LightRAG/pull/5155) and the [modified files](https://github.com/HKUDS/LightRAG/pull/5155/files).
+
+## Guarding table structure
+
+Malformed table markup corrupts downstream context without throwing an exception. The automated regression test checks that line feeds become spaces in the generated table and that the body contains no line feeds. Retrieval quality was not measured as part of this change.

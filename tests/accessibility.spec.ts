@@ -4,6 +4,9 @@ import { expect, test } from '@playwright/test'
 const ROUTES = [
   '/',
   '/writing',
+  '/writing/xgboost-dask-objective',
+  '/writing/generic-tool-schema',
+  '/writing/lightrag-table-boundaries',
   '/writing/decodelane-streaming-pauses',
   '/writing/delivery-window',
   '/writing/caption-timing',
