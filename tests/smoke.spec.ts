@@ -4,6 +4,7 @@ import changes from '../src/content/merged.json'
 const ROUTES = [
   '/',
   '/writing',
+  '/writing/decodelane-streaming-pauses',
   '/writing/delivery-window',
   '/writing/caption-timing',
   '/writing/cutting-stock',
@@ -574,4 +575,20 @@ test('case studies link each demo to the matching repository', async ({ page }) 
       'https://github.com/mekala27-45/' + slug,
     )
   }
+})
+
+test('streaming replay links to the chart and holdout results', async ({ page }) => {
+  await page.goto('/writing/decodelane-streaming-pauses')
+  const story = page.getByRole('article')
+  const chart = story.getByRole('img', { name: /Token timeline for C00101/ })
+  await chart.scrollIntoViewIfNeeded()
+  await expect(chart).toHaveJSProperty('naturalWidth', 1200)
+  await expect(story.getByRole('link', { name: 'DecodeLane', exact: true })).toHaveAttribute(
+    'href',
+    'https://mekala27-45.github.io/decodelane/',
+  )
+  await expect(story.getByRole('link', { name: 'per-window results' })).toHaveAttribute(
+    'href',
+    'https://github.com/mekala27-45/decodelane/blob/main/holdout.json',
+  )
 })

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" width="1200" height="610" role="img" aria-labelledby="title desc">
+  <title id="title">DecodeLane · Simulated output for request C00101</title>
+  <desc id="desc">Between tokens 1 and 2, whole prompts delayed the next token by 460.94 ms. With a 128-token prefill budget the gap was 6.50 ms. Timing uses model assumptions.</desc>
+  <rect width="1200" height="610" rx="24" fill="#211e36"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" fill="#f8f7ff">
+  <g transform="translate(46 28)">
+    <rect width="40" height="40" rx="10" fill="#6446ec"/>
+    <path d="M9 9h11a11 11 0 0 1 0 22H9v-5h11a6 6 0 0 0 0-12H9z" fill="#fff"/>
+    <path d="M9 18h12v4H9z" fill="#bcffcf"/>
+    <text x="54" y="29" font-size="27" font-weight="700">DecodeLane</text>
+  </g>
+  <text x="1154" y="55" text-anchor="end" fill="#d3caff" font-size="17" font-weight="600" letter-spacing="2">SIMULATION  ·  AZURE CODE  ·  C00101</text>
+  <text x="44" y="126" font-size="44" font-weight="700" letter-spacing="-1">One reply, two schedules</text>
+  <text x="1154" y="124" text-anchor="end" fill="#c7c4d9">Each mark shows one output token after arrival.</text>
+  <g fill="#c7c4d9">
+    <path d="M310 165v223" stroke="#494561" stroke-dasharray="3 6"/>
+    <text x="310" y="414" text-anchor="middle">0</text>
+    <path d="M428.571 165v223" stroke="#494561" stroke-dasharray="3 6"/>
+    <text x="428.571" y="414" text-anchor="middle">100</text>
+    <path d="M547.143 165v223" stroke="#494561" stroke-dasharray="3 6"/>
+    <text x="547.143" y="414" text-anchor="middle">200</text>
+    <path d="M665.714 165v223" stroke="#494561" stroke-dasharray="3 6"/>
+    <text x="665.714" y="414" text-anchor="middle">300</text>
+    <path d="M784.286 165v223" stroke="#494561" stroke-dasharray="3 6"/>
+    <text x="784.286" y="414" text-anchor="middle">400</text>
+    <path d="M902.857 165v223" stroke="#494561" stroke-dasharray="3 6"/>
+    <text x="902.857" y="414" text-anchor="middle">500</text>
+    <path d="M1021.429 165v223" stroke="#494561" stroke-dasharray="3 6"/>
+    <text x="1021.429" y="414" text-anchor="middle">600</text>
+    <path d="M1140 165v223" stroke="#494561" stroke-dasharray="3 6"/>
+    <text x="1140" y="414" text-anchor="middle">700 ms</text>
+  </g>
+  <g transform="translate(0 216)">
+    <text x="46" y="-26" font-size="23" font-weight="600">Whole prompts</text>
+    <text x="44" y="17" font-size="41" font-weight="700" fill="#ffac80">460.94 ms</text>
+    <text x="46" y="44" fill="#c7c4d9">longest gap</text>
+    <path d="M310 0H1140" stroke="#605c79" stroke-width="2"/>
+    <rect x="314.632" y="-23" width="546.54" height="46" fill="#ffac80" opacity=".13"/>
+    <g stroke="#ffac80" stroke-width="4" stroke-linecap="round">
+      <path d="M314.632 -23v46"><title>Token 1 at 3.91 ms</title></path>
+      <path d="M861.172 -23v46"><title>Token 2 at 464.84 ms</title></path>
+      <path d="M868.286 -23v46"><title>Token 3 at 470.84 ms</title></path>
+      <path d="M875.4 -23v46"><title>Token 4 at 476.84 ms</title></path>
+      <path d="M882.515 -23v46"><title>Token 5 at 482.84 ms</title></path>
+      <path d="M889.629 -23v46"><title>Token 6 at 488.84 ms</title></path>
+      <path d="M1067.338 -23v46"><title>Token 7 at 638.72 ms</title></path>
+      <path d="M1073.859 -23v46"><title>Token 8 at 644.22 ms</title></path>
+      <path d="M1080.381 -23v46"><title>Token 9 at 649.72 ms</title></path>
+    </g>
+  </g>
+  <text x="587.902" y="187" text-anchor="middle" fill="#ffac80" font-weight="600">7 prompts before token 2</text>
+  
+  <g transform="translate(0 342)">
+    <text x="46" y="-26" font-size="23" font-weight="600">128-token chunks</text>
+    <text x="44" y="17" font-size="41" font-weight="700" fill="#82f3c7">6.50 ms</text>
+    <text x="46" y="44" fill="#c7c4d9">longest gap</text>
+    <path d="M310 0H1140" stroke="#605c79" stroke-width="2"/>
+    <rect x="314.632" y="-23" width="7.707" height="46" fill="#82f3c7" opacity=".13"/>
+    <g stroke="#82f3c7" stroke-width="4" stroke-linecap="round">
+      <path d="M314.632 -23v46"><title>Token 1 at 3.91 ms</title></path>
+      <path d="M322.339 -23v46"><title>Token 2 at 10.41 ms</title></path>
+      <path d="M330.046 -23v46"><title>Token 3 at 16.91 ms</title></path>
+      <path d="M337.753 -23v46"><title>Token 4 at 23.41 ms</title></path>
+      <path d="M345.46 -23v46"><title>Token 5 at 29.91 ms</title></path>
+      <path d="M353.167 -23v46"><title>Token 6 at 36.41 ms</title></path>
+      <path d="M360.875 -23v46"><title>Token 7 at 42.91 ms</title></path>
+      <path d="M368.582 -23v46"><title>Token 8 at 49.41 ms</title></path>
+      <path d="M376.289 -23v46"><title>Token 9 at 55.91 ms</title></path>
+    </g>
+  </g>
+  <text x="402.289" y="326" fill="#82f3c7" font-weight="600">All 9 tokens by 55.91 ms</text>
+  <path d="M46 447H1154" stroke="#504a69"/>
+  <text x="46" y="493" font-size="26" font-weight="600">Inside the 460.94 ms pause</text>
+  <g stroke="#211e36" stroke-width="2">
+    <rect x="46" y="518" width="134.312" height="24" fill="#ffac80"><title>Prefill C00102 · 55.88 ms</title></rect>
+    <rect x="180.312" y="518" width="146.857" height="24" fill="#dc7e5a"><title>Prefill C00103 · 61.09 ms</title></rect>
+    <rect x="327.169" y="518" width="193.13" height="24" fill="#ffac80"><title>Prefill C00104 · 80.34 ms</title></rect>
+    <rect x="520.299" y="518" width="166.087" height="24" fill="#dc7e5a"><title>Prefill C00105 · 69.09 ms</title></rect>
+    <rect x="686.386" y="518" width="235.122" height="24" fill="#ffac80"><title>Prefill C00106 · 97.81 ms</title></rect>
+    <rect x="921.508" y="518" width="13.671" height="24" fill="#dc7e5a"><title>Prefill C00107 · 5.69 ms</title></rect>
+    <rect x="935.179" y="518" width="204.398" height="24" fill="#ffac80"><title>Prefill C00108 · 85.03 ms</title></rect>
+    <rect x="1139.577" y="518" width="14.423" height="24" fill="#82f3c7"><title>8 decoders · 6.00 ms</title></rect>
+  </g>
+  <text x="46" y="577" fill="#ffac80">7 prefills · 14,110 prompt tokens · 454.94 ms</text>
+  <text x="1154" y="577" text-anchor="end" fill="#82f3c7">Decode for 8 streams · 6.00 ms</text>
+  </g>
+</svg>

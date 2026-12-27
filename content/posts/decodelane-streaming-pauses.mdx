@@ -1,0 +1,42 @@
+---
+title: 'How can two servers average 17.65 tokens a second and feel so different?'
+description: 'A nine-token reply stalled for almost half a second. I replayed the queue to find out what the server did between tokens one and two.'
+date: '2026-12-26'
+draft: false
+---
+
+Imagine two streaming replies. Both start in under four milliseconds. In one, the next token appears almost immediately. In the other, the cursor sits still for nearly half a second. If you watched the average output rate for the entire workload, you could easily miss the difference.
+
+I built [DecodeLane](https://mekala27-45.github.io/decodelane/) to see what happened during that pause. I used arrival times and token counts from [two public Azure workloads](https://github.com/Azure/AzurePublicDataset/blob/77ed9f007086c68a9780a2091a1259523fef508d/AzureLLMInferenceDataset2023.md). The server timings below come from a simulation. The data contains neither the text of the replies nor their original token delivery times.
+
+## Where the half second went
+
+Request `C00101` has 61 input tokens and nine output tokens. In the first schedule the server reads each new prompt in a single step, a stage called prefill. While it does that, people who already have a reply on screen wait.
+
+Between the first two output tokens, seven other prompts arrived or were already waiting. Together they contained 14,110 tokens. At 32 prompt tokens per millisecond, processing them took 440.94 ms. Seven scheduling steps added 14 ms. Advancing the eight open streams took another 6 ms.
+
+That accounts for **460.94 ms** between two adjacent tokens. The first reply had already started, so a dashboard tracking only time to first token would miss the entire pause.
+
+![Token timeline for C00101. A 128-token prefill budget cuts the longest simulated pause from 460.94 to 6.50 milliseconds.](/previews/decodelane.svg)
+
+## What the other requests paid
+
+I gave every open stream one turn per step and let new prompts share a fixed input budget. With 128 tokens of prompt work per step, the longest gap in this reply fell to 6.5 ms. But the new arrivals had to wait through more steps before they could start their own replies.
+
+Across the first 128 code requests, the 95th percentile for time to first token rose from 526.18 ms to 1,005.91 ms. Almost twice as long. I tried six budgets to see how much of that delay I could recover while keeping every gap within 50 ms.
+
+**1,024 tokens** gave the fastest first-token p95 that met the limit. It took 561.03 ms. Both this schedule and the original delivered 17.65 output tokens per second, rounded to two decimals over the full replay including idle time. The original stalled on 68 replies. The new schedule stalled on none.
+
+## A result that was guaranteed
+
+The pause limit looked like an experimental win until I worked through the timing equation. In this model a prefill occupies at least one of eight slots, leaving at most seven decoding streams. At a budget of 1,024 tokens the longest possible mixed step is 2 ms of overhead, 32 ms of prefill and 3.5 ms of decoding. A pure decode step is shorter still.
+
+That **37.5 ms ceiling** follows from the assumptions. More traffic can fill the queue and delay the first token, but it cannot push an active stream past that ceiling.
+
+## Change one assumption
+
+I kept the setting fixed and replayed 11 later windows from each workload, once at the original arrival rate and again at four times that rate. At 32 prompt tokens per millisecond all 44 replays met the target. When I halved the prompt processing rate, **all 44 missed it**. They are repeated simulations of the same 22 windows.
+
+That is the test I would run before selecting a production budget. Measure how quickly the server processes prompts while other replies are streaming. Then replay the slower end of those measurements and check both the wait to start and the pauses that follow.
+
+To reproduce it, [open the simulator](https://mekala27-45.github.io/decodelane/), select **Use 1,024 tokens** and change **Prompt tokens per ms** to 16 under **Timing assumptions**. The [per-window results](https://github.com/mekala27-45/decodelane/blob/main/holdout.json) and [scheduler](https://github.com/mekala27-45/decodelane/blob/main/docs/engine.mjs) are available alongside the tests.
