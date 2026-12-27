@@ -8,6 +8,8 @@ const ROUTES = [
   '/writing/caption-timing',
   '/writing/cutting-stock',
   '/writing/modelarena-priority',
+  '/work/frontdesk',
+  '/work/northstar',
   '/work/hardcase',
   '/work/cityflow',
   '/writing/millcheck-review-queue',

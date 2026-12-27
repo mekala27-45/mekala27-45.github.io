@@ -6,6 +6,7 @@
  * This renames each one to .png and rewrites the metadata that points at it.
  * Runs automatically as part of `npm run export`.
  */
+import * as fs from 'node:fs'
 import { readdirSync, renameSync, readFileSync, writeFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 
@@ -54,3 +55,13 @@ console.warn(
   `Open Graph: renamed ${images.length} image${images.length === 1 ? '' : 's'} to .png, ` +
     `rewrote ${rewritten} file${rewritten === 1 ? '' : 's'}.`,
 )
+
+// Keep extensionless links and serve shared URLs ending in a slash too.
+// Copy after rewriting metadata so both versions have identical image links.
+for (const file of files) {
+  const route = path.relative(OUT, file).split(path.sep).join('/')
+  if (!/^(writing|work)(\/[^/]+)?\.html$/.test(route)) continue
+  const folder = file.slice(0, -5)
+  fs.mkdirSync(folder, { recursive: true })
+  fs.copyFileSync(file, path.join(folder, 'index.html'))
+}
