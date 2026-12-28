@@ -7,6 +7,8 @@ draft: false
 
 When one actual value was missing inside a forecast window, UtilsForecast quietly shifted every later horizon label down by one. No warning fired, so per-horizon correction models learned from and adjusted the wrong steps.
 
+[Try the four-step forecast](/forecast-gap.html) demo to remove an observation and compare the old and fixed labels.
+
 ## Why the gap collapsed
 
 `compute_rectify_residuals` numbered each forecast step with a cumulative count grouped by series (and cutoff when provided). Because it ran that count after an inner join with the actuals, any missing actual vanished before the count began.

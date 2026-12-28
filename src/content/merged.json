@@ -250,5 +250,14 @@
     "url": "https://github.com/HKUDS/DeepTutor/pull/3344",
     "mergedAt": "2026-12-07T21:11:05Z",
     "category": "Document processing"
+  },
+  {
+    "repo": "HKUDS/LightRAG",
+    "number": 4890,
+    "title": "fix(evaluation): write unscored metrics as null in the results JSON",
+    "summary": "Replaced bare NaN values emitted for unscored RAGAS metrics with null in the evaluation results JSON so strict parsers can load it cleanly.",
+    "url": "https://github.com/HKUDS/LightRAG/pull/4890",
+    "mergedAt": "2026-12-05T17:00:28Z",
+    "category": "AI tools"
   }
 ]
