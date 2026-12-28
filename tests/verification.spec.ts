@@ -106,3 +106,49 @@ test('resizing an open menu to desktop restores page interaction', async ({ page
   await page.getByRole('button', { name: '900 ms', exact: true }).click()
   await expect(page.getByText('1 slot · Drop', { exact: true })).toBeVisible()
 })
+
+test('forecast horizon gap demo and article link work cleanly', async ({ page }) => {
+  await page.goto('/writing/forecast-horizon-gap')
+  const demoLink = page.getByRole('link', { name: 'Try the four-step forecast' })
+  await expect(demoLink).toHaveAttribute('href', '/forecast-gap.html')
+
+  await page.goto('/forecast-gap.html')
+  const lists = page.locator('#lists')
+  await expect(lists).toContainText('Old [1,2,3]')
+  await expect(lists).toContainText('Fixed [1,3,4]')
+  await expect(lists).toContainText('Residuals [1,3,4]')
+
+  const a1 = page.locator('#a1')
+  await a1.focus()
+  await page.keyboard.press('Space')
+  await expect(a1).toBeFocused()
+  await expect(a1).toHaveText('22*')
+  await expect(a1).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('#status')).toHaveText('Aligned')
+  await expect(lists).toContainText('Old [1,2,3,4]')
+  await expect(lists).toContainText('Fixed [1,2,3,4]')
+
+  await page.getByRole('button', { name: 'Skipped forecast' }).click()
+  await expect(page.locator('#status')).toHaveText('Forecast gap')
+  await expect(lists).toContainText('Fixed [1,2,3]')
+
+  await page.getByRole('button', { name: 'No matches' }).click()
+  await expect(page.locator('#status')).toHaveText('No matching rows')
+  await expect(lists).toContainText('Old []')
+
+  await page.getByRole('button', { name: 'Original example' }).click()
+  await expect(page.locator('#status')).toHaveText('Shifted label')
+  await expect(lists).toContainText('Old [1,2,3]')
+  await expect(lists).toContainText('Fixed [1,3,4]')
+
+  const checkOverflow = async () => {
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    )
+    expect(overflow).toBe(false)
+  }
+
+  await checkOverflow()
+  await page.setViewportSize({ width: 320, height: 640 })
+  await checkOverflow()
+})
