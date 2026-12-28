@@ -1,504 +1,718 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The missing step</title>
-<style>
-:root{
---bg:#f6f3ec;
---paper:#ffffff;
---ink:#191816;
---muted:#5a554c;
---line:#d8d1c4;
---warm:#b83a28;
---warm-bg:#f8e6e2;
---cool:#155e75;
---cool-bg:#e0f2f7;
---amber:#8a5a00;
---amber-bg:#faf0d7;
-}
-*{box-sizing:border-box}
-body{
-margin:0;
-background:var(--bg);
-color:var(--ink);
-font-family:Georgia,"Times New Roman",serif;
-line-height:1.45;
-}
-.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-.sans{font-family:ui-sans-serif,system-ui,-apple-system,sans-serif}
-main{
-max-width:860px;
-margin:0 auto;
-padding:32px 14px 48px;
-}
-.mast{
-display:flex;
-flex-wrap:wrap;
-justify-content:space-between;
-gap:6px 16px;
-font-size:12px;
-color:var(--muted);
-border-top:4px solid var(--cool);
-border-bottom:1px solid var(--line);
-padding:10px 0;
-margin-bottom:22px;
-}
-.mast a{
-color:var(--ink);
-font-weight:600;
-text-underline-offset:3px;
-}
-h1{
-font-size:clamp(40px,8vw,64px);
-line-height:.98;
-letter-spacing:-0.03em;
-margin:0 0 10px;
-}
-.lead{
-font-size:16px;
-color:var(--muted);
-max-width:56ch;
-margin:0 0 22px;
-}
-.presets{
-display:flex;
-flex-wrap:wrap;
-gap:8px;
-margin-bottom:18px;
-}
-.preset{
-font-size:13px;
-font-weight:600;
-min-height:44px;
-background:transparent;
-color:var(--ink);
-border:1.5px solid var(--ink);
-padding:8px 13px;
-border-radius:2px;
-cursor:pointer;
-}
-.preset[aria-pressed="true"],.preset:hover{
-background:var(--ink);
-color:var(--bg);
-}
-:focus-visible{
-outline:3px solid var(--cool);
-outline-offset:2px;
-}
-.matrix-box{
-background:var(--paper);
-border:1px solid var(--line);
-padding:16px 10px 14px;
-}
-.matrix{
-width:100%;
-border-collapse:collapse;
-table-layout:fixed;
-}
-.matrix th,.matrix td{
-text-align:center;
-padding:9px 3px;
-border-bottom:1px solid var(--line);
-vertical-align:middle;
-}
-.matrix tr:last-child th,.matrix tr:last-child td{border-bottom:0}
-.matrix .rh{
-width:24%;
-text-align:left;
-font-size:11px;
-font-weight:700;
-letter-spacing:.05em;
-text-transform:uppercase;
-color:var(--muted);
-padding-right:6px;
-}
-.ts{
-font-size:15px;
-font-weight:700;
-padding-bottom:8px;
-}
-.tog{
-width:100%;
-min-height:44px;
-font-size:13px;
-font-weight:700;
-padding:8px 2px;
-border-radius:3px;
-border:1.5px solid var(--ink);
-cursor:pointer;
-background:var(--paper);
-color:var(--ink);
-}
-.tog[aria-pressed="true"]{
-background:#eef3ee;
-border-color:#2a6049;
-color:#194230;
-}
-.tog[aria-pressed="false"]{
-background:#f2f0ec;
-border-color:#8a8275;
-border-style:dashed;
-color:#5a554c;
-}
-.hcell{
-padding-top:11px;
-padding-bottom:11px;
-}
-.num{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-min-width:40px;
-height:40px;
-font-size:26px;
-font-weight:700;
-border-radius:3px;
-line-height:1;
-}
-.num.base{background:#f4f2ee;color:var(--ink)}
-.num.warm{background:var(--warm-bg);color:var(--warm);border:1.5px solid var(--warm)}
-.num.cool{background:var(--cool-bg);color:var(--cool);border:1.5px solid var(--cool)}
-.num.amber{background:var(--amber-bg);color:var(--amber);border:1.5px solid var(--amber)}
-.sub{
-display:block;
-font-size:10px;
-color:var(--muted);
-margin-top:3px;
-min-height:12px;
-}
-.drop{
-font-size:12px;
-font-weight:600;
-color:#5a554c;
-}
-.res{
-font-size:16px;
-font-weight:700;
-color:var(--ink);
-}
-.conn{
-display:block;
-width:3px;
-height:14px;
-margin:-8px auto 3px;
-background:var(--line);
-}
-.conn.warm{background:var(--warm)}
-.conn.cool{background:var(--cool)}
-.readout{
-margin-top:16px;
-padding-top:14px;
-border-top:2px solid var(--ink);
-}
-.status{
-display:inline-block;
-font-size:11px;
-font-weight:700;
-text-transform:uppercase;
-letter-spacing:.06em;
-padding:2px 7px;
-margin-bottom:6px;
-}
-.status.warm{background:var(--warm-bg);color:var(--warm)}
-.status.cool{background:var(--cool-bg);color:var(--cool)}
-.status.amber{background:var(--amber-bg);color:var(--amber)}
-.interp{
-margin:0 0 8px;
-font-size:15px;
-}
-.lists{
-font-size:12px;
-color:var(--muted);
-display:flex;
-flex-wrap:wrap;
-gap:6px 18px;
-}
-.foot{
-margin-top:16px;
-font-size:12px;
-color:var(--muted);
-}
-@media (max-width:420px){
-main{padding:20px 10px 34px}
-.matrix-box{padding:12px 6px}
-.matrix .rh{width:24%;font-size:10px}
-.tog{font-size:12px;padding:6px 1px}
-.num{min-width:34px;height:34px;font-size:22px}
-.sub{font-size:9px;letter-spacing:-.02em}
-}
-</style>
-</head>
-<body>
-<main>
-<header class="mast sans">
-<span>utilsforecast regression fix, cutoff 10</span>
-<a href="https://github.com/Nixtla/utilsforecast/pull/359" target="_blank" rel="noopener noreferrer">PR 359 on GitHub</a>
-</header>
-<h1>The missing step</h1>
-<p class="lead">
-A horizon is the number of steps ahead a forecast predicts. Numbering those steps after matching forecasts with actuals turns a missing actual into a shifted label. Toggle a forecast or actual value to compare the old and fixed labels.
-</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The missing step</title>
+    <style>
+      :root {
+        --bg: #f6f3ec;
+        --paper: #ffffff;
+        --ink: #191816;
+        --muted: #5a554c;
+        --line: #d8d1c4;
+        --warm: #b83a28;
+        --warm-bg: #f8e6e2;
+        --cool: #155e75;
+        --cool-bg: #e0f2f7;
+        --amber: #8a5a00;
+        --amber-bg: #faf0d7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Georgia, 'Times New Roman', serif;
+        line-height: 1.45;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      }
+      .sans {
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 32px 14px 48px;
+      }
+      .mast {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 6px 16px;
+        font-size: 12px;
+        color: var(--muted);
+        border-top: 4px solid var(--cool);
+        border-bottom: 1px solid var(--line);
+        padding: 10px 0;
+        margin-bottom: 22px;
+      }
+      .mast a {
+        color: var(--ink);
+        font-weight: 600;
+        text-underline-offset: 3px;
+      }
+      h1 {
+        font-size: clamp(40px, 8vw, 64px);
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        margin: 0 0 10px;
+      }
+      .lead {
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 56ch;
+        margin: 0 0 22px;
+      }
+      .presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .preset {
+        font-size: 13px;
+        font-weight: 600;
+        min-height: 44px;
+        background: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--ink);
+        padding: 8px 13px;
+        border-radius: 2px;
+        cursor: pointer;
+      }
+      .preset[aria-pressed='true'],
+      .preset:hover {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      :focus-visible {
+        outline: 3px solid var(--cool);
+        outline-offset: 2px;
+      }
+      .matrix-box {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        padding: 16px 10px 14px;
+      }
+      .matrix {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      .matrix th,
+      .matrix td {
+        text-align: center;
+        padding: 9px 3px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+      }
+      .matrix tr:last-child th,
+      .matrix tr:last-child td {
+        border-bottom: 0;
+      }
+      .matrix .rh {
+        width: 24%;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding-right: 6px;
+      }
+      .ts {
+        font-size: 15px;
+        font-weight: 700;
+        padding-bottom: 8px;
+      }
+      .tog {
+        width: 100%;
+        min-height: 44px;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 8px 2px;
+        border-radius: 3px;
+        border: 1.5px solid var(--ink);
+        cursor: pointer;
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .tog[aria-pressed='true'] {
+        background: #eef3ee;
+        border-color: #2a6049;
+        color: #194230;
+      }
+      .tog[aria-pressed='false'] {
+        background: #f2f0ec;
+        border-color: #8a8275;
+        border-style: dashed;
+        color: #5a554c;
+      }
+      .hcell {
+        padding-top: 11px;
+        padding-bottom: 11px;
+      }
+      .num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        height: 40px;
+        font-size: 26px;
+        font-weight: 700;
+        border-radius: 3px;
+        line-height: 1;
+      }
+      .num.base {
+        background: #f4f2ee;
+        color: var(--ink);
+      }
+      .num.warm {
+        background: var(--warm-bg);
+        color: var(--warm);
+        border: 1.5px solid var(--warm);
+      }
+      .num.cool {
+        background: var(--cool-bg);
+        color: var(--cool);
+        border: 1.5px solid var(--cool);
+      }
+      .num.amber {
+        background: var(--amber-bg);
+        color: var(--amber);
+        border: 1.5px solid var(--amber);
+      }
+      .sub {
+        display: block;
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 3px;
+        min-height: 12px;
+      }
+      .drop {
+        font-size: 12px;
+        font-weight: 600;
+        color: #5a554c;
+      }
+      .res {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .conn {
+        display: block;
+        width: 3px;
+        height: 14px;
+        margin: -8px auto 3px;
+        background: var(--line);
+      }
+      .conn.warm {
+        background: var(--warm);
+      }
+      .conn.cool {
+        background: var(--cool);
+      }
+      .readout {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 2px solid var(--ink);
+      }
+      .status {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 2px 7px;
+        margin-bottom: 6px;
+      }
+      .status.warm {
+        background: var(--warm-bg);
+        color: var(--warm);
+      }
+      .status.cool {
+        background: var(--cool-bg);
+        color: var(--cool);
+      }
+      .status.amber {
+        background: var(--amber-bg);
+        color: var(--amber);
+      }
+      .interp {
+        margin: 0 0 8px;
+        font-size: 15px;
+      }
+      .lists {
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+      }
+      .foot {
+        margin-top: 16px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      @media (max-width: 420px) {
+        main {
+          padding: 20px 10px 34px;
+        }
+        .matrix-box {
+          padding: 12px 6px;
+        }
+        .matrix .rh {
+          width: 24%;
+          font-size: 10px;
+        }
+        .tog {
+          font-size: 12px;
+          padding: 6px 1px;
+        }
+        .num {
+          min-width: 34px;
+          height: 34px;
+          font-size: 22px;
+        }
+        .sub {
+          font-size: 9px;
+          letter-spacing: -0.02em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="mast sans">
+        <span>utilsforecast regression fix, cutoff 10</span>
+        <a
+          href="https://github.com/Nixtla/utilsforecast/pull/359"
+          target="_blank"
+          rel="noopener noreferrer"
+          >PR 359 on GitHub</a
+        >
+      </header>
+      <h1>The missing step</h1>
+      <p class="lead">
+        A horizon is the number of steps ahead a forecast predicts. Numbering those steps after
+        matching forecasts with actuals turns a missing actual into a shifted label. Toggle a
+        forecast or actual value to compare the old and fixed labels.
+      </p>
 
-<div class="presets sans" role="group" aria-label="Scenarios">
-<button type="button" class="preset" data-preset="pr359">Original example</button>
-<button type="button" class="preset" data-preset="none">Complete data</button>
-<button type="button" class="preset" data-preset="skip">Skipped forecast</button>
-<button type="button" class="preset" data-preset="empty">No matches</button>
-</div>
+      <div class="presets sans" role="group" aria-label="Scenarios">
+        <button type="button" class="preset" data-preset="pr359">Original example</button>
+        <button type="button" class="preset" data-preset="none">Complete data</button>
+        <button type="button" class="preset" data-preset="skip">Skipped forecast</button>
+        <button type="button" class="preset" data-preset="empty">No matches</button>
+      </div>
 
-<section class="matrix-box" aria-label="Forecast horizon alignment matrix">
-<table class="matrix">
-<thead>
-<tr>
-<th class="rh sans">Step</th>
-<th class="ts mono">t11</th>
-<th class="ts mono">t12</th>
-<th class="ts mono">t13</th>
-<th class="ts mono">t14</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th class="rh sans" scope="row">Forecast</th>
-<td><button type="button" class="tog mono" id="f0" data-kind="forecast" data-idx="0"></button></td>
-<td><button type="button" class="tog mono" id="f1" data-kind="forecast" data-idx="1"></button></td>
-<td><button type="button" class="tog mono" id="f2" data-kind="forecast" data-idx="2"></button></td>
-<td><button type="button" class="tog mono" id="f3" data-kind="forecast" data-idx="3"></button></td>
-</tr>
-<tr>
-<th class="rh sans" scope="row">Actual</th>
-<td><button type="button" class="tog mono" id="a0" data-kind="actual" data-idx="0"></button></td>
-<td><button type="button" class="tog mono" id="a1" data-kind="actual" data-idx="1"></button></td>
-<td><button type="button" class="tog mono" id="a2" data-kind="actual" data-idx="2"></button></td>
-<td><button type="button" class="tog mono" id="a3" data-kind="actual" data-idx="3"></button></td>
-</tr>
-<tr>
-<th class="rh sans" scope="row">Old step</th>
-<td class="hcell" id="o0"></td>
-<td class="hcell" id="o1"></td>
-<td class="hcell" id="o2"></td>
-<td class="hcell" id="o3"></td>
-</tr>
-<tr>
-<th class="rh sans" scope="row">Fixed step</th>
-<td class="hcell" id="n0"></td>
-<td class="hcell" id="n1"></td>
-<td class="hcell" id="n2"></td>
-<td class="hcell" id="n3"></td>
-</tr>
-<tr>
-<th class="rh sans" scope="row">Residual</th>
-<td class="res mono" id="r0"></td>
-<td class="res mono" id="r1"></td>
-<td class="res mono" id="r2"></td>
-<td class="res mono" id="r3"></td>
-</tr>
-</tbody>
-</table>
+      <section class="matrix-box" aria-label="Forecast horizon alignment matrix">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th class="rh sans">Step</th>
+              <th class="ts mono">t11</th>
+              <th class="ts mono">t12</th>
+              <th class="ts mono">t13</th>
+              <th class="ts mono">t14</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th class="rh sans" scope="row">Forecast</th>
+              <td>
+                <button
+                  type="button"
+                  class="tog mono"
+                  id="f0"
+                  data-kind="forecast"
+                  data-idx="0"
+                ></button>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="tog mono"
+                  id="f1"
+                  data-kind="forecast"
+                  data-idx="1"
+                ></button>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="tog mono"
+                  id="f2"
+                  data-kind="forecast"
+                  data-idx="2"
+                ></button>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="tog mono"
+                  id="f3"
+                  data-kind="forecast"
+                  data-idx="3"
+                ></button>
+              </td>
+            </tr>
+            <tr>
+              <th class="rh sans" scope="row">Actual</th>
+              <td>
+                <button
+                  type="button"
+                  class="tog mono"
+                  id="a0"
+                  data-kind="actual"
+                  data-idx="0"
+                ></button>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="tog mono"
+                  id="a1"
+                  data-kind="actual"
+                  data-idx="1"
+                ></button>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="tog mono"
+                  id="a2"
+                  data-kind="actual"
+                  data-idx="2"
+                ></button>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="tog mono"
+                  id="a3"
+                  data-kind="actual"
+                  data-idx="3"
+                ></button>
+              </td>
+            </tr>
+            <tr>
+              <th class="rh sans" scope="row">Old step</th>
+              <td class="hcell" id="o0"></td>
+              <td class="hcell" id="o1"></td>
+              <td class="hcell" id="o2"></td>
+              <td class="hcell" id="o3"></td>
+            </tr>
+            <tr>
+              <th class="rh sans" scope="row">Fixed step</th>
+              <td class="hcell" id="n0"></td>
+              <td class="hcell" id="n1"></td>
+              <td class="hcell" id="n2"></td>
+              <td class="hcell" id="n3"></td>
+            </tr>
+            <tr>
+              <th class="rh sans" scope="row">Residual</th>
+              <td class="res mono" id="r0"></td>
+              <td class="res mono" id="r1"></td>
+              <td class="res mono" id="r2"></td>
+              <td class="res mono" id="r3"></td>
+            </tr>
+          </tbody>
+        </table>
 
-<div class="readout" aria-live="polite">
-<span class="status sans" id="status"></span>
-<p class="interp" id="interp"></p>
-<div class="lists mono" id="lists"></div>
-</div>
-</section>
+        <div class="readout" aria-live="polite">
+          <span class="status sans" id="status"></span>
+          <p class="interp" id="interp"></p>
+          <div class="lists mono" id="lists"></div>
+        </div>
+      </section>
 
-<p class="foot sans">
-This browser simulation shows the step logic with illustrative value 22* when t12 is restored. Residual equals actual minus forecast.
-</p>
-</main>
+      <p class="foot sans">
+        This browser simulation shows the step logic with illustrative value 22* when t12 is
+        restored. Residual equals actual minus forecast.
+      </p>
+    </main>
 
-<script>
-(function(){
-"use strict";
+    <script>
+      ;(function () {
+        'use strict'
 
-var DATA = [
-{ts: 11, f: 10, a: 11, ill: false},
-{ts: 12, f: 20, a: 22, ill: true},
-{ts: 13, f: 30, a: 33, ill: false},
-{ts: 14, f: 40, a: 44, ill: false}
-];
+        var DATA = [
+          { ts: 11, f: 10, a: 11, ill: false },
+          { ts: 12, f: 20, a: 22, ill: true },
+          { ts: 13, f: 30, a: 33, ill: false },
+          { ts: 14, f: 40, a: 44, ill: false },
+        ]
 
-function compute(actualMask, forecastMask){
-var fPos = 0;
-var sPos = 0;
-var rows = [];
-var byIdx = [null, null, null, null];
-var firstShift = null;
-var firstCompress = null;
-for(var i = 0; i < DATA.length; i++){
-var d = DATA[i];
-if(forecastMask[i]){
-fPos += 1;
-if(actualMask[i]){
-sPos += 1;
-var row = {
-idx: i,
-ts: d.ts,
-f: d.f,
-a: d.a,
-res: d.a - d.f,
-oldH: sPos,
-newH: fPos,
-shifted: sPos !== fPos,
-compressed: fPos !== (i + 1)
-};
-rows.push(row);
-byIdx[i] = row;
-if(row.shifted && !firstShift){ firstShift = row; }
-if(row.compressed && !firstCompress){ firstCompress = row; }
-}
-}
-}
-return {
-rows: rows,
-byIdx: byIdx,
-firstShift: firstShift,
-firstCompress: firstCompress,
-oldList: rows.map(function(r){ return r.oldH; }),
-newList: rows.map(function(r){ return r.newH; }),
-resList: rows.map(function(r){ return r.res; })
-};
-}
+        function compute(actualMask, forecastMask) {
+          var fPos = 0
+          var sPos = 0
+          var rows = []
+          var byIdx = [null, null, null, null]
+          var firstShift = null
+          var firstCompress = null
+          for (var i = 0; i < DATA.length; i++) {
+            var d = DATA[i]
+            if (forecastMask[i]) {
+              fPos += 1
+              if (actualMask[i]) {
+                sPos += 1
+                var row = {
+                  idx: i,
+                  ts: d.ts,
+                  f: d.f,
+                  a: d.a,
+                  res: d.a - d.f,
+                  oldH: sPos,
+                  newH: fPos,
+                  shifted: sPos !== fPos,
+                  compressed: fPos !== i + 1,
+                }
+                rows.push(row)
+                byIdx[i] = row
+                if (row.shifted && !firstShift) {
+                  firstShift = row
+                }
+                if (row.compressed && !firstCompress) {
+                  firstCompress = row
+                }
+              }
+            }
+          }
+          return {
+            rows: rows,
+            byIdx: byIdx,
+            firstShift: firstShift,
+            firstCompress: firstCompress,
+            oldList: rows.map(function (r) {
+              return r.oldH
+            }),
+            newList: rows.map(function (r) {
+              return r.newH
+            }),
+            resList: rows.map(function (r) {
+              return r.res
+            }),
+          }
+        }
 
-function runQA(){
-var litRes = [1, 2, 3, 4];
-var idxAll = [0, 1, 2, 3];
-var fail = 0;
-for(var ab = 0; ab < 16; ab++){
-for(var fb = 0; fb < 16; fb++){
-var am = idxAll.map(function(i){ return Boolean((ab >> i) & 1); });
-var fm = idxAll.map(function(i){ return Boolean((fb >> i) & 1); });
-var availF = idxAll.filter(function(i){ return fm[i]; });
-var matched = availF.filter(function(i){ return am[i]; });
-var eo = matched.map(function(_, pos){ return pos + 1; });
-var en = matched.map(function(i){ return availF.indexOf(i) + 1; });
-var er = matched.map(function(i){ return litRes[i]; });
-var got = compute(am, fm);
-if(got.oldList.join(",") !== eo.join(",") ||
-got.newList.join(",") !== en.join(",") ||
-got.resList.join(",") !== er.join(",")){
-fail += 1;
-}
-}
-}
-var fx = compute([true, false, true, true], [true, true, true, true]);
-if(fx.oldList.join(",") !== "1,2,3" || fx.newList.join(",") !== "1,3,4" || fx.resList.join(",") !== "1,3,4"){
-fail += 1;
-}
-return {total: 256, passed: 256 - fail, failed: fail};
-}
+        function runQA() {
+          var litRes = [1, 2, 3, 4]
+          var idxAll = [0, 1, 2, 3]
+          var fail = 0
+          for (var ab = 0; ab < 16; ab++) {
+            for (var fb = 0; fb < 16; fb++) {
+              var am = idxAll.map(function (i) {
+                return Boolean((ab >> i) & 1)
+              })
+              var fm = idxAll.map(function (i) {
+                return Boolean((fb >> i) & 1)
+              })
+              var availF = idxAll.filter(function (i) {
+                return fm[i]
+              })
+              var matched = availF.filter(function (i) {
+                return am[i]
+              })
+              var eo = matched.map(function (_, pos) {
+                return pos + 1
+              })
+              var en = matched.map(function (i) {
+                return availF.indexOf(i) + 1
+              })
+              var er = matched.map(function (i) {
+                return litRes[i]
+              })
+              var got = compute(am, fm)
+              if (
+                got.oldList.join(',') !== eo.join(',') ||
+                got.newList.join(',') !== en.join(',') ||
+                got.resList.join(',') !== er.join(',')
+              ) {
+                fail += 1
+              }
+            }
+          }
+          var fx = compute([true, false, true, true], [true, true, true, true])
+          if (
+            fx.oldList.join(',') !== '1,2,3' ||
+            fx.newList.join(',') !== '1,3,4' ||
+            fx.resList.join(',') !== '1,3,4'
+          ) {
+            fail += 1
+          }
+          return { total: 256, passed: 256 - fail, failed: fail }
+        }
 
-if(typeof document === "undefined"){
-if(typeof module !== "undefined" && module.exports){
-module.exports = {DATA: DATA, compute: compute, runQA: runQA};
-}
-return;
-}
+        if (typeof document === 'undefined') {
+          if (typeof module !== 'undefined' && module.exports) {
+            module.exports = { DATA: DATA, compute: compute, runQA: runQA }
+          }
+          return
+        }
 
-var PRESETS = {
-pr359: {a: [true, false, true, true], f: [true, true, true, true]},
-none: {a: [true, true, true, true], f: [true, true, true, true]},
-skip: {a: [true, true, true, true], f: [true, false, true, true]},
-empty: {a: [true, false, true, false], f: [false, true, false, true]}
-};
+        var PRESETS = {
+          pr359: { a: [true, false, true, true], f: [true, true, true, true] },
+          none: { a: [true, true, true, true], f: [true, true, true, true] },
+          skip: { a: [true, true, true, true], f: [true, false, true, true] },
+          empty: { a: [true, false, true, false], f: [false, true, false, true] },
+        }
 
-var st = {a: PRESETS.pr359.a.slice(), f: PRESETS.pr359.f.slice(), p: "pr359"};
+        var st = { a: PRESETS.pr359.a.slice(), f: PRESETS.pr359.f.slice(), p: 'pr359' }
 
-function cellHtml(row, kind){
-if(!row){ return "<span class=\"drop sans\">drop</span>"; }
-var val = kind === "old" ? row.oldH : row.newH;
-var cls = "base";
-var note = "";
-var conn = "";
-if(kind === "old" && row.shifted){
-cls = "warm";
-note = "shifted";
-}else if(kind === "new"){
-conn = "<span class=\"conn " + (row.shifted ? "warm" : "cool") + "\" aria-hidden=\"true\"></span>";
-if(row.compressed){
-cls = "amber";
-note = "earlier";
-}else if(row.shifted){
-cls = "cool";
-note = "corrected";
-}
-}
-return conn + "<span class=\"num " + cls + "\">" + val + "</span><span class=\"sub sans\">" + note + "</span>";
-}
+        function cellHtml(row, kind) {
+          if (!row) {
+            return '<span class="drop sans">drop</span>'
+          }
+          var val = kind === 'old' ? row.oldH : row.newH
+          var cls = 'base'
+          var note = ''
+          var conn = ''
+          if (kind === 'old' && row.shifted) {
+            cls = 'warm'
+            note = 'shifted'
+          } else if (kind === 'new') {
+            conn =
+              '<span class="conn ' +
+              (row.shifted ? 'warm' : 'cool') +
+              '" aria-hidden="true"></span>'
+            if (row.compressed) {
+              cls = 'amber'
+              note = 'earlier'
+            } else if (row.shifted) {
+              cls = 'cool'
+              note = 'corrected'
+            }
+          }
+          return (
+            conn +
+            '<span class="num ' +
+            cls +
+            '">' +
+            val +
+            '</span><span class="sub sans">' +
+            note +
+            '</span>'
+          )
+        }
 
-function render(){
-var res = compute(st.a, st.f);
-for(var i = 0; i < 4; i++){
-var d = DATA[i];
-var bf = document.getElementById("f" + i);
-var ba = document.getElementById("a" + i);
-bf.setAttribute("aria-pressed", st.f[i] ? "true" : "false");
-bf.setAttribute("aria-label", "Timestamp " + d.ts + " forecast " + (st.f[i] ? d.f : "missing"));
-bf.textContent = st.f[i] ? String(d.f) : "gap";
+        function render() {
+          var res = compute(st.a, st.f)
+          for (var i = 0; i < 4; i++) {
+            var d = DATA[i]
+            var bf = document.getElementById('f' + i)
+            var ba = document.getElementById('a' + i)
+            bf.setAttribute('aria-pressed', st.f[i] ? 'true' : 'false')
+            bf.setAttribute(
+              'aria-label',
+              'Timestamp ' + d.ts + ' forecast ' + (st.f[i] ? d.f : 'missing'),
+            )
+            bf.textContent = st.f[i] ? String(d.f) : 'gap'
 
-ba.setAttribute("aria-pressed", st.a[i] ? "true" : "false");
-ba.setAttribute("aria-label", "Timestamp " + d.ts + " actual " + (st.a[i] ? (d.a + (d.ill ? " illustrative" : "")) : "missing"));
-ba.textContent = st.a[i] ? (d.a + (d.ill ? "*" : "")) : "gap";
+            ba.setAttribute('aria-pressed', st.a[i] ? 'true' : 'false')
+            ba.setAttribute(
+              'aria-label',
+              'Timestamp ' +
+                d.ts +
+                ' actual ' +
+                (st.a[i] ? d.a + (d.ill ? ' illustrative' : '') : 'missing'),
+            )
+            ba.textContent = st.a[i] ? d.a + (d.ill ? '*' : '') : 'gap'
 
-var row = res.byIdx[i];
-document.getElementById("o" + i).innerHTML = cellHtml(row, "old");
-document.getElementById("n" + i).innerHTML = cellHtml(row, "new");
-document.getElementById("r" + i).textContent = row ? String(row.res) : "\u00b7";
-}
+            var row = res.byIdx[i]
+            document.getElementById('o' + i).innerHTML = cellHtml(row, 'old')
+            document.getElementById('n' + i).innerHTML = cellHtml(row, 'new')
+            document.getElementById('r' + i).textContent = row ? String(row.res) : '\u00b7'
+          }
 
-var pBtns = document.querySelectorAll(".preset");
-for(var j = 0; j < pBtns.length; j++){
-pBtns[j].setAttribute("aria-pressed", pBtns[j].getAttribute("data-preset") === st.p ? "true" : "false");
-}
+          var pBtns = document.querySelectorAll('.preset')
+          for (var j = 0; j < pBtns.length; j++) {
+            pBtns[j].setAttribute(
+              'aria-pressed',
+              pBtns[j].getAttribute('data-preset') === st.p ? 'true' : 'false',
+            )
+          }
 
-var status = document.getElementById("status");
-var interp = document.getElementById("interp");
-var lists = document.getElementById("lists");
-var extra = res.firstCompress ? " A missing forecast still compresses later positions because the fix numbers surviving forecast rows, first seen at t" + res.firstCompress.ts + "." : "";
+          var status = document.getElementById('status')
+          var interp = document.getElementById('interp')
+          var lists = document.getElementById('lists')
+          var extra = res.firstCompress
+            ? ' A missing forecast still compresses later positions because the fix numbers surviving forecast rows, first seen at t' +
+              res.firstCompress.ts +
+              '.'
+            : ''
 
-if(res.rows.length === 0){
-status.className = "status sans amber";
-status.textContent = "No matching rows";
-interp.textContent = "Both implementations return an empty result because no timestamp has both a forecast and an actual.";
-}else if(res.firstShift){
-status.className = "status sans warm";
-status.textContent = "Shifted label";
-interp.textContent = "At t" + res.firstShift.ts + ", the old code assigns residual " + res.firstShift.res + " to step " + res.firstShift.oldH + " instead of step " + res.firstShift.newH + ", training the correction model on the wrong step." + extra;
-}else if(res.firstCompress){
-status.className = "status sans amber";
-status.textContent = "Forecast gap";
-interp.textContent = "Old and fixed labels agree here." + extra;
-}else{
-status.className = "status sans cool";
-status.textContent = "Aligned";
-interp.textContent = "No surviving row shifts because no actual is missing before an observed pair.";
-}
-lists.textContent = "Old [" + res.oldList.join(",") + "]  Fixed [" + res.newList.join(",") + "]  Residuals [" + res.resList.join(",") + "]";
-}
+          if (res.rows.length === 0) {
+            status.className = 'status sans amber'
+            status.textContent = 'No matching rows'
+            interp.textContent =
+              'Both implementations return an empty result because no timestamp has both a forecast and an actual.'
+          } else if (res.firstShift) {
+            status.className = 'status sans warm'
+            status.textContent = 'Shifted label'
+            interp.textContent =
+              'At t' +
+              res.firstShift.ts +
+              ', the old code assigns residual ' +
+              res.firstShift.res +
+              ' to step ' +
+              res.firstShift.oldH +
+              ' instead of step ' +
+              res.firstShift.newH +
+              ', training the correction model on the wrong step.' +
+              extra
+          } else if (res.firstCompress) {
+            status.className = 'status sans amber'
+            status.textContent = 'Forecast gap'
+            interp.textContent = 'Old and fixed labels agree here.' + extra
+          } else {
+            status.className = 'status sans cool'
+            status.textContent = 'Aligned'
+            interp.textContent =
+              'No surviving row shifts because no actual is missing before an observed pair.'
+          }
+          lists.textContent =
+            'Old [' +
+            res.oldList.join(',') +
+            ']  Fixed [' +
+            res.newList.join(',') +
+            ']  Residuals [' +
+            res.resList.join(',') +
+            ']'
+        }
 
-document.addEventListener("click", function(e){
-var t = e.target;
-if(t.classList.contains("tog")){
-var idx = Number(t.getAttribute("data-idx"));
-if(t.getAttribute("data-kind") === "forecast"){ st.f[idx] = !st.f[idx]; }
-else{ st.a[idx] = !st.a[idx]; }
-st.p = "";
-render();
-}else if(t.classList.contains("preset")){
-var key = t.getAttribute("data-preset");
-st.a = PRESETS[key].a.slice();
-st.f = PRESETS[key].f.slice();
-st.p = key;
-render();
-}
-});
+        document.addEventListener('click', function (e) {
+          var t = e.target
+          if (t.classList.contains('tog')) {
+            var idx = Number(t.getAttribute('data-idx'))
+            if (t.getAttribute('data-kind') === 'forecast') {
+              st.f[idx] = !st.f[idx]
+            } else {
+              st.a[idx] = !st.a[idx]
+            }
+            st.p = ''
+            render()
+          } else if (t.classList.contains('preset')) {
+            var key = t.getAttribute('data-preset')
+            st.a = PRESETS[key].a.slice()
+            st.f = PRESETS[key].f.slice()
+            st.p = key
+            render()
+          }
+        })
 
-window.HORIZON_QA = runQA;
-render();
-})();
-</script>
-</body>
+        window.HORIZON_QA = runQA
+        render()
+      })()
+    </script>
+  </body>
 </html>
