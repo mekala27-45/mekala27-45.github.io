@@ -1,5 +1,23 @@
 [
   {
+    "repo": "mozilla-ai/any-llm",
+    "number": 1840,
+    "title": "fix(watsonx): stop splitting one streamed tool call into several",
+    "summary": "Fixed watsonx streaming so argument fragments from one tool call remain grouped under a single call ID.",
+    "url": "https://github.com/mozilla-ai/any-llm/pull/1840",
+    "mergedAt": "2026-12-29T15:32:56Z",
+    "category": "AI tools"
+  },
+  {
+    "repo": "bashtage/linearmodels",
+    "number": 910,
+    "title": "BUG: Treat fractional cluster labels as categories in BetweenOLS and FirstDifferenceOLS",
+    "summary": "Treated fractional cluster labels as categorical in BetweenOLS and FirstDifferenceOLS to preserve distinct groups in standard errors.",
+    "url": "https://github.com/bashtage/linearmodels/pull/910",
+    "mergedAt": "2026-12-28T23:56:16Z",
+    "category": "Machine learning"
+  },
+  {
     "repo": "feast-dev/feast",
     "number": 7327,
     "title": "fix: Convert UUID lists and sets for Arrow when the first one is empty",
